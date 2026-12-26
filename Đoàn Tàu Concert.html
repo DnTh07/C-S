@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đoàn Tàu Concert</title>
+<meta name="claude:search" content="Web bán vé thử nghiệm cho Đoàn Tàu Concert, chương trình ca nhạc gây quỹ. Đặt vé preorder hoặc chính thức, nhận vé QR, tra cứu và soát vé. Phong cách bảng giờ tàu.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:wght@800&family=Handjet:wght@800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bg:#e9e4d6;--panel:#dfd8c5;--line:#14231f;--text:#14231f;--muted:#53615b;--amber:#b93a17;--green:#1f4d3f;--paper:#f3efe3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a17;--panel:#192622;--line:#cfc8b4;--text:#eee8d8;--muted:#a4b0a9;--amber:#ff8a5c;--paper:#17231f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a17;--panel:#192622;--line:#cfc8b4;--text:#eee8d8;--muted:#a4b0a9;--amber:#ff8a5c;--paper:#17231f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Be Vietnam Pro',sans-serif;overflow-x:clip}
+h1,h2,.title,.display{font-family:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;font-weight:800;line-height:1.08;text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(44px,9vw,120px)}h2{font-size:28px}
+.pixel{font-family:'Handjet',monospace;font-weight:800;letter-spacing:.06em}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:2px solid var(--line);z-index:5}
+nav{display:flex;overflow-x:auto;max-width:1200px;margin:auto}
+button{font:700 15px 'Be Vietnam Pro',sans-serif;border:2px solid var(--line);border-radius:0;background:var(--text);color:var(--bg);padding:10px 18px;cursor:pointer}
+button:hover{background:var(--amber);color:var(--bg)}button:active{transform:translateY(2px)}button:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+nav button{background:none;color:var(--text);border:0;white-space:nowrap;padding:16px}
+nav button.on{box-shadow:inset 0 -5px var(--amber)}nav button[data-tab="buy"]{margin-left:auto;background:var(--amber);color:var(--bg)}
+main{max-width:1200px;margin:auto;padding:40px 24px 150px}
+.poster{display:grid;gap:32px;align-items:end;min-height:62vh}
+@media(min-width:820px){.poster{grid-template-columns:2fr 1fr}.split{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}.split>h1{position:sticky;top:90px;font-size:64px}}
+.giant{font-size:clamp(96px,21vw,270px);line-height:1;margin:0}.giant span{display:block}.giant span+span{padding-left:.55em;color:var(--amber)}
+.stub{border-left:3px dashed var(--line);padding-left:24px}
+.band{background:var(--green);margin:48px calc(50% - 50vw);padding:40px 0 0;overflow:hidden;border-bottom:12px double #e9e4d6}
+#train{display:flex;gap:10px;width:max-content;padding:0 24px}
+.car{width:300px;height:130px;background:#e9e4d6;color:#14231f;padding:12px 16px;position:relative;font:800 28px 'Handjet',monospace;margin-bottom:14px;background-image:repeating-linear-gradient(90deg,transparent 0 16px,#14231f 16px 58px,transparent 58px 68px);background-size:100% 44px;background-repeat:no-repeat;background-position:0 66px}
+.car:first-child{clip-path:polygon(70px 0,100% 0,100% 100%,0 100%,0 60%)}.car:first-child{text-align:right}
+.lead{font:800 clamp(28px,4.5vw,56px)/1.25 'Bricolage Grotesque',sans-serif;max-width:18ch;margin:80px 0 80px auto}
+.line{border-left:8px solid var(--amber);margin-left:8px}.stop{position:relative;padding:0 0 64px 36px}
+.stop::before{content:'';position:absolute;left:-16px;top:4px;width:16px;height:16px;border:4px solid var(--line);background:var(--bg);border-radius:50%}
+.board{border-top:6px solid var(--line)}.board>div{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:baseline;border-bottom:2px solid var(--line);padding:22px 0}
+.board b{font:800 clamp(24px,5vw,56px)/1.15 'Bricolage Grotesque',sans-serif}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:20px 16px}
+.slot{display:grid;place-items:center;min-height:130px;color:var(--muted);background:repeating-linear-gradient(135deg,var(--panel) 0 12px,transparent 12px 24px)}
+.tier{border-top:2px solid var(--line);padding:32px 0;display:flex;flex-wrap:wrap;gap:24px}.tier h2{width:200px}.tier .slot{flex:1;min-width:120px}
+details{border-bottom:2px solid var(--line);padding:18px 0}summary{font-weight:700;cursor:pointer}
+.card{border-top:2px solid var(--line);padding:16px 0;margin:8px 0}
+.center{text-align:center;font-weight:700}small{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cols{display:grid;gap:48px;align-items:start}@media(min-width:820px){.cols{grid-template-columns:5fr 6fr}}
+.title{font-size:clamp(44px,7vw,84px)}
+#types{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line)}
+.pick{display:flex;flex-direction:column;text-align:left;background:var(--amber);color:var(--bg);border:0;padding:18px}
+.pick:disabled{background:none;color:var(--text)}.pick b{font:800 30px 'Handjet',monospace}.pick small{color:inherit}.money{font:800 30px 'Handjet',monospace}
+input{width:100%;font:inherit;padding:10px 0;margin:0 0 18px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;color:var(--text)}
+.qty{display:flex;flex-wrap:wrap}.qty button{background:none;color:var(--text)}.qty button.on{background:var(--text);color:var(--bg)}
+.agree{display:flex;gap:10px}.agree input{width:20px;height:20px;flex:none;accent-color:var(--amber)}
+.subnav{display:flex;flex-wrap:wrap;margin-bottom:32px}.subnav button{background:none;color:var(--text)}.subnav button.on{background:var(--text);color:var(--bg)}
+.lookup{max-width:680px}.wide{width:100%}.back{background:none;color:var(--text);border:0;padding:12px 0}
+.ticket{max-width:420px;margin:24px auto;background:var(--paper);border:2px solid var(--line);border-top:16px solid var(--green);padding:20px}
+.qr{background:#fff;padding:12px;width:max-content;margin:8px auto}.qr canvas,.qr img{max-width:100%}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--text);color:var(--bg);padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+#bar>div{max-width:1152px;margin:auto}#bar button{background:var(--amber);border-color:var(--amber)}
+#reader{max-width:360px;margin:12px auto}#big{width:100%;font-size:28px;padding:22px}
+#toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--bg);padding:10px 18px;font-weight:700;z-index:9;max-width:90%}
+.w{display:inline-block}
+@media(max-width:600px){main{padding:24px 16px 150px}.board>div{grid-template-columns:64px 1fr}.mosaic>div{grid-column:1/-1!important;margin-top:0!important}}
+/* Chuyến tàu đêm */
+:root:root:root{color-scheme:dark;--bg:#07131c;--panel:#112733;--line:#d9e6d8;--text:#f1eedd;--muted:#a9bdb8;--amber:#ffc247;--paper:#0f222c;--green:#14463b}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
+h1,.title{text-shadow:4px 4px 0 #b93a17}
+#ascii{font:700 clamp(5px,1.15vw,13px)/1 'Space Mono',monospace;white-space:pre;color:var(--amber);text-shadow:0 0 8px #ffc247aa;margin:0;overflow:hidden}
+.play{font:800 30px 'Handjet',monospace;background:var(--amber);color:#14231f;border:0;box-shadow:6px 6px 0 #b93a17;margin-top:20px}
+.sprite{position:absolute;font:800 40px 'Handjet',monospace;color:var(--amber);text-shadow:0 0 12px currentColor;pointer-events:none}
+.poster{position:relative}
+.px{position:fixed;width:7px;height:7px;pointer-events:none;z-index:20}
+.stop h2,.board b,.tier h2{color:var(--amber)}
+.slot:hover,.board>div:hover{outline:2px solid var(--amber);outline-offset:4px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><nav id="menu"><button data-tab="home" class=on>Trang chủ</button><button data-tab="about">Giới thiệu</button><button data-tab="artists">Nghệ sĩ</button><button data-tab="moments">Khoảnh khắc</button><button data-tab="buy">Mua vé</button><button data-tab="sponsors">Nhà tài trợ</button><button data-tab="info">Thông tin</button></nav></header>
+<main>
+  <section id="home">
+    <div class="poster">
+      <div><h1 id="ascii" aria-label="Đoàn Tàu"></h1>
+        <button type="button" class="play" id="play" aria-pressed="false">▶ PLAY</button> <small>Bấm để nghe nhạc tàu</small></div>
+      <span class="sprite" style="left:58%;top:4%" aria-hidden="true">✦</span><span class="sprite" style="left:2%;top:0" aria-hidden="true">♪</span><span class="sprite" style="left:48%;bottom:4%;color:#7fe0b0" aria-hidden="true">♫</span>
+      <div class="stub"><p><b>Ca nhạc gây quỹ từ thiện</b><br>[Ngày diễn]<br>[Địa điểm]</p><div id="status"></div><button data-go="buy">Lên tàu, mua vé →</button></div>
+    </div>
+    <div class="band" aria-hidden="true"><div id="train"><div class="car">ĐOÀN TÀU →</div><div class="car">TOA 1 · ÂM NHẠC</div><div class="car">TOA 2 · KÝ ỨC</div><div class="car">TOA 3 · SẺ CHIA</div><div class="car">GA CUỐI</div></div></div>
+    <p class="lead rv">Một tấm vé, một chỗ trên chuyến tàu, một phần gửi đến người cần.</p>
+  </section>
+  <section id="about" hidden><div class="split"><h1>Hành trình</h1><div>
+    <p class="rv">Đoàn Tàu Concert là chương trình ca nhạc gây quỹ từ thiện. [Câu chuyện của ban tổ chức]</p>
+    <div class="line"><div class="stop rv"><h2>Ga khởi hành</h2>Mở preorder. [Ngày]</div><div class="stop rv"><h2>Ga giữa</h2>Mở bán chính thức. [Ngày]</div><div class="stop rv"><h2>Ga cuối</h2>Đêm diễn. [Ngày]</div></div></div></div>
+  </section>
+  <section id="artists" hidden><h1>Bảng giờ<br>đêm diễn</h1><div class="board"><div class="rv"><span class="pixel">[Giờ]</span><b>Soát vé</b><small>Cổng chính</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 1]</b><small>Toa 1</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 2]</b><small>Toa 2</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 3]</b><small>Toa 3</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 4]</b><small>Ga cuối</small></div></div></section>
+  <section id="moments" hidden><h1>Qua ô cửa</h1><div class="mosaic"><div class="slot rv" style="grid-column:1/9;min-height:420px;margin-top:0px">[Ảnh 1]</div><div class="slot rv" style="grid-column:9/13;min-height:260px;margin-top:110px">[Ảnh 2]</div><div class="slot rv" style="grid-column:2/6;min-height:300px;margin-top:0px">[Ảnh 3]</div><div class="slot rv" style="grid-column:7/13;min-height:240px;margin-top:60px">[Ảnh 4]</div></div></section>
+  <section id="sponsors" hidden><h1>Người giữ<br>đường ray</h1>
+    <div class="tier rv"><h2>Kim cương</h2><div class="slot" style="min-height:240px">[Logo]</div></div>
+    <div class="tier rv"><h2>Vàng</h2><div class="slot">[Logo]</div><div class="slot">[Logo]</div></div>
+    <div class="tier rv"><h2>Đồng hành</h2><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div></div>
+    <p class="lead rv">Đồng hành cùng chuyến tàu: [email ban tổ chức]</p>
+  </section>
+  <section id="info" hidden><h1>[Tên<br>địa điểm]</h1><p class="rv">[Địa chỉ đầy đủ]</p><div class="split" style="margin-top:80px">
+    <h2>Hỏi đáp</h2><div>
+    <details><summary>Nhận vé ở đâu?</summary>Vào Mua vé, chọn Tra cứu vé, nhập mã đơn. Đưa mã QR khi vào cổng.</details>
+    <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
+    <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
+    <p class="rv"><b>Liên hệ</b><br>[Số điện thoại] · [Email] · [Fanpage]</p></div></div>
+  </section>
+  <section id="buy" hidden>
+    <div class="subnav"><button data-sub="shop" class="on">Chọn vé</button><button data-sub="mine">Tra cứu vé</button><button data-sub="admin">Soát vé</button></div>
+    <div id="shop">
+    <div id="phase"></div>
+    <div class="cols"><div>
+    <h2 class="title">Đoàn Tàu Concert</h2>
+    <div id="types"></div>
+    <div id="summary"></div>
+    </div><div>
+    <form id="form" class="card">
+      <label>Họ và tên người đặt<input name="name" required minlength="2" maxlength="100"></label>
+      <div id="names"></div>
+      <label>Số điện thoại<input name="phone" required pattern="0[0-9]{9}" title="10 số, bắt đầu bằng 0" inputmode="tel"></label>
+      <label>Link Facebook cá nhân<input name="facebook" required placeholder="facebook.com/ten-cua-ban"></label>
+      <label>Địa chỉ email nhận vé<input name="email" type="email" required></label>
+      <div id="qtybox"></div>
+      <label class="agree"><input type="checkbox" required> Tôi xác nhận thông tin đã nhập là chính xác và đồng ý với quy định tham gia.</label>
+    </form>
+    <div id="pay" class="card" hidden></div>
+    </div></div>
+    <div id="bar"><div class="row">
+      <span class="pixel" id="total" style="font-size:28px">0 ₫</span>
+      <button form="form" id="buyBtn">Quét mã thanh toán →</button>
+    </div></div>
+    </div>
+    <div id="receipt" hidden></div>
+    <div id="mine" hidden><div class="lookup">
+      <h1>Tra cứu đơn &amp;<br>mã vé điện tử</h1>
+      <p>Nhập <b>MÃ ĐƠN HÀNG</b> hoặc <b>MÃ VÉ CHECK-IN</b> để kiểm tra trạng thái và tải mã QR:</p>
+      <form id="find"><input name="q" required aria-label="Mã đơn hoặc mã vé" placeholder="Nhập mã đơn hàng hoặc mã vé..." autocomplete="off"><button class="wide">Kiểm tra ngay</button></form>
+      <details style="margin-top:16px"><summary><b>Quên mã vé?</b></summary>
+        <p>Nhập đúng số điện thoại và email đã dùng khi mua.</p>
+        <form id="forgot"><input name="phone" required inputmode="tel" pattern="0[0-9]{9}" placeholder="Số điện thoại" aria-label="Số điện thoại"><input name="email" type="email" required placeholder="Email" aria-label="Email"><button class="wide">Tìm đơn của tôi</button></form>
+      </details>
+      <div id="found" aria-live="polite"></div>
+      <hr style="border:0;border-top:1px dashed #b9aa98;margin:24px 0 0">
+      <button type="button" class="back" id="back">← Quay lại trang đặt vé</button>
+    </div></div>
+    <div id="admin" hidden>
+    <form id="login" class="card">
+      <label>Mật khẩu quản trị<input type="password" name="pass" required></label>
+      <button>Vào chế độ admin</button>
+    </form>
+    <div id="panel" hidden>
+      <button id="big">Quét QR</button>
+      <div id="reader"></div>
+      <form id="manual" class="card"><label>Hoặc nhập mã vé<input name="code" required></label><button>Kiểm tra</button></form>
+      <div id="result"></div>
+    </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+// DEMO: dữ liệu và mật khẩu nằm ở trình duyệt, chưa an toàn để bán thật.
+const ADMIN_PASS = 'admin123', KEY = 'doantau-v3', HOLD = 10 * 60 * 1000, MAX = 5;
+// Sửa giờ mở bán, giá và số lượng ở đây
+const OPEN_AT = new Date('2027-01-01T20:00:00+07:00').getTime();
+const SALES = {
+  pre: [{id:'pre', name:'Vé Preorder', price:299000, quota:10}],
+  official: [{id:'official', name:'Vé Chính thức', price:339000, quota:200}]
+};
+const ALL = [...SALES.pre, ...SALES.official];
+// Thông tin in trên vé: sửa tại đây
+const INFO = {time:'[Thời gian]', place:'[Địa điểm]',
+  intro:'Đoàn Tàu Concert là chương trình ca nhạc gây quỹ từ thiện. Mỗi tấm vé là một phần đóng góp của bạn cho cộng đồng.'};
+const $ = s => document.querySelector(s);
+let lenis = null;
+function goTop(){ lenis ? lenis.scrollTo(0, {immediate:true, force:true}) : scrollTo(0,0); }
+function goTo(el){ lenis ? lenis.scrollTo(el, {offset:-90}) : el.scrollIntoView(); }
+const vnd = n => n.toLocaleString('vi-VN') + ' ₫';
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rid = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
+const load = () => { if (memory) return memory; try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+let memory = null; // dùng khi trình duyệt chặn lưu trữ
+const save = orders => { try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch { memory = orders; } };
+const cart = Object.fromEntries(ALL.map(t => [t.id, 0]));
+const clearCart = () => ALL.forEach(t => cart[t.id] = 0);
+let current = null;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.hidden = true, 2800);
+}
+const active = o => o.status === 'paid' || o.expires > Date.now();
+const left = (type, orders = load()) =>
+  type.quota - orders.filter(active).reduce((s,o) => s + (o.items[type.id] || 0), 0);
+// pre: đang preorder | wait: preorder hết, chờ giờ | official: mở bán chính thức
+function phase(orders = load()){
+  const test = new URLSearchParams(location.search).get('phase'); // chỉ để xem thử
+  if (['pre','wait','official'].includes(test)) return test;
+  if (Date.now() >= OPEN_AT) return 'official';
+  return SALES.pre.some(t => left(t, orders) > 0) ? 'pre' : 'wait';
+}
+const openText = () => new Date(OPEN_AT).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
+function countdown(){
+  const n = Math.max(0, Math.floor((OPEN_AT - Date.now()) / 1000));
+  return `${Math.floor(n/86400)} ngày ${Math.floor(n/3600)%24} giờ ${Math.floor(n/60)%60} phút ${n%60} giây`;
+}
+const TITLES = {pre:'Đang mở preorder', wait:'Preorder đã hết', official:'Đang bán vé chính thức'};
+let shown = null;
+function renderStatus(ph){
+  const html = `<div class="card center"><h2>${TITLES[ph]}</h2>${ph === 'official' ? '' :
+    `<div>Mở bán chính thức: ${openText()}</div><div class="pixel clock" style="font-size:26px">${countdown()}</div>`}</div>`;
+  $('#status').innerHTML = html;
+  $('#phase').innerHTML = html + (ph !== 'wait' ? '' : `<div class="card"><h2>Tổng quan</h2>
+    <p>Đoàn Tàu Concert, chương trình ca nhạc gây quỹ từ thiện.<br>Thời gian: [Ngày diễn]<br>Địa điểm: [Địa điểm]</p>
+    <p><b>Giá vé chính thức</b><br>${SALES.official.map(t => t.name + ': ' + vnd(t.price)).join('<br>')}</p>
+    <p class="row"><button data-goto="about">Giới thiệu</button><button data-goto="artists">Nghệ sĩ</button><button data-goto="info">Địa điểm, FAQ</button></p></div>`);
+}
+const sum = () => ALL.reduce((s,t) => s + cart[t.id] * t.price, 0);
+
+let qty = 1;
+function renderBuy(){
+  const ph = current ? shown : phase(); // đang thanh toán thì giữ nguyên màn hình
+  if (ph !== shown) { if (!current) qty = 1; shown = ph; }
+  renderStatus(ph);
+  const sale = SALES[ph]?.[0];
+  if (!current) {
+    const max = sale ? Math.min(MAX, left(sale)) : 0;
+    clearCart();
+    if (max > 0) { qty = Math.min(Math.max(qty, 1), max); cart[sale.id] = qty; }
+  }
+  const count = sale ? cart[sale.id] : 0;
+  $('#types').innerHTML = ['pre','official'].map(k => {
+    const t = SALES[k][0], n = left(t), open = ph === k && n > 0;
+    const note = open ? 'Còn ' + n + ' vé' : n <= 0 ? 'Hết vé' : k === 'pre' ? 'Đã đóng' : 'Mở lúc ' + openText();
+    return `<button type="button" class="pick" ${open ? 'aria-pressed="true"' : 'disabled'}><span>${t.name}</span><b>${vnd(t.price)}</b><small>${note}</small></button>`;
+  }).join('');
+  $('#types').hidden = !!current;
+  $('#summary').innerHTML = `<div class="card">📅 ${esc(INFO.time)}<br>📍 ${esc(INFO.place)}</div>` + (count ? `<div class="card">
+    <div class="row"><span>Loại vé</span><b>${sale.name}</b></div>
+    <div class="row"><span>Đơn giá</span><span>${vnd(sale.price)}</span></div>
+    <div class="row"><span>Số lượng</span><b>${count} vé</b></div><hr>
+    <div class="row"><b>Tổng thanh toán</b><b class="money">${vnd(sum())}</b></div></div>` : '');
+  const max = sale ? Math.min(MAX, left(sale)) : 0;
+  $('#qtybox').innerHTML = `<p>Số lượng vé (tối đa ${MAX} vé mỗi lượt)</p><div class="qty">` +
+    Array.from({length:MAX}, (_, i) => `<button type="button" data-q="${i+1}" class="${i+1 === count ? 'on' : ''}" aria-pressed="${i+1 === count}" ${i+1 > max ? 'disabled' : ''}>${i+1} vé</button>`).join('') + '</div><br>';
+  $('#form').hidden = !!current || !sale || (!count);
+  $('#bar').hidden = !current && !count;
+  renderNames();
+  $('#total').textContent = vnd(sum());
+  $('#buyBtn').disabled = !sum() || !!current;
+}
+// Mỗi vé một ô tên. 1 vé: không bắt buộc. Từ 2 vé: bắt buộc điền đủ.
+function renderNames(){
+  const seats = ALL.flatMap(t => Array(cart[t.id]).fill(t.name));
+  const old = [...document.querySelectorAll('#names input')].map(i => i.value);
+  $('#names').innerHTML = (seats.length ? seats : ['']).map((type, i) => `<label>Tên muốn hiển thị trên vé ${seats.length > 1 ? i+1 + ' (' + type + ')' : '(không bắt buộc)'}<input maxlength="40" ${seats.length > 1 ? 'required' : ''} value="${esc(old[i] || '')}"></label>`).join('')
+    + (seats.length > 1 ? '<p><small>Đặt từ 2 vé, vui lòng điền đủ tên cho từng vé.</small></p>' : '');
+}
+$('#types').onclick = e => {
+  if (e.target.closest('.pick')) goTo($('#form'));
+};
+$('#qtybox').onclick = e => {
+  if (!e.target.dataset.q || current) return;
+  qty = +e.target.dataset.q; renderBuy();
+};
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  if (current || !sum()) return;
+  const f = new FormData(e.target), name = f.get('name').trim();
+  if (name.length < 2) return toast('Vui lòng nhập họ tên');
+  const facebook = f.get('facebook').trim();
+  if (!/^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com)\/.+/i.test(facebook)) return toast('Link Facebook chưa đúng');
+  const names = [...document.querySelectorAll('#names input')].map(i => i.value.trim());
+  if (names.length > 1 && names.some(n => !n)) return toast('Vui lòng điền đủ tên cho từng vé');
+  const orders = load();
+  const ph = phase(orders);
+  if (ALL.some(t => cart[t.id] && !(SALES[ph] || []).includes(t))) { renderBuy(); return toast('Đợt bán vừa thay đổi, vui lòng chọn lại'); }
+  const short = ALL.find(t => cart[t.id] > left(t, orders));
+  if (short) { cart[short.id] = 0; renderBuy(); return toast(short.name + ' không còn đủ vé'); }
+  const order = {id:rid(), name, email:f.get('email'), phone:f.get('phone'), facebook, names, items:{...cart},
+    amount:sum(), status:'pending', expires: ph === 'pre' && OPEN_AT > Date.now() ? Math.min(Date.now() + HOLD, OPEN_AT) : Date.now() + HOLD, tickets:[]};
+  save([...orders, order]); current = order.id;
+  $('#pay').innerHTML = `<h2>Thanh toán ${vnd(order.amount)}</h2>
+    <p>Số lượng: ${order.names.length} vé. Đơn ${order.id}. Vé được giữ đến ${new Date(order.expires).toLocaleTimeString('vi-VN')}. Đây là thanh toán giả lập, sẽ thay bằng QR payOS.</p>
+    <div class="row"><button id="ok">Giả lập đã trả tiền</button><button id="cancel">Hủy đơn</button></div>`;
+  $('#pay').hidden = false; $('#form').hidden = true; renderBuy();
+  goTo($('#pay'));
+};
+
+$('#pay').onclick = e => {
+  if (!['ok','cancel'].includes(e.target.id)) return;
+  const orders = load(), o = orders.find(x => x.id === current);
+  let done = false;
+  if (e.target.id === 'cancel') save(orders.filter(x => x !== o));
+  else if (!o || o.expires <= Date.now()) toast('Đơn đã hết hạn, vui lòng đặt lại');
+  else if (o.status === 'pending') {
+    o.status = 'paid';
+    for (const t of ALL) for (let i = 0; i < o.items[t.id]; i++) o.tickets.push({code:rid(), type:t.name, name:o.names[o.tickets.length] || o.name, used:null});
+    save(orders); done = true;
+  }
+  current = null; if (done) clearCart();
+  $('#pay').hidden = true; $('#form').hidden = false; renderBuy();
+  if (done) { $('#form').reset(); receipt(o); toast('Thanh toán thành công'); }
+};
+
+function lookup(q){
+  q = q.trim().toUpperCase();
+  const o = load().find(x => x.id === q || x.tickets.some(t => t.code === q));
+  if (!o) return $('#found').innerHTML = '<div class="card">Không tìm thấy mã này. Vui lòng kiểm tra lại.</div>';
+  const status = o.status === 'paid' ? 'Đã thanh toán' : o.expires > Date.now() ? 'Chờ thanh toán' : 'Đã hết hạn';
+  const tickets = o.id === q ? o.tickets : o.tickets.filter(t => t.code === q);
+  $('#found').innerHTML = `<div class="card"><b>Đơn ${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}, ${vnd(o.amount)}<br>Trạng thái: ${status}</div>` +
+    ticketCards(tickets);
+  drawQR('#found');
+}
+function copyBtn(code){ return `<button type="button" data-copy="${code}" aria-label="Sao chép mã ${code}">Sao chép</button>`; }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    if (!ok) return toast('Không sao chép được, hãy chép tay');
+  }
+  toast('Đã sao chép ' + text);
+}
+function ticketCards(list){
+  return list.map(t => `<div class="card ticket center"><h2>${esc(t.type)}</h2>${t.name ? '<b>' + esc(t.name) + '</b>' : ''}<div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><p><small>${esc(INFO.intro)}</small></p><div class="qr" data-code="${t.code}"></div>
+    <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${t.used ? 'Đã soát vé' : 'Chưa sử dụng'}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`).join('');
+}
+function drawQR(box){
+  document.querySelectorAll(box + ' .qr').forEach(el => {
+    if (window.QRCode) new QRCode(el, {text:el.dataset.code, width:180, height:180});
+    else el.textContent = 'Không tải được QR, hãy lưu mã vé';
+  });
+}
+function receipt(o){
+  $('#receipt').innerHTML = `<div class="card center"><h2>✓ Đã thanh toán</h2><p>${esc(o.name)}, ${vnd(o.amount)}<br>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}</p>
+    <small>Hãy lưu mã đơn hoặc mã vé để tra cứu lại.</small></div>${ticketCards(o.tickets)}
+    <p class="center"><button type="button" data-again>Đặt thêm vé</button></p>`;
+  sub('receipt'); drawQR('#receipt');
+}
+$('#find').onsubmit = e => { e.preventDefault(); lookup(e.target.q.value); };
+$('#found').onclick = $('#receipt').onclick = e => {
+  if (e.target.dataset.copy) return copy(e.target.dataset.copy);
+  if (e.target.dataset.view) return lookup(e.target.dataset.view);
+  if (e.target.hasAttribute('data-again')) return sub('shop');
+  const code = e.target.dataset.png || e.target.dataset.pdf; if (!code) return;
+  saveTicket(code, !!e.target.dataset.pdf, e.currentTarget.querySelector(`.qr[data-code="${code}"] canvas`));
+};
+async function saveTicket(code, asPdf, qr){
+  if (!qr) return toast('Chưa tạo được mã QR, hãy kiểm tra mạng');
+  if (asPdf && !window.jspdf) return toast('Không tải được thư viện PDF, hãy lưu PNG');
+  const o = load().find(x => x.tickets.some(t => t.code === code)), t = o.tickets.find(x => x.code === code);
+  await document.fonts.ready;
+  const c = document.createElement('canvas'); c.width = 800; c.height = 1200;
+  const x = c.getContext('2d');
+  x.fillStyle = '#e9e4d6'; x.fillRect(0,0,800,1200);
+  x.fillStyle = '#1f4d3f'; x.fillRect(0,0,800,190);
+  x.textAlign = 'center';
+  const line = (text, y, size, color = '#170807', weight = 700) => {
+    x.fillStyle = color; x.font = `${weight} ${size}px 'Be Vietnam Pro', sans-serif`; x.fillText(text, 400, y, 720);
+  };
+  const wrap = (text, y, size) => {
+    x.font = `400 ${size}px 'Be Vietnam Pro', sans-serif`;
+    let row = '';
+    for (const word of text.split(' ')) {
+      if (row && x.measureText(row + ' ' + word).width > 680) { line(row, y, size, '#170807', 400); y += size * 1.5; row = word; }
+      else row = row ? row + ' ' + word : word;
+    }
+    line(row, y, size, '#170807', 400); return y + size * 1.5;
+  };
+  line('ĐOÀN TÀU CONCERT', 95, 52, '#e9e4d6'); line(t.type, 155, 30, '#ffffff');
+  line(t.name || o.name, 275, 48);
+  line('Thời gian: ' + INFO.time, 340, 26); line('Địa điểm: ' + INFO.place, 385, 26);
+  x.fillStyle = '#fff'; x.fillRect(180,430,440,440); x.drawImage(qr, 200, 450, 400, 400);
+  line('Mã vé: ' + code, 920, 30);
+  wrap(INFO.intro, 990, 24);
+  line('Xuất trình vé này tại cổng. Mỗi mã chỉ vào được một lần.', 1160, 22, '#b93a17');
+  let data = await new Promise(done => c.toBlob(done, 'image/png'));
+  if (asPdf) {
+    const pdf = new window.jspdf.jsPDF({unit:'mm', format:[100,150]});
+    pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, 100, 150); data = pdf.output('blob');
+  }
+  const filename = 've-' + code + (asPdf ? '.pdf' : '.png');
+  try {
+    if (window.claude?.use) {
+      const downloads = await window.claude.use('downloads');
+      if (!downloads) return toast('Trang này không cho tải tệp, hãy chụp màn hình vé');
+      await downloads.save({filename, data});
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click();
+    }
+  } catch { toast('Chưa lưu được vé'); }
+}
+
+// DEMO: bản thật phải gửi mã về email, không hiện thẳng trên web
+$('#forgot').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), phone = f.get('phone').trim(), email = f.get('email').trim().toLowerCase();
+  const list = load().filter(o => o.status === 'paid' && o.phone === phone && o.email.toLowerCase() === email);
+  $('#found').innerHTML = list.length ? list.reverse().map(o => `<div class="card"><b>Đơn ${o.id}</b> ${copyBtn(o.id)}<br>
+    ${o.tickets.length} vé, ${vnd(o.amount)}<br><button type="button" data-view="${o.id}">Xem vé</button></div>`).join('')
+    : '<div class="card">Không tìm thấy đơn đã thanh toán với thông tin này.</div>';
+};
+$('#back').onclick = () => sub('shop');
+
+function check(code){
+  code = code.trim().toUpperCase();
+  const o = load().find(x => x.status === 'paid' && x.tickets.some(t => t.code === code));
+  if (!o) return $('#result').innerHTML = '<div class="card"><h2>Vé không hợp lệ</h2></div>';
+  const t = o.tickets.find(x => x.code === code);
+  $('#result').innerHTML = `<div class="card ticket"><h2>${t.used ? 'Vé đã được soát' : 'Vé hợp lệ'}</h2>
+    <p>Tên trên vé: ${esc(t.name || o.name)}<br>Người đặt: ${esc(o.name)}, ${esc(o.phone)}<br>${esc(t.type)}, mã ${t.code}${t.used ? '<br>Soát lúc ' + new Date(t.used).toLocaleString('vi-VN') : ''}</p>
+    ${t.used ? '' : `<button data-confirm="${t.code}">Xác nhận soát vé</button>`}</div>`;
+}
+$('#result').onclick = e => {
+  const code = e.target.dataset.confirm; if (!code) return;
+  const orders = load(), t = orders.flatMap(o => o.tickets).find(x => x.code === code);
+  if (t && !t.used) { t.used = Date.now(); save(orders); toast('Đã soát vé'); }
+  check(code);
+};
+$('#manual').onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
+
+let scanner = null, busy = false;
+async function stopScan(){
+  if (!scanner) return;
+  const s = scanner; scanner = null;
+  try { await s.stop(); s.clear(); } catch {}
+  $('#big').textContent = 'Quét QR';
+}
+$('#big').onclick = async () => {
+  if (busy) return;
+  busy = true;
+  if (scanner) await stopScan();
+  else if (!window.Html5Qrcode) toast('Không tải được thư viện quét, hãy nhập mã');
+  else try {
+    $('#result').innerHTML = '';
+    scanner = new Html5Qrcode('reader');
+    await scanner.start({facingMode:'environment'}, {fps:10, qrbox:220}, text => {
+      if (scanner) { stopScan(); check(text); }
+    });
+    $('#big').textContent = 'Tắt camera';
+  } catch { scanner = null; toast('Không mở được camera. Kiểm tra quyền hoặc nhập mã'); }
+  busy = false;
+};
+
+$('#login').onsubmit = e => {
+  e.preventDefault();
+  if (e.target.pass.value !== ADMIN_PASS) return toast('Sai mật khẩu');
+  e.target.hidden = true; e.target.reset(); $('#panel').hidden = false;
+};
+
+function sub(name){
+  if (name !== 'admin') stopScan();
+  for (const id of ['shop','receipt','mine','admin']) $('#' + id).hidden = id !== name;
+  document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('on', x.dataset.sub === name));
+  if (name === 'shop') renderBuy();
+  if (name === 'mine') { $('#find').reset(); $('#forgot').reset(); $('#found').innerHTML = ''; }
+  goTop();
+  animate($('#' + name));
+}
+function show(tab){
+  if (tab !== 'buy') stopScan();
+  document.querySelectorAll('main > section').forEach(x => x.hidden = x.id !== tab);
+  document.querySelectorAll('#menu button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
+  if (tab === 'buy') sub('shop');
+  goTop();
+  if (tab !== 'buy') animate($('#' + tab));
+}
+$('#menu').onclick = e => e.target.dataset.tab && show(e.target.dataset.tab);
+$('.subnav').onclick = e => e.target.dataset.sub && sub(e.target.dataset.sub);
+$('[data-go]').onclick = () => show('buy');
+$('#phase').onclick = e => e.target.dataset.goto && show(e.target.dataset.goto);
+setInterval(() => {
+  if (phase() !== shown) renderBuy();
+  else document.querySelectorAll('.clock').forEach(x => x.textContent = countdown());
+}, 1000);
+
+renderBuy();
+
+// ===== Hiệu ứng pixel =====
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let boost = 0;
+function ascii(){
+  const W = 80, H = 36, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', {willReadFrequently:true});
+  x.font = "800 20px Handjet, 'Be Vietnam Pro', sans-serif"; x.textAlign = 'center';
+  x.fillText('ĐOÀN', W/2, 17, W); x.fillText('TÀU', W/2, 34, W);
+  const d = x.getImageData(0,0,W,H).data;
+  const draw = shift => {
+    let out = '';
+    for (let j = 0; j < H; j++) { for (let i = 0; i < W; i++) out += d[(j*W+i)*4+3] > 100 ? '@#%*'[(i+j+shift)%4] : ' '; out += '\n'; }
+    $('#ascii').textContent = out;
+  };
+  draw(0);
+  let n = 0; setInterval(() => { if (!calm.matches && !$('#home').hidden) draw(++n); }, 220);
+}
+document.fonts.load('800 20px Handjet', 'ĐOÀN TÀU').then(ascii, ascii);
+
+const cv = $('#sky'), g = cv.getContext('2d');
+let W, H, stars = [], city = [];
+function build(){
+  W = cv.width = Math.ceil(innerWidth/4); H = cv.height = Math.ceil(innerHeight/4);
+  stars = Array.from({length:Math.ceil(W*H/600)}, () => ({x:Math.random()*W, y:Math.random()*H, v:.03 + Math.random()*.12}));
+  city = [];
+  for (let x = 0; x < W; ) {
+    const w = 12 + Math.random()*16 | 0, h = H*(.12 + Math.random()*.28) | 0, win = [];
+    for (let j = 4; j < h; j += 5) for (let i = 2; i < w-3; i += 5) if (Math.random() < .28) win.push([i,j]);
+    city.push({x, w, h, win}); x += w + 1;
+  }
+}
+function paint(t){
+  g.clearRect(0,0,W,H);
+  stars.forEach((st, i) => {
+    st.y = (st.y + st.v + boost) % H;
+    g.fillStyle = Math.sin(t/400 + i) > .6 ? '#fff' : '#6f8fa6'; g.fillRect(st.x|0, st.y|0, 1, 1 + (boost*3|0));
+  });
+  const lift = Math.min(scrollY/40, 14);
+  city.forEach((b, k) => {
+    const top = H - b.h + lift;
+    g.fillStyle = '#0d222e'; g.fillRect(b.x, top, b.w, b.h);
+    b.win.forEach(([i,j], n) => { g.fillStyle = Math.sin(t/900 + k*7 + n) > -.7 ? '#8a7038' : '#1d3440'; g.fillRect(b.x+i, top+j, 2, 2); });
+  });
+  boost *= .97;
+}
+let last = 0;
+function loop(t){ if (t - last > 40) { last = t; paint(t); } if (!calm.matches) requestAnimationFrame(loop); }
+addEventListener('resize', () => { build(); paint(0); }); build(); paint(0); requestAnimationFrame(loop);
+calm.addEventListener('change', () => calm.matches ? paint(0) : requestAnimationFrame(loop));
+
+// Nổ pixel khi bấm nút
+addEventListener('click', e => {
+  if (calm.matches || !window.gsap || !e.clientX || !e.target.closest('button')) return;
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('i'); d.className = 'px'; d.style.background = ['#ffc247','#ff6b45','#7fe0b0'][i%3];
+    document.body.append(d);
+    gsap.fromTo(d, {left:e.clientX, top:e.clientY}, {x:gsap.utils.random(-70,70), y:gsap.utils.random(-70,50), autoAlpha:0, duration:.6, ease:'power2.out', onComplete:() => d.remove()});
+  }
+});
+if (window.gsap) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  gsap.to('.sprite', {y:-18, rotation:12, duration:1.6, ease:'steps(8)', stagger:.4, repeat:-1, yoyo:true});
+});
+
+// Nhạc 8-bit tự tạo, chỉ phát khi người dùng bấm
+let audio = null, timer = null;
+function note(f, len, vol, type){
+  const o = audio.createOscillator(), v = audio.createGain(), now = audio.currentTime;
+  o.type = type; o.frequency.value = f; v.gain.setValueAtTime(vol, now); v.gain.exponentialRampToValueAtTime(.001, now + len);
+  o.connect(v).connect(audio.destination); o.start(now); o.stop(now + len);
+}
+$('#play').onclick = e => {
+  const b = e.currentTarget;
+  if (timer) { clearInterval(timer); timer = null; audio.suspend(); b.textContent = '▶ PLAY'; b.setAttribute('aria-pressed','false'); return; }
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return toast('Trình duyệt không hỗ trợ âm thanh');
+  audio ||= new Ctx(); audio.resume(); boost = 3;
+  note(311, .9, .06, 'sawtooth'); note(370, .9, .06, 'sawtooth'); // còi tàu
+  const tune = [262,330,392,523,392,330,294,370,440,587,440,370];
+  let i = 0;
+  timer = setInterval(() => { note(tune[i % tune.length], .18, .035, 'square'); if (i % 2 === 0) note(i % 4 ? 98 : 65, .12, .08, 'triangle'); i++; }, 190);
+  b.textContent = '■ DỪNG'; b.setAttribute('aria-pressed','true');
+};
+
+// ===== Hiệu ứng GSAP. Không tải được thư viện thì web vẫn hiển thị bình thường =====
+const motion = window.gsap && window.ScrollTrigger ? gsap.matchMedia() : null;
+if (motion) gsap.registerPlugin(ScrollTrigger);
+
+// Tách tiêu đề theo từng từ (giữ nguyên dấu tiếng Việt và thẻ <br>)
+function splitWords(el){
+  if (el.dataset.split) return;
+  el.dataset.split = 1;
+  [...el.childNodes].filter(n => n.nodeType === 3).forEach(node => {
+    node.replaceWith(...node.textContent.split(/(\s+)/).filter(Boolean).map(part => {
+      if (!part.trim()) return document.createTextNode(part);
+      const word = document.createElement('span'); word.className = 'w'; word.textContent = part;
+      return word;
+    }));
+  });
+}
+function animate(root){
+  if (!motion) return;
+  motion.revert(); // dọn hiệu ứng của trang trước
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    // chuyển trang
+    gsap.from(root, {autoAlpha:0, y:32, duration:.45, ease:'power2.out', clearProps:'all'});
+    // chữ hiện từng từ
+    root.querySelectorAll('h1:not(#ascii), .title').forEach(title => {
+      splitWords(title);
+      gsap.from(title.querySelectorAll('.w'), {autoAlpha:0, y:28, rotationX:-70, duration:.6, stagger:.07, delay:.1,
+        ease:'back.out(1.6)', clearProps:'all', scrollTrigger:{trigger:title, start:'top bottom', once:true}});
+    });
+    // khối nội dung hiện khi cuộn tới
+    gsap.set(root.querySelectorAll('.card, .rv'), {autoAlpha:0, y:40});
+    ScrollTrigger.batch(root.querySelectorAll('.card, .rv'), {start:'top bottom', once:true,
+      onEnter: items => gsap.to(items, {autoAlpha:1, y:0, duration:.55, stagger:.08, ease:'power3.out', overwrite:true, clearProps:'all'})});
+    const train = root.querySelector('#train');
+    if (train) gsap.fromTo(train, {x:() => innerWidth * .35}, {x:() => -Math.max(0, train.scrollWidth - innerWidth), ease:'none',
+      scrollTrigger:{trigger:train.parentNode, start:'top bottom', end:'bottom top', scrub:.6, invalidateOnRefresh:true}});
+  });
+  lenis?.resize();
+  ScrollTrigger.refresh();
+}
+// Cuộn mượt Lenis, chạy chung nhịp với GSAP
+if (motion && window.Lenis) {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    lenis = new Lenis({autoRaf:false, lerp:.1});
+    const off = lenis.on('scroll', ScrollTrigger.update);
+    const update = time => lenis.raf(time * 1000);
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+    return () => { // khi người dùng bật "giảm chuyển động"
+      gsap.ticker.remove(update); off(); lenis.destroy(); lenis = null;
+      gsap.ticker.lagSmoothing(500, 33);
+    };
+  });
+}
+if (motion) {
+  gsap.from('header', {y:-60, autoAlpha:0, duration:.5, ease:'power2.out', clearProps:'all'});
+  animate($('#home'));
+}
+</script>
+</body>
+</html>
