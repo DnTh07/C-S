@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đoàn Tàu Concert</title>
 <meta name="claude:search" content="Web bán vé thử nghiệm cho Đoàn Tàu Concert, chương trình ca nhạc gây quỹ. Đặt vé preorder hoặc chính thức, nhận vé QR, tra cứu và soát vé. Phong cách bảng giờ tàu.">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:wght@800&family=Handjet:wght@800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <style>
@@ -14,13 +14,13 @@
 :root[data-theme="dark"]{color-scheme:dark;--bg:#101a17;--panel:#192622;--line:#cfc8b4;--text:#eee8d8;--muted:#a4b0a9;--amber:#ff8a5c;--paper:#17231f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Be Vietnam Pro',sans-serif;overflow-x:clip}
-h1,h2,.title,.display{font-family:'Bricolage Grotesque','Be Vietnam Pro',sans-serif;font-weight:800;line-height:1.08;text-transform:uppercase;margin:0 0 16px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Lora',serif;overflow-x:clip}
+h1,h2,.title,.display{font-family:'Lora',serif;font-weight:800;line-height:1.08;text-transform:uppercase;margin:0 0 16px}
 h1{font-size:clamp(44px,9vw,120px)}h2{font-size:28px}
-.pixel{font-family:'Handjet',monospace;font-weight:800;letter-spacing:.06em}
+.pixel{font-family:'Lora',serif;font-weight:800;letter-spacing:.06em}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:2px solid var(--line);z-index:5}
 nav{display:flex;overflow-x:auto;max-width:1200px;margin:auto}
-button{font:700 15px 'Be Vietnam Pro',sans-serif;border:2px solid var(--line);border-radius:0;background:var(--text);color:var(--bg);padding:10px 18px;cursor:pointer}
+button{font:700 15px 'Lora',serif;border:2px solid var(--line);border-radius:0;background:var(--text);color:var(--bg);padding:10px 18px;cursor:pointer}
 button:hover{background:var(--amber);color:var(--bg)}button:active{transform:translateY(2px)}button:disabled{opacity:.35;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 nav button{background:none;color:var(--text);border:0;white-space:nowrap;padding:16px}
@@ -32,13 +32,13 @@ main{max-width:1200px;margin:auto;padding:40px 24px 150px}
 .stub{border-left:3px dashed var(--line);padding-left:24px}
 .band{background:var(--green);margin:48px calc(50% - 50vw);padding:40px 0 0;overflow:hidden;border-bottom:12px double #e9e4d6}
 #train{display:flex;gap:10px;width:max-content;padding:0 24px}
-.car{width:300px;height:130px;background:#e9e4d6;color:#14231f;padding:12px 16px;position:relative;font:800 28px 'Handjet',monospace;margin-bottom:14px;background-image:repeating-linear-gradient(90deg,transparent 0 16px,#14231f 16px 58px,transparent 58px 68px);background-size:100% 44px;background-repeat:no-repeat;background-position:0 66px}
+.car{width:300px;height:130px;background:#e9e4d6;color:#14231f;padding:12px 16px;position:relative;font:800 28px 'Lora',serif;margin-bottom:14px;background-image:repeating-linear-gradient(90deg,transparent 0 16px,#14231f 16px 58px,transparent 58px 68px);background-size:100% 44px;background-repeat:no-repeat;background-position:0 66px}
 .car:first-child{clip-path:polygon(70px 0,100% 0,100% 100%,0 100%,0 60%)}.car:first-child{text-align:right}
-.lead{font:800 clamp(28px,4.5vw,56px)/1.25 'Bricolage Grotesque',sans-serif;max-width:18ch;margin:80px 0 80px auto}
+.lead{font:800 clamp(28px,4.5vw,56px)/1.25 'Lora',serif;max-width:18ch;margin:80px 0 80px auto}
 .line{border-left:8px solid var(--amber);margin-left:8px}.stop{position:relative;padding:0 0 64px 36px}
 .stop::before{content:'';position:absolute;left:-16px;top:4px;width:16px;height:16px;border:4px solid var(--line);background:var(--bg);border-radius:50%}
 .board{border-top:6px solid var(--line)}.board>div{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:baseline;border-bottom:2px solid var(--line);padding:22px 0}
-.board b{font:800 clamp(24px,5vw,56px)/1.15 'Bricolage Grotesque',sans-serif}
+.board b{font:800 clamp(24px,5vw,56px)/1.15 'Lora',serif}
 .mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:20px 16px}
 .slot{display:grid;place-items:center;min-height:130px;color:var(--muted);background:repeating-linear-gradient(135deg,var(--panel) 0 12px,transparent 12px 24px)}
 .tier{border-top:2px solid var(--line);padding:32px 0;display:flex;flex-wrap:wrap;gap:24px}.tier h2{width:200px}.tier .slot{flex:1;min-width:120px}
@@ -50,7 +50,7 @@ details{border-bottom:2px solid var(--line);padding:18px 0}summary{font-weight:7
 .title{font-size:clamp(44px,7vw,84px)}
 #types{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line)}
 .pick{display:flex;flex-direction:column;text-align:left;background:var(--amber);color:var(--bg);border:0;padding:18px}
-.pick:disabled{background:none;color:var(--text)}.pick b{font:800 30px 'Handjet',monospace}.pick small{color:inherit}.money{font:800 30px 'Handjet',monospace}
+.pick:disabled{background:none;color:var(--text)}.pick b{font:800 30px 'Lora',serif}.pick small{color:inherit}.money{font:800 30px 'Lora',serif}
 input{width:100%;font:inherit;padding:10px 0;margin:0 0 18px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;color:var(--text)}
 .qty{display:flex;flex-wrap:wrap}.qty button{background:none;color:var(--text)}.qty button.on{background:var(--text);color:var(--bg)}
 .agree{display:flex;gap:10px}.agree input{width:20px;height:20px;flex:none;accent-color:var(--amber)}
@@ -68,13 +68,64 @@ input{width:100%;font:inherit;padding:10px 0;margin:0 0 18px;border:0;border-bot
 :root:root:root{color-scheme:dark;--bg:#07131c;--panel:#112733;--line:#d9e6d8;--text:#f1eedd;--muted:#a9bdb8;--amber:#ffc247;--paper:#0f222c;--green:#14463b}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;pointer-events:none}
 h1,.title{text-shadow:4px 4px 0 #b93a17}
-#ascii{font:700 clamp(5px,1.15vw,13px)/1 'Space Mono',monospace;white-space:pre;color:var(--amber);text-shadow:0 0 8px #ffc247aa;margin:0;overflow:hidden}
-.play{font:800 30px 'Handjet',monospace;background:var(--amber);color:#14231f;border:0;box-shadow:6px 6px 0 #b93a17;margin-top:20px}
-.sprite{position:absolute;font:800 40px 'Handjet',monospace;color:var(--amber);text-shadow:0 0 12px currentColor;pointer-events:none}
+#ascii{font:700 clamp(5px,1.15vw,13px)/1 'Courier Prime',monospace;white-space:pre;color:var(--amber);text-shadow:0 0 8px #ffc247aa;margin:0;overflow:hidden}
+.play{font:800 30px 'Lora',serif;background:var(--amber);color:#14231f;border:0;box-shadow:6px 6px 0 #b93a17;margin-top:20px}
+.sprite{position:absolute;font:800 40px 'Lora',serif;color:var(--amber);text-shadow:0 0 12px currentColor;pointer-events:none}
 .poster{position:relative}
 .px{position:fixed;width:7px;height:7px;pointer-events:none;z-index:20}
 .stop h2,.board b,.tier h2{color:var(--amber)}
 .slot:hover,.board>div:hover{outline:2px solid var(--amber);outline-offset:4px}
+nav{justify-content:center;flex-wrap:wrap;overflow:visible}
+nav button{text-transform:uppercase;padding:14px 12px}
+nav button[data-tab="buy"]{margin-left:0}
+h1{font-size:clamp(38px,8vw,96px)}
+#ascii{font-size:min(13px,calc((100vw - 48px)/48));justify-self:center}
+.band{margin:40px calc(50% - 50vw);padding:24px 0;color:#f1eedd;border:0}
+.hint,.arrows{text-align:center;margin:0 16px 12px}
+#rail{--w:min(78vw,440px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;user-select:none;scrollbar-width:none;overscroll-behavior-x:contain}
+#rail.drag{scroll-snap-type:none;cursor:grabbing}
+#rail::before,#rail::after{content:'';flex:0 0 max(0px,calc(50% - var(--w)/2 - 16px))}
+.station{flex:0 0 var(--w);scroll-snap-align:center;text-align:center}
+.station h3{font:800 24px 'Lora',serif;color:#ffc247;margin:16px 0 4px}.station p{margin:0 auto;max-width:32ch}
+#rail .car{width:100%;height:120px;background:#e9e4d6;background-image:none;clip-path:none;position:relative;margin:0;padding:0;border-bottom:8px solid #ffc247}
+#rail .car i{position:absolute;left:12%;right:8%;top:24px;height:44px;background:repeating-linear-gradient(90deg,#14231f 0 44px,transparent 44px 62px)}
+#rail .car.loco{border-radius:64px 0 0 0}#rail .car.loco i{left:24%}
+#rail .car::before,#rail .car::after{content:'';position:absolute;bottom:-26px;width:30px;height:30px;border-radius:50%;background:#07131c;border:5px solid #d9e6d8;left:14%}
+#rail .car::after{left:auto;right:14%}
+.station h3{margin-top:40px}
+.club{display:grid;gap:40px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.photos .slot{aspect-ratio:4/5}.photos .slot:first-child{grid-column:1/-1;aspect-ratio:4/3}
+@media(min-width:820px){.club{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding:12px 4px}
+ main{padding:20px 16px 150px}h1,.title{font-size:40px;text-shadow:3px 3px 0 #b93a17}h2{font-size:22px}
+ .poster{min-height:0;gap:24px;text-align:center}.stub{border-left:0;border-top:3px dashed var(--line);padding:20px 0 0}
+ .stub>button{width:100%;padding:16px}.sprite{display:none}.clock{font-size:22px!important}
+ .board>div{grid-template-columns:56px 1fr;gap:10px;padding:16px 0}.board small{grid-column:2}
+}
+section{scroll-margin-top:90px;padding:48px 0;min-height:60vh}#home{padding-top:0}#buy{max-width:980px;margin:auto}
+body:not(.in-buy) #bar{display:none}
+h1,h2,h3,.title,button,input,.pixel{font-family:'Lora',serif}
+#film{display:flex;align-items:center;overflow-x:auto;cursor:grab;user-select:none;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(50% - 50vw);padding:40px 6vw}
+#film.drag{cursor:grabbing}
+.canister{flex:0 0 90px;height:200px;background:#ffc247;color:#14231f;border-block:14px solid #b93a17;writing-mode:vertical-rl;text-align:center;font:700 22px/90px 'Lora',serif}
+.year{flex:none;background:#020608;padding:0 8px;position:relative}
+.year>b{position:absolute;top:-34px;left:12px;font:italic 700 24px 'Lora',serif;color:#ffc247}
+.year>div{display:flex;gap:10px;padding:22px 0;background:repeating-linear-gradient(90deg,#e9e4d6 0 10px,transparent 10px 22px) top 6px left/100% 9px no-repeat,repeating-linear-gradient(90deg,#e9e4d6 0 10px,transparent 10px 22px) bottom 6px left/100% 9px no-repeat}
+.frame{margin:0;width:200px;text-align:center}.frame>div{height:150px;display:grid;place-items:center;background:var(--panel);color:var(--muted)}.frame figcaption{font:italic 13px 'Lora',serif;color:#e9e4d6}
+#last{transition:transform .5s;transform-origin:right center;position:relative}#last.zoom{transform:scale(1.22);z-index:2;outline:3px solid #ffc247;background:#020608}
+#finale{max-width:60ch;margin:24px auto;text-align:center}
+#guests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.mystery{margin:0;background:#e9e4d6;color:#14231f;padding:12px;text-align:center;font-weight:700}
+.mystery>div{aspect-ratio:3/4;display:grid;place-items:center;font:700 56px 'Lora',serif;color:#b93a17;border:1px solid #9b9484;margin-bottom:10px;background:linear-gradient(to top right,transparent 49.7%,#9b9484 50%,transparent 50.3%),linear-gradient(to top left,transparent 49.7%,#9b9484 50%,transparent 50.3%)}
+.mystery img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mystery:nth-child(even){transform:rotate(1.5deg)}.mystery:nth-child(odd){transform:rotate(-1.5deg)}
+@media(max-width:700px){section{padding:32px 0}#guests{grid-template-columns:1fr 1fr;gap:12px}.frame{width:160px}.frame>div{height:120px}.canister{flex-basis:60px;line-height:60px;height:160px}#last.zoom{transform:scale(1.12)}}
+nav button[data-tab="buy"]{font-weight:700;font-size:17px;box-shadow:inset 0 0 0 3px #f1eedd}
+.cta{text-align:center;margin-top:40px}.cta button{background:var(--amber);color:#14231f;border:0;font-size:18px;padding:14px 36px;box-shadow:5px 5px 0 #b93a17}
+#form{background:#f3efe3;color:#14231f;padding:24px;--line:#8d877a;--text:#14231f;--bg:#f3efe3;--amber:#b93a17}
+#form input:not([type=checkbox]){background:#fff;color:#14231f;border:1px solid #8d877a;padding:12px;margin-top:4px}
+textarea,input[type=file]{width:100%;font:inherit;background:#fff;color:#14231f;padding:8px;margin-bottom:12px}
+footer{border-top:2px solid var(--line);margin-top:40px;padding-top:16px}.clock{font-size:24px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -83,39 +134,38 @@ h1,.title{text-shadow:4px 4px 0 #b93a17}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<header><nav id="menu"><button data-tab="home" class=on>Trang chủ</button><button data-tab="about">Giới thiệu</button><button data-tab="artists">Nghệ sĩ</button><button data-tab="moments">Khoảnh khắc</button><button data-tab="buy">Mua vé</button><button data-tab="sponsors">Nhà tài trợ</button><button data-tab="info">Thông tin</button></nav></header>
+<header><nav id="menu"><button data-tab="home" class=on>Trang chủ</button><button data-tab="about">Giới thiệu</button><button data-tab="journey">Hành trình</button><button data-tab="artists">Khách mời</button><button data-tab="buy">Mua vé</button><button data-tab="info">Thông tin</button></nav></header>
 <main>
   <section id="home">
     <div class="poster">
-      <div><h1 id="ascii" aria-label="Đoàn Tàu"></h1>
-        <button type="button" class="play" id="play" aria-pressed="false">▶ PLAY</button> <small>Bấm để nghe nhạc tàu</small></div>
-      <span class="sprite" style="left:58%;top:4%" aria-hidden="true">✦</span><span class="sprite" style="left:2%;top:0" aria-hidden="true">♪</span><span class="sprite" style="left:48%;bottom:4%;color:#7fe0b0" aria-hidden="true">♫</span>
+      <h1 id="ascii" aria-label="Đoàn Tàu"></h1>
       <div class="stub"><p><b>Ca nhạc gây quỹ từ thiện</b><br>[Ngày diễn]<br>[Địa điểm]</p><div id="status"></div><button data-go="buy">Lên tàu, mua vé →</button></div>
     </div>
-    <div class="band" aria-hidden="true"><div id="train"><div class="car">ĐOÀN TÀU →</div><div class="car">TOA 1 · ÂM NHẠC</div><div class="car">TOA 2 · KÝ ỨC</div><div class="car">TOA 3 · SẺ CHIA</div><div class="car">GA CUỐI</div></div></div>
-    <p class="lead rv">Một tấm vé, một chỗ trên chuyến tàu, một phần gửi đến người cần.</p>
+    <div class="band"><p class="hint">Kéo hoặc vuốt ngang để tàu qua 3 trạm</p>
+      <div id="rail" tabindex="0" role="region" aria-label="Ba trạm của đoàn tàu"><div class="station"><div class="car loco" aria-hidden="true"><i></i></div><h3>Trạm 1 · Âm nhạc</h3><p>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 2 · Ký ức</h3><p>Cùng nhau sống lại những khoảnh khắc đáng nhớ.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 3 · Sẻ chia</h3><p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p></div></div>
+      <p class="arrows"><button type="button" data-move="-1" aria-label="Trạm trước">←</button> <button type="button" data-move="1" aria-label="Trạm sau">→</button></p>
+    </div>
+  <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="about" hidden><div class="split"><h1>Hành trình</h1><div>
-    <p class="rv">Đoàn Tàu Concert là chương trình ca nhạc gây quỹ từ thiện. [Câu chuyện của ban tổ chức]</p>
-    <div class="line"><div class="stop rv"><h2>Ga khởi hành</h2>Mở preorder. [Ngày]</div><div class="stop rv"><h2>Ga giữa</h2>Mở bán chính thức. [Ngày]</div><div class="stop rv"><h2>Ga cuối</h2>Đêm diễn. [Ngày]</div></div></div></div>
+  <section id="about"><h1>Về CLB</h1><div class="club">
+    <div class="photos"><div class="slot rv">[Ảnh CLB 1]</div><div class="slot rv">[Ảnh CLB 2]</div><div class="slot rv">[Ảnh CLB 3]</div></div>
+    <div><div class="rv"><h2>Thành lập</h2><p>[CLB ra đời năm nào, do ai, bắt đầu từ đâu]</p></div>
+    <div class="rv"><h2>Sứ mệnh</h2><p>[CLB theo đuổi điều gì, hướng đến ai]</p></div>
+    <div class="rv"><h2>Hoạt động</h2><p>[Các chương trình, dự án tiêu biểu]</p></div></div>
+  </div><p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="artists" hidden><h1>Bảng giờ<br>đêm diễn</h1><div class="board"><div class="rv"><span class="pixel">[Giờ]</span><b>Soát vé</b><small>Cổng chính</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 1]</b><small>Toa 1</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 2]</b><small>Toa 2</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 3]</b><small>Toa 3</small></div><div class="rv"><span class="pixel">[Giờ]</span><b>[Nghệ sĩ 4]</b><small>Ga cuối</small></div></div></section>
-  <section id="moments" hidden><h1>Qua ô cửa</h1><div class="mosaic"><div class="slot rv" style="grid-column:1/9;min-height:420px;margin-top:0px">[Ảnh 1]</div><div class="slot rv" style="grid-column:9/13;min-height:260px;margin-top:110px">[Ảnh 2]</div><div class="slot rv" style="grid-column:2/6;min-height:300px;margin-top:0px">[Ảnh 3]</div><div class="slot rv" style="grid-column:7/13;min-height:240px;margin-top:60px">[Ảnh 4]</div></div></section>
-  <section id="sponsors" hidden><h1>Người giữ<br>đường ray</h1>
-    <div class="tier rv"><h2>Kim cương</h2><div class="slot" style="min-height:240px">[Logo]</div></div>
-    <div class="tier rv"><h2>Vàng</h2><div class="slot">[Logo]</div><div class="slot">[Logo]</div></div>
-    <div class="tier rv"><h2>Đồng hành</h2><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div><div class="slot" style="min-height:70px">[Logo]</div></div>
-    <p class="lead rv">Đồng hành cùng chuyến tàu: [email ban tổ chức]</p>
+  <section id="journey"><h1>Hành trình</h1>
+    <p class="rv">[Dự án này là gì]. [Mục đích của dự án]. Bắt đầu từ năm [năm].</p>
+    <p class="hint">Kéo hoặc vuốt cuộn phim để đi qua từng năm</p>
+    <div id="film" tabindex="0" role="region" aria-label="Cuộn phim hành trình"><div class="canister" aria-hidden="true">ĐOÀN TÀU</div><div class="year"><b>[Năm đầu]</b><div><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure></div></div><div class="year"><b>[Năm tiếp theo]</b><div><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 3</figcaption></figure></div></div><div class="year"><b>2027</b><div><figure class="frame" id="last"><div>[Poster 2027]</div><figcaption>Đoàn Tàu Concert</figcaption></figure></div></div></div>
+    <p class="arrows"><button type="button" data-film="-1" aria-label="Lùi phim">←</button> <button type="button" data-film="1" aria-label="Tua phim">→</button></p>
+    <div id="finale" hidden><h2>Concert 2027</h2><h3>Tên gọi</h3><p>Đoàn Tàu Concert. [Vì sao chọn tên này]</p><h3>Mục đích</h3><p>[Gây quỹ cho ai, để làm gì]</p><h3>Ý nghĩa</h3><p>[Thông điệp của năm nay]</p></div>
+  <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="info" hidden><h1>[Tên<br>địa điểm]</h1><p class="rv">[Địa chỉ đầy đủ]</p><div class="split" style="margin-top:80px">
-    <h2>Hỏi đáp</h2><div>
-    <details><summary>Nhận vé ở đâu?</summary>Vào Mua vé, chọn Tra cứu vé, nhập mã đơn. Đưa mã QR khi vào cổng.</details>
-    <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
-    <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
-    <p class="rv"><b>Liên hệ</b><br>[Số điện thoại] · [Email] · [Fanpage]</p></div></div>
+  <section id="artists"><h1>Khách mời</h1><p class="rv" id="guestnote">Những vị khách vẫn còn là bí mật.</p><div id="guests"></div><p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="buy" hidden>
-    <div class="subnav"><button data-sub="shop" class="on">Chọn vé</button><button data-sub="mine">Tra cứu vé</button><button data-sub="admin">Soát vé</button></div>
+  <section id="buy">
+    <div class="subnav"><button data-sub="shop" class="on">Chọn vé</button><button data-sub="mine">Tra cứu vé</button></div>
     <div id="shop">
     <div id="phase"></div>
     <div class="cols"><div>
@@ -124,11 +174,12 @@ h1,.title{text-shadow:4px 4px 0 #b93a17}
     <div id="summary"></div>
     </div><div>
     <form id="form" class="card">
+<h2>Thông tin người mua vé</h2>
       <label>Họ và tên người đặt<input name="name" required minlength="2" maxlength="100"></label>
-      <div id="names"></div>
+      
       <label>Số điện thoại<input name="phone" required pattern="0[0-9]{9}" title="10 số, bắt đầu bằng 0" inputmode="tel"></label>
       <label>Link Facebook cá nhân<input name="facebook" required placeholder="facebook.com/ten-cua-ban"></label>
-      <label>Địa chỉ email nhận vé<input name="email" type="email" required></label>
+      <label>Địa chỉ email<input name="email" type="email" required></label>
       <div id="qtybox"></div>
       <label class="agree"><input type="checkbox" required> Tôi xác nhận thông tin đã nhập là chính xác và đồng ý với quy định tham gia.</label>
     </form>
@@ -142,42 +193,43 @@ h1,.title{text-shadow:4px 4px 0 #b93a17}
     <div id="receipt" hidden></div>
     <div id="mine" hidden><div class="lookup">
       <h1>Tra cứu đơn &amp;<br>mã vé điện tử</h1>
-      <p>Nhập <b>MÃ ĐƠN HÀNG</b> hoặc <b>MÃ VÉ CHECK-IN</b> để kiểm tra trạng thái và tải mã QR:</p>
-      <form id="find"><input name="q" required aria-label="Mã đơn hoặc mã vé" placeholder="Nhập mã đơn hàng hoặc mã vé..." autocomplete="off"><button class="wide">Kiểm tra ngay</button></form>
-      <details style="margin-top:16px"><summary><b>Quên mã vé?</b></summary>
-        <p>Nhập đúng số điện thoại và email đã dùng khi mua.</p>
-        <form id="forgot"><input name="phone" required inputmode="tel" pattern="0[0-9]{9}" placeholder="Số điện thoại" aria-label="Số điện thoại"><input name="email" type="email" required placeholder="Email" aria-label="Email"><button class="wide">Tìm đơn của tôi</button></form>
-      </details>
-      <div id="found" aria-live="polite"></div>
+      
+      <p>Nhập <b>mã vé</b> hoặc <b>mã đơn</b> để xem vé và mã QR. Nhập <b>số điện thoại đặt vé</b> để xem đã thanh toán, đã check-in hay chưa.</p>
+<form id="find"><input name="q" required aria-label="Mã đơn hoặc mã vé" placeholder="Mã vé, mã đơn hoặc số điện thoại" autocomplete="off"><button class="wide">Kiểm tra ngay</button></form>
+            <div id="found" aria-live="polite"></div>
       <hr style="border:0;border-top:1px dashed #b9aa98;margin:24px 0 0">
       <button type="button" class="back" id="back">← Quay lại trang đặt vé</button>
     </div></div>
-    <div id="admin" hidden>
+    
+  </section>
+  <section id="info"><h1>Thông tin</h1><p class="rv"><b>Địa điểm</b><br>[Tên địa điểm], [Địa chỉ đầy đủ]</p>
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Nhận vé ở đâu?</summary>Sau khi thanh toán, web hiện vé kèm mã QR. Hãy lưu vé; muốn xem lại, vào Mua vé, chọn Tra cứu vé.</details>
+    <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
+    <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
+    <p class="rv"><b>Liên hệ</b><br>[Số điện thoại] · [Email] · [Fanpage]</p>
+  <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
+  </section>
+<footer><button type="button" class="back" id="openadmin">Quản trị</button>
+<div id="admin" hidden>
     <form id="login" class="card">
       <label>Mật khẩu quản trị<input type="password" name="pass" required></label>
       <button>Vào chế độ admin</button>
     </form>
     <div id="panel" hidden>
+<h2>Bán hàng</h2><div id="stats"></div><button type="button" id="reload">Cập nhật số liệu</button><form id="settings" class="card"></form>
+<h2>Soát vé</h2>
       <button id="big">Quét QR</button>
       <div id="reader"></div>
       <form id="manual" class="card"><label>Hoặc nhập mã vé<input name="code" required></label><button>Kiểm tra</button></form>
       <div id="result"></div>
-    </div>
-    </div>
-  </section>
+    <details><summary>Nội dung, hình ảnh, khách mời</summary><form id="editor"></form></details>
+</div>
+    </div></footer>
 </main>
 <div id="toast" role="status" hidden></div>
 <script>
-// DEMO: dữ liệu và mật khẩu nằm ở trình duyệt, chưa an toàn để bán thật.
-const ADMIN_PASS = 'admin123', KEY = 'doantau-v3', HOLD = 10 * 60 * 1000, MAX = 5;
-// Sửa giờ mở bán, giá và số lượng ở đây
-const OPEN_AT = new Date('2027-01-01T20:00:00+07:00').getTime();
-const SALES = {
-  pre: [{id:'pre', name:'Vé Preorder', price:299000, quota:10}],
-  official: [{id:'official', name:'Vé Chính thức', price:339000, quota:200}]
-};
-const ALL = [...SALES.pre, ...SALES.official];
-// Thông tin in trên vé: sửa tại đây
+// Thông tin in trên vé: sửa tại đây (giá, số lượng, giờ mở bán sửa trong Supabase)
 const INFO = {time:'[Thời gian]', place:'[Địa điểm]',
   intro:'Đoàn Tàu Concert là chương trình ca nhạc gây quỹ từ thiện. Mỗi tấm vé là một phần đóng góp của bạn cho cộng đồng.'};
 const $ = s => document.querySelector(s);
@@ -186,306 +238,198 @@ function goTop(){ lenis ? lenis.scrollTo(0, {immediate:true, force:true}) : scro
 function goTo(el){ lenis ? lenis.scrollTo(el, {offset:-90}) : el.scrollIntoView(); }
 const vnd = n => n.toLocaleString('vi-VN') + ' ₫';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const rid = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
-const load = () => { if (memory) return memory; try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-let memory = null; // dùng khi trình duyệt chặn lưu trữ
-const save = orders => { try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch { memory = orders; } };
-const cart = Object.fromEntries(ALL.map(t => [t.id, 0]));
-const clearCart = () => ALL.forEach(t => cart[t.id] = 0);
-let current = null;
+const NAMES = {pre:'Vé Preorder', official:'Vé Chính thức'};
+let stock = null, qty = 1, sending = false, requestId = null, password = '', shown = 'loading', scanner = null;
+const seen = new Map();
 
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.hidden = true, 2800);
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.hidden = true, 3500);
 }
-const active = o => o.status === 'paid' || o.expires > Date.now();
-const left = (type, orders = load()) =>
-  type.quota - orders.filter(active).reduce((s,o) => s + (o.items[type.id] || 0), 0);
-// pre: đang preorder | wait: preorder hết, chờ giờ | official: mở bán chính thức
-function phase(orders = load()){
-  const test = new URLSearchParams(location.search).get('phase'); // chỉ để xem thử
-  if (['pre','wait','official'].includes(test)) return test;
-  if (Date.now() >= OPEN_AT) return 'official';
-  return SALES.pre.some(t => left(t, orders) > 0) ? 'pre' : 'wait';
+async function api(url, body){
+  const r = await fetch(url, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {cache:'no-store'});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'SERVER');
+  return data;
 }
-const openText = () => new Date(OPEN_AT).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'});
 function countdown(){
-  const n = Math.max(0, Math.floor((OPEN_AT - Date.now()) / 1000));
+  const n = Math.max(0, Math.floor((Date.parse(stock.opensAt) - Date.now()) / 1000));
   return `${Math.floor(n/86400)} ngày ${Math.floor(n/3600)%24} giờ ${Math.floor(n/60)%60} phút ${n%60} giây`;
 }
-const TITLES = {pre:'Đang mở preorder', wait:'Preorder đã hết', official:'Đang bán vé chính thức'};
-let shown = null;
-function renderStatus(ph){
-  const html = `<div class="card center"><h2>${TITLES[ph]}</h2>${ph === 'official' ? '' :
-    `<div>Mở bán chính thức: ${openText()}</div><div class="pixel clock" style="font-size:26px">${countdown()}</div>`}</div>`;
-  $('#status').innerHTML = html;
-  $('#phase').innerHTML = html + (ph !== 'wait' ? '' : `<div class="card"><h2>Tổng quan</h2>
-    <p>Đoàn Tàu Concert, chương trình ca nhạc gây quỹ từ thiện.<br>Thời gian: [Ngày diễn]<br>Địa điểm: [Địa điểm]</p>
-    <p><b>Giá vé chính thức</b><br>${SALES.official.map(t => t.name + ': ' + vnd(t.price)).join('<br>')}</p>
-    <p class="row"><button data-goto="about">Giới thiệu</button><button data-goto="artists">Nghệ sĩ</button><button data-goto="info">Địa điểm, FAQ</button></p></div>`);
-}
-const sum = () => ALL.reduce((s,t) => s + cart[t.id] * t.price, 0);
-
-let qty = 1;
+const phase = () => {
+  if (!stock) return 'loading';
+  if (Date.now() >= Date.parse(stock.opensAt)) return 'official';
+  return stock.types.pre.soldOut ? 'wait' : 'pre';
+};
 function renderBuy(){
-  const ph = current ? shown : phase(); // đang thanh toán thì giữ nguyên màn hình
-  if (ph !== shown) { if (!current) qty = 1; shown = ph; }
-  renderStatus(ph);
-  const sale = SALES[ph]?.[0];
-  if (!current) {
-    const max = sale ? Math.min(MAX, left(sale)) : 0;
-    clearCart();
-    if (max > 0) { qty = Math.min(Math.max(qty, 1), max); cart[sale.id] = qty; }
-  }
-  const count = sale ? cart[sale.id] : 0;
-  $('#types').innerHTML = ['pre','official'].map(k => {
-    const t = SALES[k][0], n = left(t), open = ph === k && n > 0;
-    const note = open ? 'Còn ' + n + ' vé' : n <= 0 ? 'Hết vé' : k === 'pre' ? 'Đã đóng' : 'Mở lúc ' + openText();
-    return `<button type="button" class="pick" ${open ? 'aria-pressed="true"' : 'disabled'}><span>${t.name}</span><b>${vnd(t.price)}</b><small>${note}</small></button>`;
-  }).join('');
-  $('#types').hidden = !!current;
-  $('#summary').innerHTML = `<div class="card">📅 ${esc(INFO.time)}<br>📍 ${esc(INFO.place)}</div>` + (count ? `<div class="card">
-    <div class="row"><span>Loại vé</span><b>${sale.name}</b></div>
-    <div class="row"><span>Đơn giá</span><span>${vnd(sale.price)}</span></div>
-    <div class="row"><span>Số lượng</span><b>${count} vé</b></div><hr>
-    <div class="row"><b>Tổng thanh toán</b><b class="money">${vnd(sum())}</b></div></div>` : '');
-  const max = sale ? Math.min(MAX, left(sale)) : 0;
-  $('#qtybox').innerHTML = `<p>Số lượng vé (tối đa ${MAX} vé mỗi lượt)</p><div class="qty">` +
-    Array.from({length:MAX}, (_, i) => `<button type="button" data-q="${i+1}" class="${i+1 === count ? 'on' : ''}" aria-pressed="${i+1 === count}" ${i+1 > max ? 'disabled' : ''}>${i+1} vé</button>`).join('') + '</div><br>';
-  $('#form').hidden = !!current || !sale || (!count);
-  $('#bar').hidden = !current && !count;
-  renderNames();
-  $('#total').textContent = vnd(sum());
-  $('#buyBtn').disabled = !sum() || !!current;
+  const ph = phase(), t = stock?.types[ph];
+  shown = ph;
+  const open = !!t && !t.soldOut && t.price > 0, total = open ? qty * t.price : 0;
+  const title = {loading:'Đang tải vé…', pre:'Đang mở pre-order', wait:'Pre-order đã hết', official:'Đang bán vé chính thức'}[ph];
+  const info = `<div class="card"><h2>${title}</h2>${stock && ph !== 'official' ? 'Mở bán chính thức: ' + new Date(stock.opensAt).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'}) + '<div class="pixel clock">' + countdown() + '</div>' : ''}</div>`;
+  $('#status').innerHTML = info; $('#phase').innerHTML = info;
+  const box = (name, on, text) => `<button type="button" class="pick" ${on ? '' : 'disabled'}><span>${name}</span><b>${text}</b></button>`;
+  const off = stock?.types.official;
+  $('#types').innerHTML = stock ? box(NAMES.pre, ph === 'pre', ph === 'pre' ? vnd(t.price) : 'Sold out') +
+    box(NAMES.official, ph === 'official' && open, ph !== 'official' ? 'Coming soon' : off.soldOut ? 'Sold out' : off.price ? vnd(off.price) : 'Đang cập nhật') : '';
+  $('#summary').innerHTML = `<div class="card">Thời gian<br><b>${esc(INFO.time)}</b></div><div class="card">Địa điểm<br><b>${esc(INFO.place)}</b></div>` +
+    (open ? `<div class="card"><div class="row"><span>${NAMES[ph]}</span><span>${qty} × ${vnd(t.price)}</span></div><div class="row"><b>Tổng thanh toán</b><b class="money">${vnd(total)}</b></div></div>` : '');
+  $('#qtybox').innerHTML = '<p>Số lượng vé</p><div class="qty">' + [1,2,3,4,5].map(n => `<button type="button" data-q="${n}" class="${n === qty ? 'on' : ''}">${n} vé</button>`).join('') + '</div><br>';
+  $('#form').hidden = !open; $('#bar').hidden = !open;
+  $('#total').textContent = vnd(total);
+  $('#buyBtn').disabled = !open || sending;
+  $('#buyBtn').textContent = sending ? 'Đang tạo mã QR…' : 'Quét mã thanh toán →';
 }
-// Mỗi vé một ô tên. 1 vé: không bắt buộc. Từ 2 vé: bắt buộc điền đủ.
-function renderNames(){
-  const seats = ALL.flatMap(t => Array(cart[t.id]).fill(t.name));
-  const old = [...document.querySelectorAll('#names input')].map(i => i.value);
-  $('#names').innerHTML = (seats.length ? seats : ['']).map((type, i) => `<label>Tên muốn hiển thị trên vé ${seats.length > 1 ? i+1 + ' (' + type + ')' : '(không bắt buộc)'}<input maxlength="40" ${seats.length > 1 ? 'required' : ''} value="${esc(old[i] || '')}"></label>`).join('')
-    + (seats.length > 1 ? '<p><small>Đặt từ 2 vé, vui lòng điền đủ tên cho từng vé.</small></p>' : '');
+async function refresh(){
+  try { stock = await api('/api/stock'); renderBuy(); }
+  catch { if (!stock) toast('Chưa kết nối được máy chủ'); }
 }
-$('#types').onclick = e => {
-  if (e.target.closest('.pick')) goTo($('#form'));
-};
-$('#qtybox').onclick = e => {
-  if (!e.target.dataset.q || current) return;
-  qty = +e.target.dataset.q; renderBuy();
-};
-$('#form').onsubmit = e => {
+$('#types').onclick = e => { if (e.target.closest('.pick')) goTo($('#form')); };
+$('#qtybox').onclick = e => { if (e.target.dataset.q && !sending) { qty = +e.target.dataset.q; requestId = null; renderBuy(); } };
+$('#form').oninput = () => requestId = null; // đổi thông tin thì là đơn mới
+$('#form').onsubmit = async e => {
   e.preventDefault();
-  if (current || !sum()) return;
-  const f = new FormData(e.target), name = f.get('name').trim();
-  if (name.length < 2) return toast('Vui lòng nhập họ tên');
-  const facebook = f.get('facebook').trim();
-  if (!/^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com)\/.+/i.test(facebook)) return toast('Link Facebook chưa đúng');
-  const names = [...document.querySelectorAll('#names input')].map(i => i.value.trim());
-  if (names.length > 1 && names.some(n => !n)) return toast('Vui lòng điền đủ tên cho từng vé');
-  const orders = load();
-  const ph = phase(orders);
-  if (ALL.some(t => cart[t.id] && !(SALES[ph] || []).includes(t))) { renderBuy(); return toast('Đợt bán vừa thay đổi, vui lòng chọn lại'); }
-  const short = ALL.find(t => cart[t.id] > left(t, orders));
-  if (short) { cart[short.id] = 0; renderBuy(); return toast(short.name + ' không còn đủ vé'); }
-  const order = {id:rid(), name, email:f.get('email'), phone:f.get('phone'), facebook, names, items:{...cart},
-    amount:sum(), status:'pending', expires: ph === 'pre' && OPEN_AT > Date.now() ? Math.min(Date.now() + HOLD, OPEN_AT) : Date.now() + HOLD, tickets:[]};
-  save([...orders, order]); current = order.id;
-  $('#pay').innerHTML = `<h2>Thanh toán ${vnd(order.amount)}</h2>
-    <p>Số lượng: ${order.names.length} vé. Đơn ${order.id}. Vé được giữ đến ${new Date(order.expires).toLocaleTimeString('vi-VN')}. Đây là thanh toán giả lập, sẽ thay bằng QR payOS.</p>
-    <div class="row"><button id="ok">Giả lập đã trả tiền</button><button id="cancel">Hủy đơn</button></div>`;
-  $('#pay').hidden = false; $('#form').hidden = true; renderBuy();
-  goTo($('#pay'));
-};
-
-$('#pay').onclick = e => {
-  if (!['ok','cancel'].includes(e.target.id)) return;
-  const orders = load(), o = orders.find(x => x.id === current);
-  let done = false;
-  if (e.target.id === 'cancel') save(orders.filter(x => x !== o));
-  else if (!o || o.expires <= Date.now()) toast('Đơn đã hết hạn, vui lòng đặt lại');
-  else if (o.status === 'pending') {
-    o.status = 'paid';
-    for (const t of ALL) for (let i = 0; i < o.items[t.id]; i++) o.tickets.push({code:rid(), type:t.name, name:o.names[o.tickets.length] || o.name, used:null});
-    save(orders); done = true;
+  if (sending || !stock) return;
+  const f = Object.fromEntries(new FormData(e.target));
+  requestId ||= crypto.randomUUID();
+  const body = {requestId, type:phase(), qty, name:f.name, phone:f.phone, email:f.email, facebook:f.facebook};
+  sending = true; renderBuy();
+  try {
+    const order = await api('/api/create-order', body);
+    try { localStorage.setItem('lastOrder', order.id); } catch {}
+    location.href = order.checkoutUrl;
+  } catch (err) {
+    requestId = null;
+    toast({SOLD_OUT:'Không còn đủ vé', CLOSED:'Đợt bán này đã đóng', INVALID:'Thông tin chưa hợp lệ', PAYOS:'Chưa tạo được mã thanh toán, thử lại'}[err.message] || 'Lỗi kết nối, thử lại');
   }
-  current = null; if (done) clearCart();
-  $('#pay').hidden = true; $('#form').hidden = false; renderBuy();
-  if (done) { $('#form').reset(); receipt(o); toast('Thanh toán thành công'); }
+  sending = false; await refresh(); renderBuy();
 };
+addEventListener('pageshow', e => { if (e.persisted) { sending = false; requestId = null; refresh(); } });
 
-function lookup(q){
-  q = q.trim().toUpperCase();
-  const o = load().find(x => x.id === q || x.tickets.some(t => t.code === q));
-  if (!o) return $('#found').innerHTML = '<div class="card">Không tìm thấy mã này. Vui lòng kiểm tra lại.</div>';
-  const status = o.status === 'paid' ? 'Đã thanh toán' : o.expires > Date.now() ? 'Chờ thanh toán' : 'Đã hết hạn';
-  const tickets = o.id === q ? o.tickets : o.tickets.filter(t => t.code === q);
-  $('#found').innerHTML = `<div class="card"><b>Đơn ${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}, ${vnd(o.amount)}<br>Trạng thái: ${status}</div>` +
-    ticketCards(tickets);
-  drawQR('#found');
-}
-function copyBtn(code){ return `<button type="button" data-copy="${code}" aria-label="Sao chép mã ${code}">Sao chép</button>`; }
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); }
-  catch {
-    const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select();
-    const ok = document.execCommand('copy'); t.remove();
-    if (!ok) return toast('Không sao chép được, hãy chép tay');
-  }
-  toast('Đã sao chép ' + text);
-}
-function ticketCards(list){
-  return list.map(t => `<div class="card ticket center"><h2>${esc(t.type)}</h2>${t.name ? '<b>' + esc(t.name) + '</b>' : ''}<div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><p><small>${esc(INFO.intro)}</small></p><div class="qr" data-code="${t.code}"></div>
+const STATUS = {paid:'Đã thanh toán', pending:'Chờ thanh toán', expired:'Đã hết hạn hoặc đã hủy', needs_review:'Cần ban tổ chức kiểm tra, hãy liên hệ và gửi mã đơn'};
+function copyBtn(code){ return `<button type="button" data-copy="${code}">Sao chép</button>`; }
+function bill(o){
+  o.tickets.forEach(t => seen.set(t.code, t));
+  return `<div class="card"><h2>${STATUS[o.status]}</h2>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}<br>Số giao dịch: DT${o.orderCode}
+    <div class="row"><span>${esc(o.type)} × ${o.qty}</span><b>${vnd(o.amount)}</b></div>${o.paidAt ? 'Thanh toán lúc ' + new Date(o.paidAt).toLocaleString('vi-VN') : ''}
+    ${o.status === 'pending' && o.checkoutUrl?.startsWith('https://') ? `<p><a href="${esc(o.checkoutUrl)}">Tiếp tục thanh toán</a></p>` : ''}</div>` +
+    o.tickets.map(t => `<div class="card ticket center"><h2>${esc(t.type)}</h2><b>${esc(t.name)}</b><div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><div class="qr" data-code="${t.code}"></div>
     <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${t.used ? 'Đã soát vé' : 'Chưa sử dụng'}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`).join('');
 }
-function drawQR(box){
-  document.querySelectorAll(box + ' .qr').forEach(el => {
-    if (window.QRCode) new QRCode(el, {text:el.dataset.code, width:180, height:180});
-    else el.textContent = 'Không tải được QR, hãy lưu mã vé';
-  });
-}
-function receipt(o){
-  $('#receipt').innerHTML = `<div class="card center"><h2>✓ Đã thanh toán</h2><p>${esc(o.name)}, ${vnd(o.amount)}<br>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}</p>
-    <small>Hãy lưu mã đơn hoặc mã vé để tra cứu lại.</small></div>${ticketCards(o.tickets)}
-    <p class="center"><button type="button" data-again>Đặt thêm vé</button></p>`;
-  sub('receipt'); drawQR('#receipt');
-}
-$('#find').onsubmit = e => { e.preventDefault(); lookup(e.target.q.value); };
-$('#found').onclick = $('#receipt').onclick = e => {
-  if (e.target.dataset.copy) return copy(e.target.dataset.copy);
-  if (e.target.dataset.view) return lookup(e.target.dataset.view);
-  if (e.target.hasAttribute('data-again')) return sub('shop');
-  const code = e.target.dataset.png || e.target.dataset.pdf; if (!code) return;
-  saveTicket(code, !!e.target.dataset.pdf, e.currentTarget.querySelector(`.qr[data-code="${code}"] canvas`));
-};
-async function saveTicket(code, asPdf, qr){
-  if (!qr) return toast('Chưa tạo được mã QR, hãy kiểm tra mạng');
-  if (asPdf && !window.jspdf) return toast('Không tải được thư viện PDF, hãy lưu PNG');
-  const o = load().find(x => x.tickets.some(t => t.code === code)), t = o.tickets.find(x => x.code === code);
-  await document.fonts.ready;
-  const c = document.createElement('canvas'); c.width = 800; c.height = 1200;
-  const x = c.getContext('2d');
-  x.fillStyle = '#e9e4d6'; x.fillRect(0,0,800,1200);
-  x.fillStyle = '#1f4d3f'; x.fillRect(0,0,800,190);
-  x.textAlign = 'center';
-  const line = (text, y, size, color = '#170807', weight = 700) => {
-    x.fillStyle = color; x.font = `${weight} ${size}px 'Be Vietnam Pro', sans-serif`; x.fillText(text, 400, y, 720);
-  };
-  const wrap = (text, y, size) => {
-    x.font = `400 ${size}px 'Be Vietnam Pro', sans-serif`;
-    let row = '';
-    for (const word of text.split(' ')) {
-      if (row && x.measureText(row + ' ' + word).width > 680) { line(row, y, size, '#170807', 400); y += size * 1.5; row = word; }
-      else row = row ? row + ' ' + word : word;
-    }
-    line(row, y, size, '#170807', 400); return y + size * 1.5;
-  };
-  line('ĐOÀN TÀU CONCERT', 95, 52, '#e9e4d6'); line(t.type, 155, 30, '#ffffff');
-  line(t.name || o.name, 275, 48);
-  line('Thời gian: ' + INFO.time, 340, 26); line('Địa điểm: ' + INFO.place, 385, 26);
-  x.fillStyle = '#fff'; x.fillRect(180,430,440,440); x.drawImage(qr, 200, 450, 400, 400);
-  line('Mã vé: ' + code, 920, 30);
-  wrap(INFO.intro, 990, 24);
-  line('Xuất trình vé này tại cổng. Mỗi mã chỉ vào được một lần.', 1160, 22, '#b93a17');
-  let data = await new Promise(done => c.toBlob(done, 'image/png'));
-  if (asPdf) {
-    const pdf = new window.jspdf.jsPDF({unit:'mm', format:[100,150]});
-    pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, 100, 150); data = pdf.output('blob');
+async function display(box, code){
+  const o = await api('/api/order?code=' + encodeURIComponent(code));
+  if (o.summary) {
+    $(box).innerHTML = o.summary.length ? o.summary.map(x => `<div class="card"><b>Đã thanh toán</b><br>${esc(x.type)} × ${x.qty}<br>Đã check-in: ${x.checked}/${x.qty} vé</div>`).join('') : '<div class="card">Chưa có đơn đã thanh toán với số này.</div>';
+    return o;
   }
-  const filename = 've-' + code + (asPdf ? '.pdf' : '.png');
-  try {
-    if (window.claude?.use) {
-      const downloads = await window.claude.use('downloads');
-      if (!downloads) return toast('Trang này không cho tải tệp, hãy chụp màn hình vé');
-      await downloads.save({filename, data});
-    } else {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click();
-    }
-  } catch { toast('Chưa lưu được vé'); }
+  $(box).innerHTML = bill(o);
+  document.querySelectorAll(box + ' .qr').forEach(el => window.QRCode ? new QRCode(el, {text:el.dataset.code, width:180, height:180}) : el.textContent = 'Không tải được QR');
+  return o;
 }
-
-// DEMO: bản thật phải gửi mã về email, không hiện thẳng trên web
-$('#forgot').onsubmit = e => {
-  e.preventDefault();
-  const f = new FormData(e.target), phone = f.get('phone').trim(), email = f.get('email').trim().toLowerCase();
-  const list = load().filter(o => o.status === 'paid' && o.phone === phone && o.email.toLowerCase() === email);
-  $('#found').innerHTML = list.length ? list.reverse().map(o => `<div class="card"><b>Đơn ${o.id}</b> ${copyBtn(o.id)}<br>
-    ${o.tickets.length} vé, ${vnd(o.amount)}<br><button type="button" data-view="${o.id}">Xem vé</button></div>`).join('')
-    : '<div class="card">Không tìm thấy đơn đã thanh toán với thông tin này.</div>';
+$('#find').onsubmit = async e => {
+  e.preventDefault(); $('#found').textContent = 'Đang tìm…';
+  try { await display('#found', e.target.q.value.trim()); }
+  catch (err) { $('#found').textContent = err.message === 'NOT_FOUND' ? 'Không tìm thấy mã này.' : 'Lỗi kết nối, thử lại.'; }
+};
+$('#found').onclick = $('#receipt').onclick = async e => {
+  const d = e.target.dataset;
+  if (d.copy) return navigator.clipboard.writeText(d.copy).then(() => toast('Đã sao chép'), () => toast('Hãy chép tay mã này'));
+  const code = d.png || d.pdf;
+  if (code) saveTicket(code, !!d.pdf, e.currentTarget.querySelector(`.qr[data-code="${code}"] canvas`));
 };
 $('#back').onclick = () => sub('shop');
 
-function check(code){
-  code = code.trim().toUpperCase();
-  const o = load().find(x => x.status === 'paid' && x.tickets.some(t => t.code === code));
-  if (!o) return $('#result').innerHTML = '<div class="card"><h2>Vé không hợp lệ</h2></div>';
-  const t = o.tickets.find(x => x.code === code);
-  $('#result').innerHTML = `<div class="card ticket"><h2>${t.used ? 'Vé đã được soát' : 'Vé hợp lệ'}</h2>
-    <p>Tên trên vé: ${esc(t.name || o.name)}<br>Người đặt: ${esc(o.name)}, ${esc(o.phone)}<br>${esc(t.type)}, mã ${t.code}${t.used ? '<br>Soát lúc ' + new Date(t.used).toLocaleString('vi-VN') : ''}</p>
-    ${t.used ? '' : `<button data-confirm="${t.code}">Xác nhận soát vé</button>`}</div>`;
+// Quay về từ payOS: chờ webhook xác nhận (không tin tham số trên địa chỉ)
+async function backFromPayos(id){
+  show('buy'); sub('receipt'); $('#receipt').textContent = 'Đang xác nhận thanh toán…';
+  for (let i = 0; i < 30; i++) {
+    try {
+      const o = await display('#receipt', id);
+      const cancelled = new URLSearchParams(location.search).get('cancel') === 'true';
+      if (o.status !== 'pending' || cancelled) return;
+    } catch {}
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  toast('Chưa nhận được xác nhận. Lưu mã đơn và tra cứu lại sau.');
 }
-$('#result').onclick = e => {
-  const code = e.target.dataset.confirm; if (!code) return;
-  const orders = load(), t = orders.flatMap(o => o.tickets).find(x => x.code === code);
-  if (t && !t.used) { t.used = Date.now(); save(orders); toast('Đã soát vé'); }
-  check(code);
-};
-$('#manual').onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
 
-let scanner = null, busy = false;
-async function stopScan(){
+function saveTicket(code, isPdf, qrCanvas){
+  const t = seen.get(code);
+  if (!t) return toast('Không tìm thấy thông tin vé');
+  const qr = qrCanvas || document.querySelector(`.qr[data-code="${code}"] canvas`);
+  if (!qr) return toast('Chưa tải được mã QR');
+  const c = document.createElement('canvas'); c.width = 600; c.height = 760;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f3efe3'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#14463b'; ctx.fillRect(0, 0, c.width, 32);
+  ctx.fillStyle = '#14231f'; ctx.textAlign = 'center';
+  ctx.font = 'bold 34px Georgia, serif'; ctx.fillText('ĐOÀN TÀU CONCERT', 300, 96);
+  ctx.font = 'bold 24px Georgia, serif'; ctx.fillText(t.type, 300, 140);
+  ctx.font = 'bold 22px Georgia, serif'; ctx.fillText(t.name, 300, 190);
+  ctx.font = '18px Georgia, serif';
+  ctx.fillText(INFO.time, 300, 232);
+  ctx.fillText(INFO.place, 300, 262);
+  ctx.fillStyle = '#fff'; ctx.fillRect(150, 300, 300, 300);
+  ctx.drawImage(qr, 168, 318, 264, 264);
+  ctx.fillStyle = '#14231f'; ctx.font = 'bold 22px monospace'; ctx.fillText('Mã vé: ' + code, 300, 648);
+  ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#53615b'; ctx.fillText('Mỗi mã vé chỉ sử dụng 1 lần. Không chia sẻ mã.', 300, 696);
+  const url = c.toDataURL('image/png');
+  if (isPdf && window.jspdf?.jsPDF) {
+    const pdf = new window.jspdf.jsPDF({orientation:'portrait', unit:'px', format:[600, 760]});
+    pdf.addImage(url, 'PNG', 0, 0, 600, 760);
+    pdf.save(`ve-${code}.pdf`);
+  } else {
+    const a = document.createElement('a'); a.href = url; a.download = `ve-${code}.png`; a.click();
+  }
+}
+function stopScan(){
   if (!scanner) return;
-  const s = scanner; scanner = null;
-  try { await s.stop(); s.clear(); } catch {}
-  $('#big').textContent = 'Quét QR';
+  const s = scanner; scanner = null; $('#big').textContent = 'Quét QR';
+  s.stop().then(() => s.clear()).catch(() => {});
 }
 $('#big').onclick = async () => {
-  if (busy) return;
-  busy = true;
-  if (scanner) await stopScan();
-  else if (!window.Html5Qrcode) toast('Không tải được thư viện quét, hãy nhập mã');
-  else try {
-    $('#result').innerHTML = '';
+  if (scanner) return stopScan();
+  if (!window.Html5Qrcode) return toast('Chưa tải được thư viện quét QR');
+  try {
     scanner = new Html5Qrcode('reader');
+    $('#big').textContent = 'Dừng quét';
     await scanner.start({facingMode:'environment'}, {fps:10, qrbox:220}, text => {
-      if (scanner) { stopScan(); check(text); }
-    });
-    $('#big').textContent = 'Tắt camera';
-  } catch { scanner = null; toast('Không mở được camera. Kiểm tra quyền hoặc nhập mã'); }
-  busy = false;
+      stopScan(); check(text);
+    }, () => {});
+  } catch {
+    scanner = null; $('#big').textContent = 'Quét QR';
+    toast('Không mở được camera, hãy nhập mã tay');
+  }
 };
-
-$('#login').onsubmit = e => {
-  e.preventDefault();
-  if (e.target.pass.value !== ADMIN_PASS) return toast('Sai mật khẩu');
-  e.target.hidden = true; e.target.reset(); $('#panel').hidden = false;
-};
-
+function result(r){
+  if (r.result === 'invalid') return $('#result').innerHTML = '<div class="card"><h2>Vé không hợp lệ</h2></div>';
+  $('#result').innerHTML = `<div class="card ticket"><h2>${{valid:'Vé hợp lệ', done:'Đã soát vé', used:'Vé đã được soát'}[r.result]}</h2><p>${esc(r.name)}<br>${r.code}${r.used ? '<br>' + new Date(r.used).toLocaleString('vi-VN') : ''}</p>${r.result === 'valid' ? `<button data-confirm="${r.code}">Xác nhận soát vé</button>` : ''}</div>`;
+}
+async function check(code, confirm = false){
+  try { result(await api('/api/check-in', {password, code, confirm})); }
+  catch { $('#result').textContent = 'Không kiểm tra được, hãy quét lại.'; }
+}
+$('#result').onclick = e => { if (e.target.dataset.confirm) { e.target.disabled = true; check(e.target.dataset.confirm, true); } };
+$('#manual').onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
 function sub(name){
   if (name !== 'admin') stopScan();
-  for (const id of ['shop','receipt','mine','admin']) $('#' + id).hidden = id !== name;
+  for (const id of ['shop','receipt','mine']) $('#' + id).hidden = id !== name;
   document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('on', x.dataset.sub === name));
   if (name === 'shop') renderBuy();
-  if (name === 'mine') { $('#find').reset(); $('#forgot').reset(); $('#found').innerHTML = ''; }
-  goTop();
-  animate($('#' + name));
+  if (name === 'mine') { $('#find').reset(); $('#found').innerHTML = ''; }
+  goTo($('#buy'));
+  lenis?.resize(); window.ScrollTrigger?.refresh();
 }
-function show(tab){
-  if (tab !== 'buy') stopScan();
-  document.querySelectorAll('main > section').forEach(x => x.hidden = x.id !== tab);
-  document.querySelectorAll('#menu button').forEach(x => x.classList.toggle('on', x.dataset.tab === tab));
-  if (tab === 'buy') sub('shop');
-  goTop();
-  if (tab !== 'buy') animate($('#' + tab));
-}
+function show(tab){ goTo($('#' + tab)); }
 $('#menu').onclick = e => e.target.dataset.tab && show(e.target.dataset.tab);
 $('.subnav').onclick = e => e.target.dataset.sub && sub(e.target.dataset.sub);
-$('[data-go]').onclick = () => show('buy');
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show('buy'));
 $('#phase').onclick = e => e.target.dataset.goto && show(e.target.dataset.goto);
 setInterval(() => {
+  if (!stock) return;
   if (phase() !== shown) renderBuy();
   else document.querySelectorAll('.clock').forEach(x => x.textContent = countdown());
 }, 1000);
-
-renderBuy();
 
 // ===== Hiệu ứng pixel =====
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -493,18 +437,18 @@ let boost = 0;
 function ascii(){
   const W = 80, H = 36, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', {willReadFrequently:true});
-  x.font = "800 20px Handjet, 'Be Vietnam Pro', sans-serif"; x.textAlign = 'center';
+  x.font = "700 20px 'Lora', serif"; x.textAlign = 'center';
   x.fillText('ĐOÀN', W/2, 17, W); x.fillText('TÀU', W/2, 34, W);
   const d = x.getImageData(0,0,W,H).data;
   const draw = shift => {
     let out = '';
-    for (let j = 0; j < H; j++) { for (let i = 0; i < W; i++) out += d[(j*W+i)*4+3] > 100 ? '@#%*'[(i+j+shift)%4] : ' '; out += '\n'; }
+    for (let j = 0; j < H; j++) { for (let i = 0; i < W; i++) out += d[(j*W+i)*4+3] > 80 ? '@#%*'[(i+j+shift)%4] : ' '; out += '\n'; }
     $('#ascii').textContent = out;
   };
   draw(0);
   let n = 0; setInterval(() => { if (!calm.matches && !$('#home').hidden) draw(++n); }, 220);
 }
-document.fonts.load('800 20px Handjet', 'ĐOÀN TÀU').then(ascii, ascii);
+document.fonts.load('700 20px Lora', 'ĐOÀN TÀU').then(ascii, ascii);
 
 const cv = $('#sky'), g = cv.getContext('2d');
 let W, H, stars = [], city = [];
@@ -550,24 +494,126 @@ if (window.gsap) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)'
   gsap.to('.sprite', {y:-18, rotation:12, duration:1.6, ease:'steps(8)', stagger:.4, repeat:-1, yoyo:true});
 });
 
-// Nhạc 8-bit tự tạo, chỉ phát khi người dùng bấm
-let audio = null, timer = null;
-function note(f, len, vol, type){
-  const o = audio.createOscillator(), v = audio.createGain(), now = audio.currentTime;
-  o.type = type; o.frequency.value = f; v.gain.setValueAtTime(vol, now); v.gain.exponentialRampToValueAtTime(.001, now + len);
-  o.connect(v).connect(audio.destination); o.start(now); o.stop(now + len);
+
+refresh(); setInterval(() => { if (!document.hidden && !sending) refresh(); }, 15000);
+const returned = new URLSearchParams(location.search).get('order');
+renderBuy();
+
+// Kéo bằng chuột; điện thoại vuốt ngang theo cuộn gốc của máy
+function draggable(el){
+  let drag = null;
+  el.onpointerdown = e => { if (e.pointerType !== 'mouse') return; drag = {x:e.clientX, left:el.scrollLeft}; el.setPointerCapture(e.pointerId); el.classList.add('drag'); };
+  el.onpointermove = e => { if (drag) el.scrollLeft = drag.left - (e.clientX - drag.x); };
+  el.onpointerup = el.onpointercancel = () => { drag = null; el.classList.remove('drag'); };
 }
-$('#play').onclick = e => {
-  const b = e.currentTarget;
-  if (timer) { clearInterval(timer); timer = null; audio.suspend(); b.textContent = '▶ PLAY'; b.setAttribute('aria-pressed','false'); return; }
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return toast('Trình duyệt không hỗ trợ âm thanh');
-  audio ||= new Ctx(); audio.resume(); boost = 3;
-  note(311, .9, .06, 'sawtooth'); note(370, .9, .06, 'sawtooth'); // còi tàu
-  const tune = [262,330,392,523,392,330,294,370,440,587,440,370];
-  let i = 0;
-  timer = setInterval(() => { note(tune[i % tune.length], .18, .035, 'square'); if (i % 2 === 0) note(i % 4 ? 98 : 65, .12, .08, 'triangle'); i++; }, 190);
-  b.textContent = '■ DỪNG'; b.setAttribute('aria-pressed','true');
+const rail = $('#rail'), film = $('#film');
+draggable(rail); draggable(film);
+document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => rail.scrollBy({left:b.dataset.move * (rail.querySelector('.station').offsetWidth + 16), behavior:'smooth'}));
+document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scrollBy({left:b.dataset.film * film.clientWidth * .7, behavior:'smooth'}));
+film.addEventListener('scroll', () => {
+  const end = film.scrollLeft + film.clientWidth >= film.scrollWidth - 40;
+  $('#last').classList.toggle('zoom', end);
+  if (end && $('#finale').hidden) { // hiện một lần rồi giữ nguyên để trang không giật
+    $('#finale').hidden = false; lenis?.resize(); window.ScrollTrigger?.refresh();
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from('#finale > *', {autoAlpha:0, y:24, stagger:.08});
+  }
+}, {passive:true});
+
+// Tab sáng theo mục đang xem
+const spy = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('on', b.dataset.tab === x.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main > section').forEach(x => spy.observe(x));
+// Thanh tổng tiền chỉ hiện khi đang ở mục Mua vé
+new IntersectionObserver(([x]) => { document.body.classList.toggle('in-buy', x.isIntersecting); }, {rootMargin:'-20% 0px -20% 0px'}).observe($('#buy'));
+
+// ===== Nội dung do admin chỉnh =====
+const texts = [...document.querySelectorAll('#home .stub>p, #about .club p, #journey>p:not(.hint):not(.arrows):not(.cta), #finale p, #info p:not(.cta), #info summary, .frame figcaption')];
+const slots = [...document.querySelectorAll('.photos .slot, .frame>div')];
+const plain = el => { const d = document.createElement('div'); d.innerHTML = el.innerHTML.replace(/<br\s*\/?>/g, '\n'); return d.textContent.trim(); };
+const defaults = texts.map(plain);
+let content = {}, guestKey = null;
+function drawGuests(list = []){
+  const key = JSON.stringify(list); if (key === guestKey) return; guestKey = key;
+  $('#guestnote').textContent = list.length ? 'Đã công bố.' : 'Những vị khách vẫn còn là bí mật.';
+  $('#guests').innerHTML = list.length
+    ? list.map(g => `<figure class="mystery">${g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}">` : '<div></div>'}<figcaption>${esc(g.name)}</figcaption></figure>`).join('')
+    : '<figure class="mystery"><div>?</div><figcaption>Sắp công bố</figcaption></figure>'.repeat(4);
+}
+function applyContent(){
+  texts.forEach((el, i) => { const v = content.texts?.[i]; if (v) { el.textContent = v; el.style.whiteSpace = 'pre-line'; } });
+  slots.forEach((el, i) => { const url = content.images?.[i]; if (url) { el.style.background = `url(${JSON.stringify(url)}) center/cover`; el.textContent = ''; } });
+  if (content.time) INFO.time = content.time;
+  if (content.place) INFO.place = content.place;
+  drawGuests(content.guests);
+}
+async function loadContent(){ try { content = await api('/api/content'); applyContent(); renderBuy(); } catch {} }
+drawGuests(); loadContent(); setInterval(() => { if (!password) loadContent(); }, 60000);
+
+// ===== Quản trị =====
+const admin = (action, extra) => api('/api/admin', {password, action, ...extra});
+const vnTime = iso => iso ? new Date(Date.parse(iso) + 7*3600e3).toISOString().slice(0,16) : ''; // giờ Việt Nam
+const fromVn = v => v ? v + ':00+07:00' : '';
+const field = (label, name, value, type = 'text') => `<label>${label}<input name="${name}" type="${type}" value="${esc(value ?? '')}"></label>`;
+function drawStats(s){
+  $('#stats').innerHTML = `<p>Doanh thu: <b>${vnd(s.revenue)}</b>. Đã soát: <b>${s.checked}</b> vé.</p>` +
+    s.types.map(t => `<p>${esc(t.name)}: đã bán <b>${t.sold}/${t.quota}</b>, đang giữ ${t.taken - t.sold}</p>`).join('') +
+    s.review.map(o => `<p><b>Cần kiểm tra:</b> ${o.id}, ${esc(o.name)}, ${o.phone}, ${vnd(o.amount)}</p>`).join('');
+  $('#settings').innerHTML = field('Giờ mở bán chính thức (giờ Việt Nam)', 'opensAt', vnTime(s.opensAt), 'datetime-local') +
+    s.types.map(t => field('Giá ' + t.name, t.code + '_price', t.price, 'number') + field('Số lượng ' + t.name, t.code + '_quota', t.quota, 'number')).join('') + '<button>Lưu giá và số lượng</button>';
+}
+const picker = (label, key, url) => `<label>${label}${url ? ' (đã có ảnh)' : ''}<input type="file" accept="image/*" data-up="${key}"></label>`;
+function drawEditor(){
+  const g = content.guests || [];
+  $('#editor').innerHTML = field('Thời gian diễn', 'time', content.time) + field('Địa điểm', 'place', content.place) +
+    texts.map((el, i) => `<label>Đoạn ${i+1} (${el.closest('section').querySelector('h1')?.textContent || 'Trang chủ'})<textarea name="t${i}" rows="2">${esc(content.texts?.[i] || defaults[i])}</textarea></label>`).join('') +
+    slots.map((el, i) => picker(`Ảnh ${i+1} (${el.closest('section').id === 'about' ? 'Giới thiệu' : 'Cuộn phim'})`, 'i' + i, content.images?.[i])).join('') +
+    field('Giờ công bố khách mời (giờ Việt Nam)', 'revealAt', vnTime(content.revealAt || '2027-01-05T20:00:00+07:00'), 'datetime-local') +
+    [0,1,2,3].map(n => field('Tên khách mời ' + (n+1), 'g' + n, g[n]?.name) + picker('Ảnh khách mời ' + (n+1), 'g' + n, g[n]?.photo)).join('') +
+    '<button>Lưu nội dung</button>';
+}
+async function shrink(file){
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85);
+}
+$('#openadmin').onclick = () => { $('#admin').hidden = !$('#admin').hidden; lenis?.resize(); };
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target; password = form.pass.value;
+  try {
+    const data = await admin('load');
+    content = data.content; drawStats(data.stats); drawEditor();
+    form.hidden = true; form.reset(); $('#panel').hidden = false; lenis?.resize();
+  } catch (err) { password = ''; toast(err.message === 'PASSWORD' ? 'Sai mật khẩu' : 'Lỗi kết nối'); }
+};
+$('#reload').onclick = async () => { try { drawStats((await admin('load')).stats); } catch { toast('Lỗi kết nối'); } };
+$('#settings').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const settings = {opensAt:fromVn(f.opensAt), pre:{price:+f.pre_price, quota:+f.pre_quota}, official:{price:+f.official_price, quota:+f.official_quota}};
+  try { drawStats((await admin('settings', {settings})).stats); await refresh(); toast('Đã lưu'); }
+  catch { toast('Chưa lưu được, kiểm tra lại số liệu'); }
+};
+$('#editor').onsubmit = async e => {
+  e.preventDefault();
+  const button = e.submitter; button.disabled = true;
+  try {
+    const f = new FormData(e.target);
+    const next = {texts:{}, images:{...content.images}, time:f.get('time').trim(), place:f.get('place').trim(), revealAt:fromVn(f.get('revealAt'))};
+    texts.forEach((el, i) => { const v = f.get('t' + i).trim(); if (v && v !== defaults[i]) next.texts[i] = v; });
+    const guests = [0,1,2,3].map(n => ({name:f.get('g' + n).trim(), photo:content.guests?.[n]?.photo || ''}));
+    for (const input of e.target.querySelectorAll('[data-up]')) {
+      if (!input.files[0]) continue;
+      const {url} = await admin('upload', {image:await shrink(input.files[0])});
+      const key = input.dataset.up, n = +key.slice(1);
+      if (key[0] === 'i') next.images[n] = url; else guests[n].photo = url;
+    }
+    if (guests.some(g => g.name)) next.guests = guests.filter(g => g.name);
+    await admin('save', {content:next});
+    toast('Đã lưu, tải lại trang để xem'); content = next; drawEditor();
+  } catch { toast('Chưa lưu được, thử ảnh khác hoặc thử lại'); button.disabled = false; }
 };
 
 // ===== Hiệu ứng GSAP. Không tải được thư viện thì web vẫn hiển thị bình thường =====
@@ -586,28 +632,18 @@ function splitWords(el){
     }));
   });
 }
-function animate(root){
+function animate(){
   if (!motion) return;
-  motion.revert(); // dọn hiệu ứng của trang trước
   motion.add('(prefers-reduced-motion: no-preference)', () => {
-    // chuyển trang
-    gsap.from(root, {autoAlpha:0, y:32, duration:.45, ease:'power2.out', clearProps:'all'});
-    // chữ hiện từng từ
-    root.querySelectorAll('h1:not(#ascii), .title').forEach(title => {
+    document.querySelectorAll('h1:not(#ascii), .title').forEach(title => {
       splitWords(title);
-      gsap.from(title.querySelectorAll('.w'), {autoAlpha:0, y:28, rotationX:-70, duration:.6, stagger:.07, delay:.1,
-        ease:'back.out(1.6)', clearProps:'all', scrollTrigger:{trigger:title, start:'top bottom', once:true}});
+      gsap.from(title.querySelectorAll('.w'), {autoAlpha:0, y:28, duration:.6, stagger:.07, ease:'back.out(1.6)', clearProps:'all',
+        scrollTrigger:{trigger:title, start:'top 90%', once:true}});
     });
-    // khối nội dung hiện khi cuộn tới
-    gsap.set(root.querySelectorAll('.card, .rv'), {autoAlpha:0, y:40});
-    ScrollTrigger.batch(root.querySelectorAll('.card, .rv'), {start:'top bottom', once:true,
+    gsap.set('.card, .rv', {autoAlpha:0, y:40});
+    ScrollTrigger.batch('.card, .rv', {start:'top 95%', once:true,
       onEnter: items => gsap.to(items, {autoAlpha:1, y:0, duration:.55, stagger:.08, ease:'power3.out', overwrite:true, clearProps:'all'})});
-    const train = root.querySelector('#train');
-    if (train) gsap.fromTo(train, {x:() => innerWidth * .35}, {x:() => -Math.max(0, train.scrollWidth - innerWidth), ease:'none',
-      scrollTrigger:{trigger:train.parentNode, start:'top bottom', end:'bottom top', scrub:.6, invalidateOnRefresh:true}});
   });
-  lenis?.resize();
-  ScrollTrigger.refresh();
 }
 // Cuộn mượt Lenis, chạy chung nhịp với GSAP
 if (motion && window.Lenis) {
@@ -625,8 +661,9 @@ if (motion && window.Lenis) {
 }
 if (motion) {
   gsap.from('header', {y:-60, autoAlpha:0, duration:.5, ease:'power2.out', clearProps:'all'});
-  animate($('#home'));
+  animate();
 }
+if (returned) backFromPayos(returned);
 </script>
 </body>
 </html>
