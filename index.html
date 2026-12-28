@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Đoàn Tàu Concert</title>
-<meta name="claude:search" content="Web bán vé thử nghiệm cho Đoàn Tàu Concert, chương trình ca nhạc gây quỹ. Đặt vé preorder hoặc chính thức, nhận vé QR, tra cứu và soát vé. Phong cách bảng giờ tàu.">
+<title>Concert Trạm Dừng Thanh Xuân</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="claude:search" content="Web bán vé cho Concert Trạm Dừng Thanh Xuân, chương trình ca nhạc gây quỹ của CLB C&S - We Care We Share.">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
@@ -125,7 +127,83 @@ nav button[data-tab="buy"]{font-weight:700;font-size:17px;box-shadow:inset 0 0 0
 #form{background:#f3efe3;color:#14231f;padding:24px;--line:#8d877a;--text:#14231f;--bg:#f3efe3;--amber:#b93a17}
 #form input:not([type=checkbox]){background:#fff;color:#14231f;border:1px solid #8d877a;padding:12px;margin-top:4px}
 textarea,input[type=file]{width:100%;font:inherit;background:#fff;color:#14231f;padding:8px;margin-bottom:12px}
-footer{border-top:2px solid var(--line);margin-top:40px;padding-top:16px}.clock{font-size:24px}
+footer{border-top:2px solid var(--line);margin-top:0;padding:24px max(24px,calc(50vw - 576px)) 140px;background:#07131c;color:#f1eedd;--text:#f1eedd;--bg:#07131c;--line:#d9e6d8;--muted:#a9bdb8;--amber:#ffc247}.clock{font-size:24px}
+/* ===== UI Updates: Header Brand, Alternating Themes, Hierarchy, Info & Contact ===== */
+header{background:rgba(7,19,28,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--amber)}
+.nav-wrap{max-width:1200px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f1eedd;font-weight:800;font-size:15px;white-space:nowrap;padding:10px 0;flex-shrink:0}
+.brand svg,.brand img.brand-logo{width:38px;height:38px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.brand span{letter-spacing:.02em}
+nav{justify-content:flex-end;margin:0;flex-wrap:wrap}
+nav button{padding:14px 12px;font-size:14px}
+main{max-width:none;padding:0}
+main>section{scroll-margin-top:76px;padding:64px max(24px,calc(50vw - 576px));min-height:60vh;position:relative}
+#home{background:transparent;padding-top:32px}
+#journey,#buy{background:#07131c;color:#f1eedd;--bg:#07131c;--panel:#112733;--line:#d9e6d8;--text:#f1eedd;--muted:#a9bdb8;--amber:#ffc247;--paper:#0f222c}
+#buy{max-width:none}
+#buy>.subnav,#buy>#shop,#buy>#receipt,#buy>#mine{max-width:980px;margin-left:auto;margin-right:auto}
+section.light{background:#f3efe3;color:#14231f;--bg:#f3efe3;--panel:#e3dccb;--line:#14231f;--text:#14231f;--muted:#52615a;--amber:#b93a17;--paper:#fffdf7}
+section.light h1,section.light .title{color:#b93a17;text-shadow:none}
+section.light h2,section.light h3{color:#14463b}
+section.light .cta button{background:#b93a17;color:#fffdf7;box-shadow:5px 5px 0 #14231f}
+section.light .slot{background:repeating-linear-gradient(135deg,#e5decd 0 12px,#efe9db 12px 24px);border:1px solid #c9c0aa;color:#52615a}
+section.light .mystery{background:#fffdf7;border:1px solid #d5ccb7;box-shadow:0 8px 20px rgba(20,35,31,.08)}
+section:not(.light) h1,section:not(.light) .title{color:#ffc247}
+/* Typography hierarchy */
+h1,.title{font-size:clamp(38px,6.5vw,76px);margin-bottom:12px}
+h2{font-size:26px;margin:0 0 12px}
+h3{font-size:20px;margin:0 0 8px}
+p,details,summary{font-size:16px;line-height:1.65}
+.hint{font-size:13.5px;font-style:italic;color:var(--muted);text-align:center;margin:0 0 18px}
+.hint.left{text-align:left}
+/* Info & FAQs separated */
+.info-grid{display:grid;gap:28px;margin-top:24px}
+@media(min-width:820px){.info-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.info-card{background:#fffdf7;border:2px solid #14231f;padding:24px;box-shadow:6px 6px 0 #14463b}
+.info-meta{display:grid;gap:14px;margin-bottom:18px}
+.info-meta>div{padding-bottom:12px;border-bottom:1px dashed #b9aa98}
+.info-meta b{display:block;color:#b93a17;font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.map-wrap{border:2px solid #14231f;background:#e5decd;overflow:hidden;margin-bottom:16px}
+.map-wrap iframe{display:block;width:100%;height:240px;border:0}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px 'Lora',serif;padding:12px 18px;border:2px solid #14231f;background:#14463b;color:#fffdf7;transition:background .15s}
+.btn-link:hover{background:#b93a17}
+.btn-link.outline{background:#fffdf7;color:#14231f}
+.btn-link.outline:hover{background:#14231f;color:#fffdf7}
+.faqs-block{margin-top:44px;background:#fffdf7;border:2px solid #14231f;padding:24px;box-shadow:6px 6px 0 #b93a17}
+.faqs-block details{border-bottom:1px solid #c9c0aa;padding:14px 0}
+.faqs-block details:last-child{border-bottom:0;padding-bottom:4px}
+.faqs-block summary{font-weight:700;color:#14231f}
+.msg-btc{margin-top:24px;display:flex;justify-content:flex-start}
+/* Contact vertical list (red card style) */
+.contact-box{margin-top:44px;background:linear-gradient(135deg,#c92a2a,#a61e22);color:#fff;padding:28px 24px;border:2px solid #14231f;box-shadow:6px 6px 0 #14231f}
+.contact-box h2{color:#fff!important;margin-bottom:14px}
+.contact-list{display:flex;flex-direction:column}
+.contact-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 8px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.32);transition:background .15s,padding-left .15s}
+.contact-item:last-child{border-bottom:1px solid rgba(255,255,255,.32)}
+.contact-item:hover{background:rgba(255,255,255,.12);padding-left:14px}
+.contact-item .ci-left{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;word-break:break-word}
+.contact-item svg{width:20px;height:20px;flex-shrink:0}
+.contact-item .ci-arrow{font-size:18px;opacity:.9;flex-shrink:0}
+/* Post-purchase guide */
+.guide-box{max-width:560px;margin:20px auto;background:#112733;border:2px solid #ffc247;padding:20px;color:#f1eedd;text-align:left}
+.guide-box h3{color:#ffc247;margin:0 0 10px}
+.guide-box ol{margin:0;padding-left:20px;line-height:1.7}
+.guide-box li{margin-bottom:6px;font-size:15px}
+/* Mobile header & spacing */
+@media(max-width:860px){
+  .nav-wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}
+  .brand{justify-content:center;padding:8px 12px;border-bottom:1px solid rgba(217,230,216,.2)}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  nav button{font-size:13px;padding:10px 4px}
+}
+@media(max-width:700px){
+  main>section{padding:40px 16px}
+  footer{padding:20px 16px 140px}
+  h1,.title{font-size:36px}
+  h2{font-size:22px}
+  .info-card,.faqs-block,.contact-box{padding:18px}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -134,20 +212,28 @@ footer{border-top:2px solid var(--line);margin-top:40px;padding-top:16px}.clock{
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<header><nav id="menu"><button data-tab="home" class=on>Trang chủ</button><button data-tab="about">Giới thiệu</button><button data-tab="journey">Hành trình</button><button data-tab="artists">Khách mời</button><button data-tab="buy">Mua vé</button><button data-tab="info">Thông tin</button></nav></header>
+<header><div class="nav-wrap">
+  <a href="#home" class="brand" aria-label="C&amp;S - We Care We Share">
+    <img src="logo.png" alt="Logo C&amp;S - We Care We Share" class="brand-logo">
+    <span>C&amp;S - We Care We Share</span>
+  </a>
+  <nav id="menu"><button data-tab="home" class=on>Trang chủ</button><button data-tab="about">Giới thiệu</button><button data-tab="journey">Hành trình</button><button data-tab="artists">Khách mời</button><button data-tab="buy">Mua vé</button><button data-tab="info">Thông tin</button></nav>
+</div></header>
 <main>
   <section id="home">
     <div class="poster">
       <h1 id="ascii" aria-label="Đoàn Tàu"></h1>
       <div class="stub"><p><b>Ca nhạc gây quỹ từ thiện</b><br>[Ngày diễn]<br>[Địa điểm]</p><div id="status"></div><button data-go="buy">Lên tàu, mua vé →</button></div>
     </div>
-    <div class="band"><p class="hint">Kéo hoặc vuốt ngang để tàu qua 3 trạm</p>
+    <div class="band"><p class="hint">Kéo hoặc vuốt ngang (hoặc bấm ← →) để tàu qua 3 trạm, sau đó cuộn xuống để khám phá tiếp.</p>
       <div id="rail" tabindex="0" role="region" aria-label="Ba trạm của đoàn tàu"><div class="station"><div class="car loco" aria-hidden="true"><i></i></div><h3>Trạm 1 · Âm nhạc</h3><p>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 2 · Ký ức</h3><p>Cùng nhau sống lại những khoảnh khắc đáng nhớ.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 3 · Sẻ chia</h3><p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p></div></div>
       <p class="arrows"><button type="button" data-move="-1" aria-label="Trạm trước">←</button> <button type="button" data-move="1" aria-label="Trạm sau">→</button></p>
     </div>
   <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="about"><h1>Về CLB</h1><div class="club">
+  <section id="about" class="light"><h1>Về CLB</h1>
+    <p class="hint left">Cuộn xuống để xem câu chuyện thành lập, sứ mệnh và các hoạt động của CLB C&amp;S.</p>
+    <div class="club">
     <div class="photos"><div class="slot rv">[Ảnh CLB 1]</div><div class="slot rv">[Ảnh CLB 2]</div><div class="slot rv">[Ảnh CLB 3]</div></div>
     <div><div class="rv"><h2>Thành lập</h2><p>[CLB ra đời năm nào, do ai, bắt đầu từ đâu]</p></div>
     <div class="rv"><h2>Sứ mệnh</h2><p>[CLB theo đuổi điều gì, hướng đến ai]</p></div>
@@ -156,20 +242,23 @@ footer{border-top:2px solid var(--line);margin-top:40px;padding-top:16px}.clock{
   </section>
   <section id="journey"><h1>Hành trình</h1>
     <p class="rv">[Dự án này là gì]. [Mục đích của dự án]. Bắt đầu từ năm [năm].</p>
-    <p class="hint">Kéo hoặc vuốt cuộn phim để đi qua từng năm</p>
+    <p class="hint left">Kéo hoặc vuốt cuộn phim sang ngang (hoặc bấm mũi tên ← →) để xem hành trình qua từng năm.</p>
     <div id="film" tabindex="0" role="region" aria-label="Cuộn phim hành trình"><div class="canister" aria-hidden="true">ĐOÀN TÀU</div><div class="year"><b>[Năm đầu]</b><div><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure></div></div><div class="year"><b>[Năm tiếp theo]</b><div><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure><figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 3</figcaption></figure></div></div><div class="year"><b>2027</b><div><figure class="frame" id="last"><div>[Poster 2027]</div><figcaption>Đoàn Tàu Concert</figcaption></figure></div></div></div>
     <p class="arrows"><button type="button" data-film="-1" aria-label="Lùi phim">←</button> <button type="button" data-film="1" aria-label="Tua phim">→</button></p>
     <div id="finale" hidden><h2>Concert 2027</h2><h3>Tên gọi</h3><p>Đoàn Tàu Concert. [Vì sao chọn tên này]</p><h3>Mục đích</h3><p>[Gây quỹ cho ai, để làm gì]</p><h3>Ý nghĩa</h3><p>[Thông điệp của năm nay]</p></div>
   <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
-  <section id="artists"><h1>Khách mời</h1><p class="rv" id="guestnote">Những vị khách vẫn còn là bí mật.</p><div id="guests"></div><p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
+  <section id="artists" class="light"><h1>Khách mời</h1>
+    <p class="hint left">Danh sách khách mời sẽ tự động hiển thị khi đến giờ công bố. Bạn nhớ quay lại kiểm tra nhé.</p>
+    <p class="rv" id="guestnote">Những vị khách vẫn còn là bí mật.</p><div id="guests"></div><p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
   <section id="buy">
     <div class="subnav"><button data-sub="shop" class="on">Chọn vé</button><button data-sub="mine">Tra cứu vé</button></div>
     <div id="shop">
+    <p class="hint left">Hướng dẫn: Chọn loại vé → Điền thông tin &amp; số lượng → Bấm “Quét mã thanh toán →” để thanh toán QR qua payOS.</p>
     <div id="phase"></div>
     <div class="cols"><div>
-    <h2 class="title">Đoàn Tàu Concert</h2>
+    <h2 class="title">Trạm Dừng Thanh Xuân</h2>
     <div id="types"></div>
     <div id="summary"></div>
     </div><div>
@@ -202,13 +291,65 @@ footer{border-top:2px solid var(--line);margin-top:40px;padding-top:16px}.clock{
     </div></div>
     
   </section>
-  <section id="info"><h1>Thông tin</h1><p class="rv"><b>Địa điểm</b><br>[Tên địa điểm], [Địa chỉ đầy đủ]</p>
-    <h2>Câu hỏi thường gặp</h2>
-    <details><summary>Nhận vé ở đâu?</summary>Sau khi thanh toán, web hiện vé kèm mã QR. Hãy lưu vé; muốn xem lại, vào Mua vé, chọn Tra cứu vé.</details>
-    <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
-    <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
-    <p class="rv"><b>Liên hệ</b><br>[Số điện thoại] · [Email] · [Fanpage]</p>
-  <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
+  <section id="info" class="light"><h1>Thông tin</h1>
+    <p class="hint left">Xem thời gian và bản đồ chỉ đường bên dưới; bấm vào từng câu hỏi ở mục FAQs để xem đáp án, hoặc nhắn tin trực tiếp cho BTC.</p>
+    <div class="info-grid">
+      <div class="info-card rv">
+        <h2>Thời gian &amp; Địa điểm</h2>
+        <div class="info-meta">
+          <div><b>Thời gian</b><p>[Thời gian diễn ra chương trình]</p></div>
+          <div><b>Địa điểm</b><p>[Tên địa điểm], [Địa chỉ đầy đủ]</p></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn-link" href="https://maps.google.com/?q=Viet+Nam" target="_blank" rel="noopener">Mở bản đồ chỉ đường ↗</a>
+          <a class="btn-link outline" href="https://web.facebook.com/cs.wecareweshare" target="_blank" rel="noopener">Nhắn tin cho BTC ↗</a>
+        </div>
+      </div>
+      <div class="info-card rv">
+        <h2>Bản đồ</h2>
+        <div class="map-wrap">
+          <iframe title="Bản đồ địa điểm tổ chức" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Viet+Nam&amp;output=embed"></iframe>
+        </div>
+        <p class="hint left" style="margin:0">Cập nhật link và bản đồ chính xác của địa điểm tổ chức tại thẻ &lt;iframe&gt; và nút Mở bản đồ.</p>
+      </div>
+    </div>
+    <div class="faqs-block rv">
+      <h2>FAQs</h2>
+      <p class="hint left">Bấm vào từng câu hỏi để mở xem câu trả lời.</p>
+      <details><summary>Nhận vé ở đâu?</summary>Sau khi thanh toán, web hiện vé kèm mã QR. Hãy bấm Lưu PNG/PDF để giữ vé; muốn xem lại, vào Mua vé → chọn Tra cứu vé.</details>
+      <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
+      <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
+      <div class="msg-btc">
+        <a class="btn-link" href="https://www.facebook.com/" target="_blank" rel="noopener">Nhắn tin cho BTC (Fanpage CLB) ↗</a>
+      </div>
+    </div>
+    <div class="contact-box rv">
+      <h2>Liên hệ</h2>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:0869100210">
+          <span class="ci-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0869100210 (Bảo Hân - Trưởng Ban tổ chức)</span>
+          </span>
+          <span class="ci-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-item" href="mailto:cs.wecareweshare@gmail.com">
+          <span class="ci-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span>cs.wecareweshare@gmail.com</span>
+          </span>
+          <span class="ci-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-item" href="https://www.facebook.com/" target="_blank" rel="noopener">
+          <span class="ci-left">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            <span>Fanpage CLB C&amp;S - We Care We Share</span>
+          </span>
+          <span class="ci-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
 <footer><button type="button" class="back" id="openadmin">Quản trị</button>
 <div id="admin" hidden>
@@ -310,9 +451,15 @@ const STATUS = {paid:'Đã thanh toán', pending:'Chờ thanh toán', expired:'�
 function copyBtn(code){ return `<button type="button" data-copy="${code}">Sao chép</button>`; }
 function bill(o){
   o.tickets.forEach(t => seen.set(t.code, t));
+  const guide = o.status === 'paid' ? `<div class="guide-box"><h3>Hướng dẫn sử dụng vé</h3><ol>
+    <li><b>Lưu vé về máy:</b> Bấm nút <i>Lưu PNG</i> hoặc <i>Lưu PDF</i> (hoặc chụp màn hình mã QR) ngay bên dưới.</li>
+    <li><b>Tra cứu lại vé:</b> Vào mục <i>Mua vé → Tra cứu vé</i>, nhập mã đơn hoặc mã vé để mở lại mã QR (hoặc nhập SĐT để kiểm tra trạng thái).</li>
+    <li><b>Cách soát vé:</b> Khi đến cổng check-in, xuất trình mã QR này cho BTC quét. Mỗi mã vé chỉ sử dụng 1 lần, không chia sẻ cho người khác.</li>
+  </ol></div>` : '';
   return `<div class="card"><h2>${STATUS[o.status]}</h2>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}<br>Số giao dịch: DT${o.orderCode}
     <div class="row"><span>${esc(o.type)} × ${o.qty}</span><b>${vnd(o.amount)}</b></div>${o.paidAt ? 'Thanh toán lúc ' + new Date(o.paidAt).toLocaleString('vi-VN') : ''}
     ${o.status === 'pending' && o.checkoutUrl?.startsWith('https://') ? `<p><a href="${esc(o.checkoutUrl)}">Tiếp tục thanh toán</a></p>` : ''}</div>` +
+    guide +
     o.tickets.map(t => `<div class="card ticket center"><h2>${esc(t.type)}</h2><b>${esc(t.name)}</b><div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><div class="qr" data-code="${t.code}"></div>
     <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${t.used ? 'Đã soát vé' : 'Chưa sử dụng'}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`).join('');
 }
@@ -363,8 +510,9 @@ function saveTicket(code, isPdf, qrCanvas){
   ctx.fillStyle = '#f3efe3'; ctx.fillRect(0, 0, c.width, c.height);
   ctx.fillStyle = '#14463b'; ctx.fillRect(0, 0, c.width, 32);
   ctx.fillStyle = '#14231f'; ctx.textAlign = 'center';
-  ctx.font = 'bold 34px Georgia, serif'; ctx.fillText('ĐOÀN TÀU CONCERT', 300, 96);
-  ctx.font = 'bold 24px Georgia, serif'; ctx.fillText(t.type, 300, 140);
+  ctx.font = 'bold 30px Georgia, serif'; ctx.fillText('TRẠM DỪNG THANH XUÂN', 300, 94);
+  ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#14463b'; ctx.fillText('C&S - We Care We Share', 300, 118);
+  ctx.fillStyle = '#14231f'; ctx.font = 'bold 24px Georgia, serif'; ctx.fillText(t.type, 300, 152);
   ctx.font = 'bold 22px Georgia, serif'; ctx.fillText(t.name, 300, 190);
   ctx.font = '18px Georgia, serif';
   ctx.fillText(INFO.time, 300, 232);
@@ -528,7 +676,7 @@ document.querySelectorAll('main > section').forEach(x => spy.observe(x));
 new IntersectionObserver(([x]) => { document.body.classList.toggle('in-buy', x.isIntersecting); }, {rootMargin:'-20% 0px -20% 0px'}).observe($('#buy'));
 
 // ===== Nội dung do admin chỉnh =====
-const texts = [...document.querySelectorAll('#home .stub>p, #about .club p, #journey>p:not(.hint):not(.arrows):not(.cta), #finale p, #info p:not(.cta), #info summary, .frame figcaption')];
+const texts = [...document.querySelectorAll('#home .stub>p, #about .club p, #journey>p:not(.hint):not(.arrows):not(.cta), #finale p, #info .info-meta p, #info summary, .frame figcaption')];
 const slots = [...document.querySelectorAll('.photos .slot, .frame>div')];
 const plain = el => { const d = document.createElement('div'); d.innerHTML = el.innerHTML.replace(/<br\s*\/?>/g, '\n'); return d.textContent.trim(); };
 const defaults = texts.map(plain);
