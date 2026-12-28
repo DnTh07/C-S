@@ -594,12 +594,11 @@ $('#found').onclick = $('#receipt').onclick = async e => {
 $('#back').onclick = () => sub('shop');
 
 // Quay về từ payOS: chờ webhook xác nhận (không tin tham số trên địa chỉ)
-async function backFromPayos(id){
+async function backFromPayos(id, cancelled = false){
   show('buy'); sub('receipt'); $('#receipt').textContent = 'Đang xác nhận thanh toán…';
   for (let i = 0; i < 30; i++) {
     try {
       const o = await display('#receipt', id);
-      const cancelled = new URLSearchParams(location.search).get('cancel') === 'true';
       if (o.status !== 'pending' || cancelled) return;
     } catch {}
     await new Promise(r => setTimeout(r, 2000));
@@ -737,7 +736,13 @@ if (!calm.matches && window.matchMedia('(pointer:fine)').matches) {
 
 
 refresh(); setInterval(() => { if (!document.hidden && !sending) refresh(); }, 15000);
-const returned = new URLSearchParams(location.search).get('order');
+const params = new URLSearchParams(location.search);
+const returned = params.get('order');
+const returnedCancel = params.get('cancel') === 'true';
+// Xóa ngay thông tin đơn hàng khỏi thanh địa chỉ để copy link gửi bạn bè không bị lộ vé
+if (returned || params.has('code') || params.has('status') || params.has('orderCode') || params.has('id')) {
+  history.replaceState(null, '', location.pathname + location.hash);
+}
 renderBuy();
 
 // Kéo bằng chuột; điện thoại vuốt ngang theo cuộn gốc của máy
@@ -915,7 +920,7 @@ if (motion) {
   gsap.from('header', {y:-60, autoAlpha:0, duration:.5, ease:'power2.out', clearProps:'all'});
   animate();
 }
-if (returned) backFromPayos(returned);
+if (returned) backFromPayos(returned, returnedCancel);
 </script>
 </body>
 </html>
