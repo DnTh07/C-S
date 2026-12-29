@@ -45,14 +45,15 @@ export default async function handler(req, res) {
       .eq('order_id', order.id);
     if (cntErr) throw cntErr;
 
-    const missing = Number(order.qty) - (count || 0);
-    if (missing > 0) {
-      const rows = Array.from({ length: missing }, () => ({
+    // Phương án A: Gộp toàn bộ số lượng vé của đơn hàng vào 1 mã QR duy nhất
+    if ((count || 0) === 0) {
+      const { error: insErr } = await db.from('tickets').insert({
         order_id: order.id,
         type: order.type,
-        name: order.name
-      }));
-      const { error: insErr } = await db.from('tickets').insert(rows);
+        name: order.name,
+        qty: Number(order.qty),
+        used_count: 0
+      });
       if (insErr) throw insErr;
     }
 
