@@ -561,14 +561,18 @@ function bill(o){
   const guide = o.status === 'paid' ? `<div class="guide-box"><h3>Hướng dẫn sử dụng vé</h3><ol>
     <li><b>Lưu vé về máy:</b> Bấm nút <i>Lưu PNG</i> hoặc <i>Lưu PDF</i> (hoặc chụp màn hình mã QR) ngay bên dưới.</li>
     <li><b>Tra cứu lại vé:</b> Vào mục <i>Mua vé → Tra cứu vé</i>, nhập mã đơn hoặc mã vé để mở lại mã QR (hoặc nhập SĐT để kiểm tra trạng thái).</li>
-    <li><b>Cách soát vé:</b> Khi đến cổng check-in, xuất trình mã QR này cho BTC quét. Mỗi mã vé chỉ sử dụng 1 lần, không chia sẻ cho người khác.</li>
+    <li><b>Cách soát vé (gộp 1 QR):</b> Toàn bộ số vé trong đơn được gộp chung vào 1 mã QR. Khi đến cổng check-in, xuất trình mã QR cho BTC tích trừ đúng số người vào từng lượt (đi lệch giờ vẫn vào bình thường).</li>
   </ol></div>` : '';
   return `<div class="card"><h2>${STATUS[o.status]}</h2>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}<br>Số giao dịch: DT${o.orderCode}
     <div class="row"><span>${esc(o.type)} × ${o.qty}</span><b>${vnd(o.amount)}</b></div>${o.paidAt ? 'Thanh toán lúc ' + new Date(o.paidAt).toLocaleString('vi-VN') : ''}
     ${o.status === 'pending' && o.checkoutUrl?.startsWith('https://') ? `<p><a href="${esc(o.checkoutUrl)}">Tiếp tục thanh toán</a></p>` : ''}</div>` +
     guide +
-    o.tickets.map(t => `<div class="card ticket center"><h2>${esc(t.type)}</h2><b>${esc(t.name)}</b><div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><div class="qr" data-code="${t.code}"></div>
-    <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${t.used ? 'Đã soát vé' : 'Chưa sử dụng'}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`).join('');
+    o.tickets.map(t => {
+      const q = t.qty || 1, u = t.usedCount ?? (t.used ? q : 0);
+      const st = u >= q ? `Đã soát hết (${u}/${q})` : (u > 0 ? `Đã vào ${u}/${q} vé (còn ${q - u})` : `Chưa sử dụng (0/${q} vé)`);
+      return `<div class="card ticket center"><h2>${esc(t.type)}</h2><b>${esc(t.name)}</b><div>Số lượng: <b>${q} vé</b></div><div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><div class="qr" data-code="${t.code}"></div>
+      <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${st}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`;
+    }).join('');
 }
 async function display(box, code){
   const o = await api('/api/order?code=' + encodeURIComponent(code));
@@ -619,14 +623,14 @@ function saveTicket(code, isPdf, qrCanvas){
   ctx.font = 'bold 30px Georgia, serif'; ctx.fillText('TRẠM DỪNG THANH XUÂN', 300, 94);
   ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#14463b'; ctx.fillText('C&S - We Care We Share', 300, 118);
   ctx.fillStyle = '#14231f'; ctx.font = 'bold 24px Georgia, serif'; ctx.fillText(t.type, 300, 152);
-  ctx.font = 'bold 22px Georgia, serif'; ctx.fillText(t.name, 300, 190);
+  ctx.font = 'bold 22px Georgia, serif'; ctx.fillText(t.name + ' · ' + (t.qty || 1) + ' vé', 300, 190);
   ctx.font = '18px Georgia, serif';
   ctx.fillText(INFO.time, 300, 232);
   ctx.fillText(INFO.place, 300, 262);
   ctx.fillStyle = '#fff'; ctx.fillRect(150, 300, 300, 300);
   ctx.drawImage(qr, 168, 318, 264, 264);
   ctx.fillStyle = '#14231f'; ctx.font = 'bold 22px monospace'; ctx.fillText('Mã vé: ' + code, 300, 648);
-  ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#53615b'; ctx.fillText('Mỗi mã vé chỉ sử dụng 1 lần. Không chia sẻ mã.', 300, 696);
+  ctx.font = '15px Georgia, serif'; ctx.fillStyle = '#53615b'; ctx.fillText('1 mã QR dùng cho ' + (t.qty || 1) + ' vé. Không chia sẻ mã ra ngoài.', 300, 696);
   const url = c.toDataURL('image/png');
   if (isPdf && window.jspdf?.jsPDF) {
     const pdf = new window.jspdf.jsPDF({orientation:'portrait', unit:'px', format:[600, 760]});
@@ -655,15 +659,38 @@ $('#big').onclick = async () => {
     toast('Không mở được camera, hãy nhập mã tay');
   }
 };
+let scanCount = 1;
 function result(r){
   if (r.result === 'invalid') return $('#result').innerHTML = '<div class="card"><h2>Vé không hợp lệ</h2></div>';
-  $('#result').innerHTML = `<div class="card ticket"><h2>${{valid:'Vé hợp lệ', done:'Đã soát vé', used:'Vé đã được soát'}[r.result]}</h2><p>${esc(r.name)}<br>${r.code}${r.used ? '<br>' + new Date(r.used).toLocaleString('vi-VN') : ''}</p>${r.result === 'valid' ? `<button data-confirm="${r.code}">Xác nhận soát vé</button>` : ''}</div>`;
+  const q = r.qty || 1, u = r.usedCount ?? (r.result === 'used' ? q : 0), rem = r.remaining ?? Math.max(q - u, 0);
+  const title = {valid:`Vé hợp lệ (còn ${rem}/${q} vé)`, done:`Đã soát +${r.added || 1} người`, used:`Vé đã dùng hết (${u}/${q})`}[r.result];
+  let extra = '';
+  if (r.result === 'valid') {
+    scanCount = rem;
+    const picker = rem > 1
+      ? `<p>Số người vào đợt này:</p><div class="qty" style="justify-content:center;margin-bottom:14px">${Array.from({length:rem}, (_, i) => i + 1).map(n => `<button type="button" data-pick="${n}" class="${n === scanCount ? 'on' : ''}">${n} người</button>`).join('')}</div>`
+      : '';
+    extra = picker + `<button type="button" data-confirm="${r.code}">Xác nhận cho ${scanCount} người vào</button>`;
+  } else if (r.result === 'done') {
+    extra = `<p><b>Tổng đã vào: ${u}/${q} vé</b>${rem > 0 ? `<br>Còn lại ${rem} vé chưa vào.` : ' (đã đủ hết)'}</p>`;
+  }
+  $('#result').innerHTML = `<div class="card ticket center"><h2>${title}</h2><p>${esc(r.name)}<br>${r.code}<br>Đã vào: <b>${u}/${q}</b> vé${r.used ? '<br>Lần soát gần nhất: ' + new Date(r.used).toLocaleString('vi-VN') : ''}</p>${extra}</div>`;
 }
-async function check(code, confirm = false){
-  try { result(await api('/api/check-in', {password, code, confirm})); }
+async function check(code, confirm = false, count = 1){
+  try { result(await api('/api/check-in', {password, code, confirm, count})); }
   catch { $('#result').textContent = 'Không kiểm tra được, hãy quét lại.'; }
 }
-$('#result').onclick = e => { if (e.target.dataset.confirm) { e.target.disabled = true; check(e.target.dataset.confirm, true); } };
+$('#result').onclick = e => {
+  const p = e.target.dataset.pick;
+  if (p) {
+    scanCount = +p;
+    $('#result').querySelectorAll('[data-pick]').forEach(b => b.classList.toggle('on', +b.dataset.pick === scanCount));
+    const btn = $('#result').querySelector('[data-confirm]');
+    if (btn) btn.textContent = `Xác nhận cho ${scanCount} người vào`;
+    return;
+  }
+  if (e.target.dataset.confirm) { e.target.disabled = true; check(e.target.dataset.confirm, true, scanCount); }
+};
 $('#manual').onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
 function sub(name){
   if (name !== 'admin') stopScan();
