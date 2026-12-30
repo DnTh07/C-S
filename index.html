@@ -208,12 +208,21 @@ p,details,summary{font-size:16px;line-height:1.68}
 .st-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#ffc247;margin-bottom:4px}
 .st-card h3{font-size:18px;color:#f7f2e7;margin:0 0 6px}
 .st-card p{font-size:14px;line-height:1.55;color:rgba(247,242,231,.8);margin:0}
+.express-station-detail{display:none;max-width:1152px;margin:10px auto 0;padding:12px 16px;border-radius:14px;background:rgba(14,32,45,.86);border:1px solid rgba(255,194,71,.35);color:#f7f2e7;text-align:center}
+.express-station-detail b{color:#ffc247;display:block;font-size:15px;margin-bottom:3px}
+.express-station-detail span{font-size:13.5px;color:rgba(247,242,231,.86);line-height:1.5}
 @media(max-width:860px){
-  .express-wrap{margin:32px calc(50% - 50vw) 0;padding:0 10px}
+  .express-wrap{margin:28px calc(50% - 50vw) 0;padding:0 10px}
   .express-stage{border-radius:18px}
-  .express-stations{grid-template-columns:1fr;padding:0 6px;gap:10px}
-  .express-tip{display:none}
-  .express-badge{top:10px;left:10px;font-size:11px;padding:4px 10px}
+  #express-canvas{height:255px}
+  .express-stations{grid-template-columns:repeat(3,1fr);padding:0 2px;gap:6px;margin-top:12px}
+  .st-card{padding:10px 6px;border-radius:12px;text-align:center}
+  .st-card small{font-size:10.5px;margin-bottom:2px}
+  .st-card h3{font-size:12.5px;margin:0;line-height:1.25}
+  .st-card p{display:none}
+  .express-station-detail{display:block}
+  .express-tip{bottom:8px;right:10px;font-size:10.5px;padding:3px 9px}
+  .express-badge{top:8px;left:8px;font-size:10px;padding:4px 9px}
 }
 /* About photo collage */
 .club{gap:48px;align-items:center}
@@ -424,6 +433,7 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
           <p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p>
         </button>
       </div>
+      <div class="express-station-detail" id="st-detail"><b>Trạm 1 · Âm nhạc</b><span>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</span></div>
     </div>
   <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
@@ -1011,19 +1021,50 @@ document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scr
     rings.push({ x: stackX, y: stackY - 8, r: 22, a: 0.55 });
   }
 
-  // Click canvas -> Whistle burst!
-  let lastStack = { x: cw * 0.7, y: ch * 0.4 };
-  cv.addEventListener('click', () => triggerWhistle(lastStack.x, lastStack.y));
+  const stDetail = $('#st-detail');
+  const stCopy = [
+    ['Trạm 1 · Âm nhạc', 'Những giai điệu đưa bạn lên chuyến tàu thanh xuân.'],
+    ['Trạm 2 · KÝ ức', 'Cùng nhau sống lại những khoảnh khắc đáng nhớ.'],
+    ['Trạm 3 · Sẻ chia', 'Mỗi tấm vé là một phần đóng góp gửi đến người cần.']
+  ];
+  stCopy[1][0] = 'Trạm 2 · Ký ức';
 
-  // Station card click -> Highlight car & whistle!
+  // Pointer swipe/pan along the long train on mobile & tap-to-whistle
+  let panDrag = null, manualPan = null, panDragged = false;
+  cv.addEventListener('pointerdown', e => {
+    panDrag = { x: e.clientX, startPan: focusX };
+    panDragged = false;
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!panDrag) return;
+    const dx = e.clientX - panDrag.x;
+    if (Math.abs(dx) > 6) panDragged = true;
+    if (cw < 780 && panDragged) manualPan = panDrag.startPan + dx;
+  });
+  const endPan = () => { panDrag = null; };
+  cv.addEventListener('pointerup', endPan);
+  cv.addEventListener('pointercancel', endPan);
+  cv.addEventListener('pointerleave', endPan);
+
+  // Click/tap canvas -> Whistle burst! (skip if user was swiping)
+  let lastStack = { x: cw * 0.7, y: ch * 0.4 };
+  cv.addEventListener('click', () => {
+    if (panDragged) { panDragged = false; return; }
+    triggerWhistle(lastStack.x, lastStack.y);
+    if (cw < 780) rings.push({ x: cw * 0.5, y: ch * 0.48, r: 10, a: 0.55 });
+  });
+
+  // Station card click -> Smoothly glide camera to car & whistle!
   document.querySelectorAll('.st-card').forEach(btn => {
     btn.addEventListener('click', () => {
       activeCar = +btn.dataset.st;
+      manualPan = null;
       document.querySelectorAll('.st-card').forEach(b => {
         const on = +b.dataset.st === activeCar;
         b.classList.toggle('on', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      if (stDetail) stDetail.innerHTML = `<b>${stCopy[activeCar][0]}</b><span>${stCopy[activeCar][1]}</span>`;
       triggerWhistle(lastStack.x, lastStack.y);
     });
   });
@@ -1319,8 +1360,11 @@ document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scr
     trackX += speed * dt;
     wheelA += (speed * dt) / 17;
 
-    const railY = Math.round(ch * 0.78);
-    const scale = Math.max(0.54, Math.min(1.06, cw / 960));
+    const isMobile = cw < 780;
+    const railY = Math.round(ch * (isMobile ? 0.75 : 0.78));
+    const scale = isMobile
+      ? Math.max(0.84, Math.min(1.02, cw / 410))
+      : Math.max(0.72, Math.min(1.06, cw / 960));
 
     // Sky gradient
     const skyG = ctx.createLinearGradient(0, 0, 0, railY);
@@ -1411,14 +1455,26 @@ document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scr
     const carW = 166 * scale, carH = 66 * scale, tenderW = 84 * scale, gap = 10 * scale;
     const locoW = 166 * scale;
     const totalW = carW * 3 + tenderW + locoW + gap * 4;
-    // Gently shift focus when clicking a station card
-    const carOffsets = [0, 1, 2].map(i => i * (carW + gap) + carW / 2);
-    const desiredCenterShift = (activeCar === 0 ? 40 : activeCar === 1 ? 0 : -45) * scale;
-    targetFocusX = desiredCenterShift;
-    focusX += (targetFocusX - focusX) * Math.min(1, dt * 4);
 
-    let startX = (cw - totalW) * 0.48 + focusX;
-    if (totalW > cw - 20) startX = cw - totalW + (2 - activeCar) * (carW * 0.25) - 10;
+    let startX;
+    if (isMobile) {
+      // Mobile cinematic camera tracking: center the selected car (or swipe manually across the entire train!)
+      const slotIdx = 2 - activeCar; // 2=Toa01 (front), 1=Toa02 (mid), 0=Toa03 (back)
+      const activeCenter = slotIdx * (carW + gap) + carW / 2;
+      const autoPan = cw * 0.5 - activeCenter;
+      const minPan = cw - totalW - 14;
+      const maxPan = 14;
+      if (manualPan !== null) manualPan = Math.max(minPan, Math.min(maxPan, manualPan));
+      targetFocusX = manualPan !== null ? manualPan : Math.max(minPan, Math.min(maxPan, autoPan));
+      focusX += (targetFocusX - focusX) * Math.min(1, dt * (panDrag ? 16 : 6.5));
+      startX = focusX;
+    } else {
+      const desiredCenterShift = (activeCar === 0 ? 40 : activeCar === 1 ? 0 : -45) * scale;
+      targetFocusX = desiredCenterShift;
+      focusX += (targetFocusX - focusX) * Math.min(1, dt * 4);
+      startX = (cw - totalW) * 0.48 + focusX;
+      if (totalW > cw - 20) startX = cw - totalW + (2 - activeCar) * (carW * 0.25) - 10;
+    }
 
     // Gentle rhythmic suspension bounce
     const bounce = calmNow ? 0 : Math.sin(now * 0.016 * (speed / 125)) * 1.4;
@@ -1515,6 +1571,18 @@ document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scr
       ctx.fillStyle = `rgba(255,220,120,${a.toFixed(2)})`;
       ctx.beginPath(); ctx.arc(m.x, m.y, 1.5, 0, Math.PI * 2); ctx.fill();
     });
+
+    // Mobile mini camera track bar showing which part of the long train you are viewing
+    if (isMobile && totalW > cw) {
+      const barW = Math.min(120, cw * 0.34);
+      const barX = 12, barY = ch - 13;
+      const ratio = cw / totalW;
+      const prog = Math.max(0, Math.min(1, -startX / (totalW - cw)));
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.beginPath(); ctx.roundRect(barX, barY, barW, 4, 2); ctx.fill();
+      ctx.fillStyle = '#ffc247';
+      ctx.beginPath(); ctx.roundRect(barX + prog * barW * (1 - ratio), barY, Math.max(18, barW * ratio), 4, 2); ctx.fill();
+    }
   }
   requestAnimationFrame(frame);
 })();
