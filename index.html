@@ -229,49 +229,17 @@ p,details,summary{font-size:16px;line-height:1.68}
 .photos{gap:16px}
 .photos .slot{border-radius:18px;border:1px solid rgba(20,35,31,.12);box-shadow:0 14px 32px rgba(20,35,31,.1);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
 .photos .slot:hover{outline:none;transform:translateY(-4px);box-shadow:0 20px 38px rgba(20,35,31,.16)}
-/* ===== Cinematic 35mm Filmstrip Journey (GPU-only, ultra lightweight) ===== */
-.film-stage{position:relative;margin:28px calc(50% - 50vw) 0;padding:24px 0 18px;overflow:hidden;background:radial-gradient(ellipse 68% 72% at 50% 48%,rgba(255,194,71,.11),transparent 70%)}
-.film-stage::before{content:'';position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(92vw,1120px);height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.62),transparent 72%);pointer-events:none;z-index:0}
-#film{position:relative;z-index:1;display:flex;align-items:stretch;overflow-x:auto;cursor:grab;user-select:none;scrollbar-width:none;overscroll-behavior-x:contain;margin:0;padding:52px 6vw 34px;perspective:1100px;gap:0}
-#film::-webkit-scrollbar{display:none}
-#film.drag{cursor:grabbing}
-/* 3D Metallic 35mm Canister */
-.canister{position:relative;flex:0 0 92px;min-height:230px;margin-right:-4px;z-index:3;border-radius:14px 6px 6px 14px;border:0;border-block:16px solid #7d1f1d;background:linear-gradient(90deg,#9b6819 0%,#f7cb67 28%,#ffe39a 46%,#d99c36 74%,#6f480e 100%);color:#1c140a;writing-mode:vertical-rl;text-align:center;font:800 19px/92px 'Lora',serif;letter-spacing:.18em;box-shadow:12px 18px 34px rgba(0,0,0,.58),inset -6px 0 14px rgba(0,0,0,.28),inset 4px 0 8px rgba(255,255,255,.35)}
-.canister::after{content:'';position:absolute;right:-8px;top:16px;bottom:16px;width:8px;background:linear-gradient(90deg,#080c10,transparent);pointer-events:none}
-/* Film Strip Segments — Warm Gold Vintage Ribbon like 35mm Cinema Roll (0KB extra images) */
-.film-stage{position:relative;margin:28px calc(50% - 50vw) 0;padding:34px 0 36px;overflow:hidden;background:radial-gradient(ellipse 68% 72% at 50% 48%,rgba(255,194,71,.12),transparent 72%)}
-.film-stage::before{content:'';position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(88vw,1080px);height:32px;background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.28) 52%,transparent 76%);pointer-events:none;z-index:0}
-#film{position:relative;z-index:1;display:flex;align-items:center;overflow-x:auto;cursor:grab;user-select:none;scrollbar-width:none;overscroll-behavior-x:contain;margin:0;padding:68px 7vw 56px;perspective:1100px;gap:0}
-#film::-webkit-scrollbar{display:none}
-#film.drag{cursor:grabbing}
-.year{flex:none;position:relative;background:transparent;padding:0 8px;box-shadow:none}
-.year>b{position:absolute;top:-44px;left:16px;font:italic 700 24px 'Lora',serif;color:#ffc247;text-shadow:0 4px 16px rgba(255,194,71,.4);letter-spacing:.02em;z-index:4}
-.year>div{display:flex;gap:14px;padding:0 2px;background:none}
-/* Individual 35mm Curved Ribbon Frames with Gold Sprocket Rails & Shadow */
-.frame{margin:0;width:228px;text-align:center;position:relative;padding:22px 10px 24px;border-radius:6px;background:linear-gradient(180deg,#e9b452 0%,#a76b22 9%,#140f0b 10%,#1c1510 50%,#120d09 90%,#a76b22 91%,#e9b452 100%);box-shadow:0 26px 36px -10px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,240,195,.45),inset 0 -1px 0 rgba(255,240,195,.28);transform-origin:center center;transition:box-shadow .28s ease;will-change:transform}
-.frame::before,.frame::after{content:'';position:absolute;left:0;right:0;height:9px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 7px,#120d09 7px 17px,transparent 17px 26px)}
-.frame::before{top:6px}
-.frame::after{bottom:6px}
-.frame>div{height:158px;border-radius:4px;overflow:hidden;border:2px solid #d9a043;background:linear-gradient(135deg,#1b1713,#0d0a08);box-shadow:inset 0 0 22px rgba(0,0,0,.55);position:relative}
-.frame>div::after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,232,175,.16) 0%,transparent 38%,transparent 72%,rgba(255,194,71,.08) 100%);pointer-events:none}
-.frame figcaption{font:italic 12.5px 'Lora',serif;color:#ffe6ad;margin-top:6px;line-height:1.25;position:relative;z-index:2;text-shadow:0 2px 6px rgba(0,0,0,.7)}
-.frame.focus{z-index:3;box-shadow:0 30px 44px -8px rgba(0,0,0,.82),0 0 28px rgba(255,194,71,.3)}
-.frame.focus>div{border-color:#ffe08a}
-.frame.focus figcaption{color:#ffd166}
-#last{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s;transform-origin:right center;position:relative}
-#last.zoom{z-index:5;outline:2px solid #ffd166;box-shadow:0 28px 52px rgba(0,0,0,.82),0 0 44px rgba(255,194,71,.42)}
-/* Film Progress Rail */
-.film-rail{max-width:540px;height:4px;margin:0 auto 14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:2}
+/* ===== True Continuous S-Curved 35mm Filmstrip Canvas + Mirror Reflection ===== */
+.film-canvas-wrap{position:relative;margin:20px calc(50% - 50vw) 0;overflow:hidden}
+#film-canvas{display:block;width:100%;height:clamp(300px,42vw,440px);cursor:grab;touch-action:pan-y}
+#film-canvas.drag{cursor:grabbing}
+.film-caption-bar{max-width:680px;margin:6px auto 12px;text-align:center;min-height:46px;padding:0 16px}
+.film-caption-bar b{display:block;color:#ffc247;font-size:18px;font-style:italic;letter-spacing:.02em}
+.film-caption-bar span{font-size:14.5px;color:rgba(247,242,231,.88)}
+.film-rail{max-width:520px;height:4px;margin:0 auto 14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:2}
 .film-rail i{display:block;height:100%;width:18%;border-radius:999px;background:linear-gradient(90deg,#f4a236,#ffd166);transform-origin:left center;will-change:transform}
 #finale{background:linear-gradient(135deg,rgba(255,194,71,.09),rgba(14,32,45,.8));border:1px solid rgba(255,194,71,.32);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-@media(max-width:700px){
-  .film-stage{padding:16px 0 12px}
-  #film{padding:44px 5vw 26px}
-  .canister{flex-basis:64px;line-height:64px;min-height:185px;font-size:15px}
-  .frame{width:176px}
-  .frame>div{height:130px}
-  #last.zoom{transform:translateY(-6px) scale(1.08)!important}
-}
+@media(max-width:700px){#film-canvas{height:290px}}
 /* Guests cards */
 #guests{gap:24px}
 .mystery{border-radius:18px;padding:14px;background:#fffdf8;border:1px solid rgba(20,35,31,.1);box-shadow:0 14px 32px rgba(20,35,31,.1);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;transform-style:preserve-3d}
@@ -487,25 +455,27 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
   <section id="journey"><h1>Hành trình</h1>
     <p class="rv">[Dự án này là gì]. [Mục đích của dự án]. Bắt đầu từ năm [năm].</p>
     <p class="hint left">Cuộn chuột (hoặc kéo / vuốt ngang / bấm mũi tên ← →) để tua cuộn phim ký ức qua từng năm.</p>
-    <div class="film-stage">
-      <div id="film" tabindex="0" role="region" aria-label="Cuộn phim hành trình">
-        <div class="canister" aria-hidden="true">C&amp;S · 35MM</div>
-        <div class="year"><b>[Năm đầu]</b><div>
-          <figure class="frame" data-code="35MM · 01A"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure>
-          <figure class="frame" data-code="35MM · 02A"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure>
-        </div></div>
-        <div class="year"><b>[Năm tiếp theo]</b><div>
-          <figure class="frame" data-code="35MM · 03A"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure>
-          <figure class="frame" data-code="35MM · 04A"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure>
-          <figure class="frame" data-code="35MM · 05A"><div>[Ảnh]</div><figcaption>Khoảnh khắc 3</figcaption></figure>
-        </div></div>
-        <div class="year"><b>2027</b><div>
-          <figure class="frame" id="last" data-code="FINALE · 27"><div>[Poster 2027]</div><figcaption>Đoàn Tàu Concert</figcaption></figure>
-        </div></div>
-      </div>
+    <div class="film-canvas-wrap">
+      <canvas id="film-canvas" aria-label="Cuộn phim hành trình uốn lượn 35mm"></canvas>
     </div>
+    <div class="film-caption-bar" id="film-cap"><b>[Năm đầu]</b><span>Khoảnh khắc 1</span></div>
     <div class="film-rail" aria-hidden="true"><i id="film-prog"></i></div>
     <p class="arrows"><button type="button" data-film="-1" aria-label="Lùi phim">←</button> <button type="button" data-film="1" aria-label="Tua phim">→</button></p>
+    <!-- Giữ nguyên DOM ẩn để Admin sửa ảnh & chú thích cuộn phim bình thường -->
+    <div id="film" hidden aria-hidden="true">
+      <div class="year"><b>[Năm đầu]</b><div>
+        <figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure>
+        <figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure>
+      </div></div>
+      <div class="year"><b>[Năm tiếp theo]</b><div>
+        <figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 1</figcaption></figure>
+        <figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 2</figcaption></figure>
+        <figure class="frame"><div>[Ảnh]</div><figcaption>Khoảnh khắc 3</figcaption></figure>
+      </div></div>
+      <div class="year"><b>2027</b><div>
+        <figure class="frame" id="last"><div>[Poster 2027]</div><figcaption>Đoàn Tàu Concert</figcaption></figure>
+      </div></div>
+    </div>
     <div id="finale" hidden><h2>Concert 2027</h2><h3>Tên gọi</h3><p>Đoàn Tàu Concert. [Vì sao chọn tên này]</p><h3>Mục đích</h3><p>[Gây quỹ cho ai, để làm gì]</p><h3>Ý nghĩa</h3><p>[Thông điệp của năm nay]</p></div>
   <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
@@ -1639,61 +1609,263 @@ document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scr
   }
   requestAnimationFrame(frame);
 })();
-// ===== Lightweight 35mm Filmstrip Wave, Wheel Scroll & Progress Rail =====
-const filmFrames = [...film.querySelectorAll('.frame')];
-const filmProg = $('#film-prog');
-let filmTick = false;
-function updateFilmFX(){
-  filmTick = false;
-  const maxScroll = Math.max(1, film.scrollWidth - film.clientWidth);
-  const p = Math.max(0, Math.min(1, film.scrollLeft / maxScroll));
-  if (filmProg) filmProg.style.transform = `translateX(${(p * 455).toFixed(1)}%)`;
+// ===== TRUE CONTINUOUS S-CURVED 35MM FILMSTRIP CANVAS + MIRROR REFLECTION =====
+// Dải phim liền mạch uốn cong mượt mà kiểu sine-wave + phản chiếu gương dưới sàn (0KB ảnh thêm)
+(function initCurvedFilm(){
+  const cv = $('#film-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const progEl = $('#film-prog'), capEl = $('#film-cap');
+  const frameEls = [...document.querySelectorAll('#film .frame')];
+  const metaList = frameEls.map(fr => ({
+    el: fr,
+    year: fr.closest('.year')?.querySelector('b')?.textContent || '',
+    cap: fr.querySelector('figcaption')?.textContent || '',
+    img: null,
+    src: ''
+  }));
 
-  const rect = film.getBoundingClientRect();
-  const centerX = rect.left + rect.width * 0.5;
-  filmFrames.forEach((fr, idx) => {
-    if (fr.id === 'last' && fr.classList.contains('zoom')) return;
-    const r = fr.getBoundingClientRect();
-    const fc = r.left + r.width * 0.5;
-    const dist = (fc - centerX) / Math.max(180, rect.width * 0.5);
-    const absD = Math.min(1.5, Math.abs(dist));
-    const isFocus = absD < 0.34;
-    fr.classList.toggle('focus', isFocus);
-    if (!calm.matches) {
-      // S-Curve Ribbon Wave matching the curved 35mm cinema strip reference
-      const phase = dist * 1.9 + idx * 0.12;
-      const waveY = Math.sin(phase) * -22;
-      const tiltZ = Math.cos(phase) * -7.5;
-      const rotY = Math.max(-16, Math.min(16, dist * -11));
-      const sc = isFocus ? 1.07 : Math.max(0.94, 1.02 - absD * 0.06);
-      fr.style.transform = `translateY(${(isFocus ? -12 : waveY).toFixed(1)}px) rotateZ(${(isFocus ? 0 : tiltZ).toFixed(1)}deg) rotateY(${(isFocus ? 0 : rotY).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-    } else {
-      fr.style.transform = '';
+  // Render dải phim phẳng 1 lần lên offscreen canvas để warp siêu nhẹ (60fps cả trên điện thoại)
+  const stripC = document.createElement('canvas');
+  const stripH = 190;
+  const borderH = 26;
+  const innerH = stripH - borderH * 2;
+  const cellW = 240;
+  const divW = 14;
+  const unitW = cellW + divW;
+  const leadW = 40;
+  stripC.width = leadW * 2 + metaList.length * unitW - divW;
+  stripC.height = stripH;
+  const sctx = stripC.getContext('2d');
+
+  function rebuildStrip(){
+    // Đọc lại ảnh & chú thích mới nhất từ Admin (DOM ẩn #film)
+    metaList.forEach(m => {
+      m.cap = m.el.querySelector('figcaption')?.textContent || '';
+      const domImg = m.el.querySelector('img');
+      if (domImg && domImg.src && domImg.src !== m.src) {
+        m.src = domImg.src;
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => { m.img = im; rebuildStrip(); };
+        im.src = domImg.src;
+      }
+    });
+
+    const sw = stripC.width;
+    // Nền dải phim đen ánh đồng cổ điển
+    const bg = sctx.createLinearGradient(0, 0, 0, stripH);
+    bg.addColorStop(0, '#0a0705');
+    bg.addColorStop(0.5, '#19120d');
+    bg.addColorStop(1, '#080504');
+    sctx.fillStyle = bg;
+    sctx.fillRect(0, 0, sw, stripH);
+
+    // Đường viền vàng mảnh trên/dưới
+    sctx.fillStyle = 'rgba(233,180,82,0.7)';
+    sctx.fillRect(0, 0, sw, 2);
+    sctx.fillRect(0, stripH - 2, sw, 2);
+
+    // Lỗ răng cưa 35mm chạy liền mạch toàn bộ chiều dài dải phim
+    sctx.fillStyle = '#f3e3bd';
+    const holeW = 14, holeH = 12, holeGap = 24;
+    for (let x = 10; x < sw - holeW; x += holeGap) {
+      sctx.beginPath(); sctx.roundRect(x, 7, holeW, holeH, 2.5); sctx.fill();
+      sctx.beginPath(); sctx.roundRect(x, stripH - 7 - holeH, holeW, holeH, 2.5); sctx.fill();
     }
+
+    // Vẽ từng khung ảnh vào bên trong dải phim
+    metaList.forEach((m, i) => {
+      const fx = leadW + i * unitW;
+      const fy = borderH;
+      sctx.save();
+      sctx.beginPath(); sctx.roundRect(fx, fy, cellW, innerH, 3); sctx.clip();
+      if (m.img && m.img.complete && m.img.naturalWidth > 0) {
+        // Object-fit: cover
+        const iw = m.img.naturalWidth, ih = m.img.naturalHeight;
+        const r = Math.max(cellW / iw, innerH / ih);
+        const dw = iw * r, dh = ih * r;
+        sctx.drawImage(m.img, fx + (cellW - dw) / 2, fy + (innerH - dh) / 2, dw, dh);
+      } else {
+        // Placeholder sang trọng khi chưa upload ảnh
+        const pg = sctx.createLinearGradient(fx, fy, fx + cellW, fy + innerH);
+        pg.addColorStop(0, i === metaList.length - 1 ? '#5c1f24' : '#132836');
+        pg.addColorStop(1, i === metaList.length - 1 ? '#1e0b0d' : '#09141d');
+        sctx.fillStyle = pg;
+        sctx.fillRect(fx, fy, cellW, innerH);
+        sctx.fillStyle = 'rgba(255,209,102,0.85)';
+        sctx.font = '700 18px Lora, Georgia, serif';
+        sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+        sctx.fillText(m.year || `0${i + 1}`, fx + cellW / 2, fy + innerH / 2 - 12);
+        sctx.fillStyle = 'rgba(247,242,231,0.72)';
+        sctx.font = 'italic 13px Lora, Georgia, serif';
+        sctx.fillText(m.cap || 'Khoảnh khắc', fx + cellW / 2, fy + innerH / 2 + 16);
+      }
+      // Bóng kính nhẹ lên khung ảnh
+      const sheen = sctx.createLinearGradient(fx, fy, fx + cellW, fy + innerH);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.14)');
+      sheen.addColorStop(0.45, 'rgba(255,255,255,0)');
+      sheen.addColorStop(1, 'rgba(0,0,0,0.2)');
+      sctx.fillStyle = sheen;
+      sctx.fillRect(fx, fy, cellW, innerH);
+      sctx.restore();
+    });
+  }
+  window.refreshFilmStrip = rebuildStrip;
+  rebuildStrip();
+
+  let cw = 1200, ch = 400, dpr = 1;
+  let visible = true, scrollX = 0, targetX = 0, maxScroll = 600, autoDir = 1;
+  let dragging = null, hover = false, lastIdx = -1;
+
+  function resize(){
+    const rect = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(320, Math.round(rect.width));
+    ch = Math.max(260, Math.round(rect.height));
+    cv.width = Math.round(cw * dpr);
+    cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    maxScroll = Math.max(100, stripC.width - cw * 0.85);
+    targetX = Math.max(0, Math.min(maxScroll, targetX));
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, {rootMargin:'80px'}).observe(cv);
+  }
+
+  // Kéo chuột / vuốt tay trên điện thoại
+  cv.addEventListener('pointerdown', e => {
+    dragging = { x: e.clientX, start: targetX };
+    cv.classList.add('drag');
+  });
+  addEventListener('pointermove', e => {
+    if (!dragging) return;
+    targetX = Math.max(0, Math.min(maxScroll, dragging.start - (e.clientX - dragging.x) * 1.15));
+  });
+  const endDrag = () => { dragging = null; cv.classList.remove('drag'); };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+  cv.addEventListener('pointerenter', () => { hover = true; });
+  cv.addEventListener('pointerleave', () => { hover = false; });
+
+  // Cuộn chuột dọc trên vùng cuộn phim -> tua phim ngang mượt mà
+  cv.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const atStart = targetX <= 1 && e.deltaY < 0;
+    const atEnd = targetX >= maxScroll - 2 && e.deltaY > 0;
+    if (!atStart && !atEnd) {
+      e.preventDefault();
+      targetX = Math.max(0, Math.min(maxScroll, targetX + e.deltaY * 1.1));
+    }
+  }, {passive: false});
+
+  // Nút mũi tên ← →
+  document.querySelectorAll('[data-film]').forEach(b => {
+    b.onclick = () => {
+      targetX = Math.max(0, Math.min(maxScroll, targetX + (+b.dataset.film) * unitW));
+    };
   });
 
-  const end = film.scrollLeft + film.clientWidth >= film.scrollWidth - 40;
-  $('#last').classList.toggle('zoom', end);
-  if (end && $('#finale').hidden) { // hiện một lần rồi giữ nguyên để trang không giật
-    $('#finale').hidden = false; lenis?.resize(); window.ScrollTrigger?.refresh();
-    if (window.gsap && !calm.matches) gsap.from('#finale > *', {autoAlpha:0, y:24, stagger:.08, clearProps:'transform,opacity,visibility'});
+  // Vẽ dải phim uốn cong liên tục theo hàm sin (slice-by-slice) + phản chiếu gương bên dưới
+  const offRef = document.createElement('canvas');
+  const rctx = offRef.getContext('2d');
+  let lastT = performance.now();
+
+  function draw(now){
+    requestAnimationFrame(draw);
+    if (!visible) { lastT = now; return; }
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    // Tự trôi cực nhẹ khi người dùng không chạm/hover
+    if (!dragging && !hover && !calm.matches) {
+      targetX += autoDir * 24 * dt;
+      if (targetX >= maxScroll) { targetX = maxScroll; autoDir = -1; }
+      if (targetX <= 0) { targetX = 0; autoDir = 1; }
+    }
+    scrollX += (targetX - scrollX) * Math.min(1, dt * 8);
+
+    const p = Math.max(0, Math.min(1, scrollX / maxScroll));
+    if (progEl) progEl.style.transform = `translateX(${(p * 455).toFixed(1)}%)`;
+
+    // Cập nhật caption & mở Finale 2027 khi tới cuối
+    const centerStripX = scrollX + cw * 0.42;
+    const idx = Math.max(0, Math.min(metaList.length - 1, Math.floor((centerStripX - leadW) / unitW)));
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      if (capEl) capEl.innerHTML = `<b>${esc(metaList[idx].year)}</b><span>${esc(metaList[idx].cap)}</span>`;
+      if (idx === metaList.length - 1 && $('#finale').hidden) {
+        $('#finale').hidden = false; lenis?.resize(); window.ScrollTrigger?.refresh();
+        if (window.gsap && !calm.matches) gsap.from('#finale > *', {autoAlpha:0, y:24, stagger:.08, clearProps:'transform,opacity,visibility'});
+      }
+    }
+
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Ánh sáng nền nhẹ phía sau dải phim
+    const glow = ctx.createRadialGradient(cw * 0.5, ch * 0.4, 20, cw * 0.5, ch * 0.4, cw * 0.52);
+    glow.addColorStop(0, 'rgba(255,194,71,0.14)');
+    glow.addColorStop(1, 'rgba(255,194,71,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const scale = Math.max(0.76, Math.min(1.12, ch / 380));
+    const drawH = stripH * scale;
+    const amp = calm.matches ? 10 : Math.min(34, ch * 0.088);
+    const freq = Math.PI * 2 / Math.max(560, cw * 0.95);
+    const phase = scrollX * 0.0028;
+    const baseY = ch * 0.34 - drawH * 0.5;
+    const sliceW = 3; // siêu mịn nhưng chỉ ~300 lệnh drawImage → mượt 60fps
+
+    // Vẽ dải phim cong chính
+    for (let x = 0; x < cw; x += sliceW) {
+      const sx = scrollX + x / scale;
+      if (sx < -sliceW || sx >= stripC.width) continue;
+      const wave = Math.sin(x * freq + phase);
+      const dy = baseY + wave * amp;
+      const persp = 1 + Math.cos(x * freq + phase) * 0.06; // tạo chiều sâu 3D nhẹ
+      const sh = drawH * persp;
+      const yOffset = dy - (sh - drawH) * 0.5;
+      ctx.drawImage(stripC, Math.max(0, sx), 0, Math.max(1, sliceW / scale), stripH, x, yOffset, sliceW + 0.5, sh);
+    }
+
+    // Vẽ PHẢN CHIẾU GƯƠNG dưới sàn (giống hệt ảnh mẫu VIETDESIGNER)
+    const refTop = baseY + drawH + amp + 6;
+    const refH = Math.max(40, ch - refTop);
+    if (offRef.width !== cw || offRef.height !== Math.ceil(refH)) {
+      offRef.width = cw;
+      offRef.height = Math.ceil(refH);
+    }
+    rctx.clearRect(0, 0, offRef.width, offRef.height);
+    rctx.save();
+    for (let x = 0; x < cw; x += sliceW) {
+      const sx = scrollX + x / scale;
+      if (sx < -sliceW || sx >= stripC.width) continue;
+      const wave = Math.sin(x * freq + phase);
+      const dy = refTop - wave * amp * 0.45 - refTop;
+      rctx.save();
+      rctx.translate(x, dy + drawH * 0.72);
+      rctx.scale(1, -0.72);
+      rctx.drawImage(stripC, Math.max(0, sx), 0, Math.max(1, sliceW / scale), stripH, 0, 0, sliceW + 0.5, drawH);
+      rctx.restore();
+    }
+    // Mờ dần phản chiếu xuống đáy
+    rctx.globalCompositeOperation = 'destination-in';
+    const fade = rctx.createLinearGradient(0, 0, 0, offRef.height);
+    fade.addColorStop(0, 'rgba(255,255,255,0.42)');
+    fade.addColorStop(0.55, 'rgba(255,255,255,0.12)');
+    fade.addColorStop(1, 'rgba(255,255,255,0)');
+    rctx.fillStyle = fade;
+    rctx.fillRect(0, 0, offRef.width, offRef.height);
+    rctx.restore();
+
+    ctx.drawImage(offRef, 0, refTop);
   }
-}
-film.addEventListener('scroll', () => {
-  if (!filmTick) { filmTick = true; requestAnimationFrame(updateFilmFX); }
-}, {passive:true});
-// Cuộn chuột dọc trên vùng cuộn phim sẽ tự lướt phim ngang (chạm đầu/cuối tự cuộn tiếp trang!)
-film.addEventListener('wheel', e => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-  const atStart = film.scrollLeft <= 1 && e.deltaY < 0;
-  const atEnd = film.scrollLeft + film.clientWidth >= film.scrollWidth - 2 && e.deltaY > 0;
-  if (!atStart && !atEnd) {
-    e.preventDefault();
-    film.scrollLeft += e.deltaY * 1.15;
-  }
-}, {passive:false});
-addEventListener('resize', () => requestAnimationFrame(updateFilmFX));
-requestAnimationFrame(updateFilmFX);
+  requestAnimationFrame(draw);
+})();
 
 // Tab sáng theo mục đang xem
 const spy = new IntersectionObserver(list => list.forEach(x => {
@@ -1742,6 +1914,7 @@ function applyContent(){
     if ($('#map-btn')) $('#map-btn').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
   }
   drawGuests(content.guests);
+  if (window.refreshFilmStrip) window.refreshFilmStrip();
 }
 async function loadContent(){ try { content = await api('/api/content'); applyContent(); renderBuy(); } catch {} }
 drawGuests(); loadContent(); setInterval(() => { if (!password && !document.hidden) setTimeout(loadContent, Math.random() * 5000); }, 180000);
