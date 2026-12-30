@@ -193,14 +193,28 @@ h3{font-size:19px;font-weight:700;margin:0 0 6px}
 p,details,summary{font-size:16px;line-height:1.68}
 .hint{font-size:13.5px;font-style:italic;color:var(--muted);text-align:center;margin:0 0 20px}
 .hint.left{text-align:left}
-/* Train Band (3 stations) */
-.band{background:rgba(16,42,54,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);border-radius:24px;margin:48px auto 0;max-width:1152px;padding:28px 0 22px;color:#f7f2e7}
-#rail .car{border-radius:14px;border-bottom:6px solid #ffc247;box-shadow:0 10px 24px rgba(0,0,0,.32)}
-#rail .car.loco{border-radius:48px 14px 14px 14px}
-.station h3{color:#ffc247;font-size:20px;margin-top:36px}
-.station p{font-size:15px;color:rgba(247,242,231,.82)}
-.arrows button{background:rgba(255,255,255,.08);color:#f7f2e7;border:1px solid rgba(255,255,255,.2);padding:8px 18px}
-.arrows button:hover{background:#ffc247;color:#14231f}
+/* ===== Cinematic Canvas Night Express Stage ===== */
+.express-wrap{margin:48px calc(50% - 50vw) 0;position:relative;z-index:2}
+.express-stage{position:relative;width:100%;max-width:1360px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid rgba(255,194,71,.28);background:linear-gradient(180deg,#050d16 0%,#0b1f2e 58%,#06111a 100%);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+#express-canvas{display:block;width:100%;height:clamp(240px,34vw,380px);cursor:pointer;touch-action:pan-y}
+.express-badge{position:absolute;top:14px;left:18px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(7,19,28,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,194,71,.32);color:#ffd166;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.express-badge i{width:7px;height:7px;border-radius:50%;background:#ffc247;box-shadow:0 0 10px #ffc247;animation:pulseDot 1.6s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.25)}}
+.express-tip{position:absolute;bottom:12px;right:16px;padding:5px 12px;border-radius:999px;background:rgba(7,19,28,.65);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);color:rgba(247,242,231,.82);font-size:12px;font-style:italic;pointer-events:none}
+.express-stations{max-width:1152px;margin:18px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st-card{text-align:left;background:rgba(14,32,45,.72);backdrop-filter:blur(10px);border:1px solid rgba(247,242,231,.14);border-radius:18px;padding:16px 18px;color:#f7f2e7;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s,box-shadow .25s}
+.st-card:hover{transform:translateY(-3px);border-color:rgba(255,194,71,.48);background:rgba(20,44,60,.86)}
+.st-card.on{border-color:#ffc247;background:linear-gradient(135deg,rgba(255,194,71,.16),rgba(14,32,45,.9));box-shadow:0 12px 30px rgba(255,194,71,.18)}
+.st-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#ffc247;margin-bottom:4px}
+.st-card h3{font-size:18px;color:#f7f2e7;margin:0 0 6px}
+.st-card p{font-size:14px;line-height:1.55;color:rgba(247,242,231,.8);margin:0}
+@media(max-width:860px){
+  .express-wrap{margin:32px calc(50% - 50vw) 0;padding:0 10px}
+  .express-stage{border-radius:18px}
+  .express-stations{grid-template-columns:1fr;padding:0 6px;gap:10px}
+  .express-tip{display:none}
+  .express-badge{top:10px;left:10px;font-size:11px;padding:4px 10px}
+}
 /* About photo collage */
 .club{gap:48px;align-items:center}
 .photos{gap:16px}
@@ -387,9 +401,29 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
       </div>
       <div class="stub"><div class="stub-label">Vé đêm nhạc · Concert Ticket</div><p id="hero-meta"><b>Ca nhạc gây quỹ từ thiện</b><br><span id="hero-time">[Ngày diễn]</span><br><span id="hero-place">[Địa điểm]</span></p><div id="status"></div><button data-go="buy">Lên tàu · Mua vé →</button></div>
     </div>
-    <div class="band"><p class="hint">Kéo hoặc vuốt ngang (hoặc bấm ← →) để tàu qua 3 trạm, sau đó cuộn xuống để khám phá tiếp.</p>
-      <div id="rail" tabindex="0" role="region" aria-label="Ba trạm của đoàn tàu"><div class="station"><div class="car loco" aria-hidden="true"><i></i></div><h3>Trạm 1 · Âm nhạc</h3><p>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 2 · Ký ức</h3><p>Cùng nhau sống lại những khoảnh khắc đáng nhớ.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 3 · Sẻ chia</h3><p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p></div></div>
-      <p class="arrows"><button type="button" data-move="-1" aria-label="Trạm trước">←</button> <button type="button" data-move="1" aria-label="Trạm sau">→</button></p>
+    <div class="express-wrap">
+      <div class="express-stage">
+        <canvas id="express-canvas" aria-label="Đoàn tàu đêm Trạm Dừng Thanh Xuân đang chuyển động"></canvas>
+        <div class="express-badge"><i></i><span>Chuyến tàu 2027 · Đang lăn bánh</span></div>
+        <div class="express-tip">Chạm vào tàu để thổi còi &amp; phun khói</div>
+      </div>
+      <div class="express-stations" role="tablist" aria-label="Ba trạm của đoàn tàu">
+        <button type="button" class="st-card on" data-st="0" role="tab" aria-selected="true">
+          <small>Toa 01</small>
+          <h3>Trạm 1 · Âm nhạc</h3>
+          <p>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</p>
+        </button>
+        <button type="button" class="st-card" data-st="1" role="tab" aria-selected="false">
+          <small>Toa 02</small>
+          <h3>Trạm 2 · Ký ức</h3>
+          <p>Cùng nhau sống lại những khoảnh khắc đáng nhớ.</p>
+        </button>
+        <button type="button" class="st-card" data-st="2" role="tab" aria-selected="false">
+          <small>Toa 03</small>
+          <h3>Trạm 3 · Sẻ chia</h3>
+          <p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p>
+        </button>
+      </div>
     </div>
   <p class="cta"><button type="button" data-go="buy">Mua vé →</button></p>
   </section>
@@ -890,10 +924,600 @@ function draggable(el){
   el.onpointermove = e => { if (drag) el.scrollLeft = drag.left - (e.clientX - drag.x); };
   el.onpointerup = el.onpointercancel = () => { drag = null; el.classList.remove('drag'); };
 }
-const rail = $('#rail'), film = $('#film');
-draggable(rail); draggable(film);
-document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => rail.scrollBy({left:b.dataset.move * (rail.querySelector('.station').offsetWidth + 16), behavior:'smooth'}));
+const film = $('#film');
+draggable(film);
 document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => film.scrollBy({left:b.dataset.film * film.clientWidth * .7, behavior:'smooth'}));
+
+// ===== CANVAS 2D CINEMATIC NIGHT EXPRESS TRAIN ENGINE =====
+(function initExpress(){
+  const cv = $('#express-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let cw = 1200, ch = 360, dpr = 1;
+  let running = true, visible = true, lastT = performance.now();
+  let trackX = 0, wheelA = 0, scrollBoost = 0, whistleBoost = 0;
+  let activeCar = 0, focusX = 0, targetFocusX = 0;
+  const smoke = [], sparks = [], motes = [], rings = [], streaks = [];
+  const bgStars = Array.from({length: 95}, () => ({
+    x: Math.random(), y: Math.random() * 0.62,
+    r: 0.7 + Math.random() * 1.6,
+    ph: Math.random() * Math.PI * 2,
+    sp: 1.2 + Math.random() * 2.2
+  }));
+
+  const carMeta = [
+    { label: '01 · ÂM NHẠC', body: '#123e35', bodyDark: '#0b2822', roof: '#1d2d36', winGlow: '#ffd166' },
+    { label: '02 · KÝ ỨC',   body: '#5c1f24', bodyDark: '#3b1216', roof: '#22242d', winGlow: '#ffc75f' },
+    { label: '03 · SẺ CHIA', body: '#1c3048', bodyDark: '#101d2e', roof: '#1a2634', winGlow: '#ffe08a' }
+  ];
+
+  function resize(){
+    const rect = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(320, Math.round(rect.width));
+    ch = Math.max(220, Math.round(rect.height));
+    cv.width = Math.round(cw * dpr);
+    cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  // Scroll-reactive speed surge
+  let lastScroll = scrollY;
+  addEventListener('scroll', () => {
+    const dy = Math.abs(scrollY - lastScroll);
+    lastScroll = scrollY;
+    scrollBoost = Math.min(260, scrollBoost + dy * 1.6);
+  }, {passive: true});
+
+  // Pause when offscreen to keep mobile buttery smooth
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, {rootMargin: '80px'}).observe(cv);
+  }
+
+  function spawnSmoke(x, y, burst = false){
+    const n = burst ? 14 : 1;
+    for (let i = 0; i < n; i++) {
+      smoke.push({
+        x: x + (Math.random() - 0.5) * (burst ? 16 : 6),
+        y: y + (Math.random() - 0.5) * (burst ? 10 : 4),
+        vx: -85 - Math.random() * 55 - (scrollBoost * 0.4) - (burst ? 40 : 0),
+        vy: -32 - Math.random() * (burst ? 65 : 28),
+        r: burst ? 10 + Math.random() * 14 : 7 + Math.random() * 8,
+        a: burst ? 0.62 : 0.42,
+        life: 0,
+        max: burst ? 2.4 + Math.random() * 0.8 : 2.1 + Math.random() * 0.7
+      });
+    }
+  }
+  function spawnSparks(x, y, count = 1){
+    for (let i = 0; i < count; i++) {
+      sparks.push({
+        x, y,
+        vx: -110 - Math.random() * 140 - scrollBoost * 0.5,
+        vy: -50 - Math.random() * 90,
+        r: 1.2 + Math.random() * 1.8,
+        life: 0,
+        max: 0.6 + Math.random() * 0.7
+      });
+    }
+  }
+  function triggerWhistle(stackX, stackY){
+    whistleBoost = 190;
+    spawnSmoke(stackX, stackY, true);
+    spawnSparks(stackX, stackY, 16);
+    rings.push({ x: stackX, y: stackY - 8, r: 8, a: 0.9 });
+    rings.push({ x: stackX, y: stackY - 8, r: 22, a: 0.55 });
+  }
+
+  // Click canvas -> Whistle burst!
+  let lastStack = { x: cw * 0.7, y: ch * 0.4 };
+  cv.addEventListener('click', () => triggerWhistle(lastStack.x, lastStack.y));
+
+  // Station card click -> Highlight car & whistle!
+  document.querySelectorAll('.st-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCar = +btn.dataset.st;
+      document.querySelectorAll('.st-card').forEach(b => {
+        const on = +b.dataset.st === activeCar;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      triggerWhistle(lastStack.x, lastStack.y);
+    });
+  });
+
+  function drawSpokedWheel(cx, cy, r, angle, brass = false){
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    // Tyre rim
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#0c151c'; ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.22);
+    ctx.strokeStyle = brass ? '#e0b865' : '#9fb3b8'; ctx.stroke();
+    // Spokes
+    ctx.lineWidth = Math.max(1.2, r * 0.1);
+    ctx.strokeStyle = brass ? '#b88d3a' : '#637a82';
+    const sp = r > 12 ? 8 : 6;
+    for (let i = 0; i < sp; i++) {
+      const a = (i / sp) * Math.PI * 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 2), Math.sin(a) * (r - 2)); ctx.stroke();
+    }
+    // Hub
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = brass ? '#ffd166' : '#cfdce0'; ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPassengerCar(x, railY, w, h, meta, scale, highlighted, bounce){
+    const y = railY - h - 10 * scale + bounce;
+    ctx.save();
+
+    // Soft spotlight glow if this car matches active station
+    if (highlighted) {
+      const sg = ctx.createRadialGradient(x + w / 2, y + h * 0.45, w * 0.08, x + w / 2, y + h * 0.45, w * 0.72);
+      sg.addColorStop(0, 'rgba(255,194,71,0.28)');
+      sg.addColorStop(1, 'rgba(255,194,71,0)');
+      ctx.fillStyle = sg;
+      ctx.fillRect(x - 36 * scale, y - 48 * scale, w + 72 * scale, h + 84 * scale);
+    }
+
+    // Undercarriage & bogies
+    ctx.fillStyle = '#091218';
+    ctx.fillRect(x + 8 * scale, railY - 14 * scale, w - 16 * scale, 9 * scale);
+    const wr = 8.5 * scale;
+    [x + 28 * scale, x + 50 * scale, x + w - 50 * scale, x + w - 28 * scale].forEach(wx => {
+      drawSpokedWheel(wx, railY - wr, wr, wheelA, false);
+    });
+    // Bogie frames
+    ctx.fillStyle = '#243540';
+    ctx.fillRect(x + 20 * scale, railY - 11 * scale, 38 * scale, 4.5 * scale);
+    ctx.fillRect(x + w - 58 * scale, railY - 11 * scale, 38 * scale, 4.5 * scale);
+
+    // Main car body
+    const bodyGrad = ctx.createLinearGradient(0, y, 0, y + h);
+    bodyGrad.addColorStop(0, meta.body);
+    bodyGrad.addColorStop(1, meta.bodyDark);
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, [8 * scale, 8 * scale, 4 * scale, 4 * scale]);
+    ctx.fill();
+
+    // Clerestory arched roof
+    ctx.fillStyle = meta.roof;
+    ctx.beginPath();
+    ctx.roundRect(x - 4 * scale, y - 9 * scale, w + 8 * scale, 11 * scale, [9 * scale, 9 * scale, 2 * scale, 2 * scale]);
+    ctx.fill();
+    ctx.fillStyle = '#2a3d49';
+    ctx.beginPath();
+    ctx.roundRect(x + 14 * scale, y - 14 * scale, w - 28 * scale, 6 * scale, [5 * scale, 5 * scale, 0, 0]);
+    ctx.fill();
+
+    // Gold trim pinstripes
+    ctx.fillStyle = '#e5b85c';
+    ctx.fillRect(x + 3 * scale, y + h - 18 * scale, w - 6 * scale, 2.2 * scale);
+    ctx.fillRect(x + 3 * scale, y + 6 * scale, w - 6 * scale, 1.4 * scale);
+
+    // Illuminated passenger windows with warm radial spillover
+    const winCount = 5;
+    const padX = 16 * scale;
+    const gap = 10 * scale;
+    const winW = (w - padX * 2 - gap * (winCount - 1)) / winCount;
+    const winH = h * 0.42;
+    const winY = y + 14 * scale;
+
+    for (let i = 0; i < winCount; i++) {
+      const wx = x + padX + i * (winW + gap);
+      // Window soft bloom
+      const wg = ctx.createRadialGradient(wx + winW / 2, winY + winH / 2, 2, wx + winW / 2, winY + winH / 2, winW * 1.15);
+      wg.addColorStop(0, 'rgba(255,214,120,0.42)');
+      wg.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = wg;
+      ctx.fillRect(wx - 10 * scale, winY - 8 * scale, winW + 20 * scale, winH + 16 * scale);
+
+      // Glass pane
+      const glass = ctx.createLinearGradient(0, winY, 0, winY + winH);
+      glass.addColorStop(0, '#fff3c4');
+      glass.addColorStop(0.65, meta.winGlow);
+      glass.addColorStop(1, '#d98a2b');
+      ctx.fillStyle = glass;
+      ctx.beginPath();
+      ctx.roundRect(wx, winY, winW, winH, 4 * scale);
+      ctx.fill();
+
+      // Subtle passenger silhouette in some windows
+      if ((i + activeCar) % 2 === 0) {
+        ctx.fillStyle = 'rgba(26,20,16,0.34)';
+        ctx.beginPath();
+        ctx.arc(wx + winW * 0.5, winY + winH * 0.52, 4 * scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(wx + winW * 0.5, winY + winH * 1.05, 8.5 * scale, Math.PI, 0);
+        ctx.fill();
+      }
+      // Window frame
+      ctx.strokeStyle = highlighted ? '#ffd166' : 'rgba(20,30,36,0.6)';
+      ctx.lineWidth = 1.2 * scale;
+      ctx.strokeRect(wx, winY, winW, winH);
+    }
+
+    // Gold Station Nameplate
+    ctx.fillStyle = highlighted ? '#ffd166' : 'rgba(247,242,231,0.88)';
+    ctx.font = `700 ${Math.max(8, Math.round(9.5 * scale))}px Lora, Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(meta.label, x + w / 2, y + h - 8.5 * scale);
+
+    ctx.restore();
+  }
+
+  function drawTender(x, railY, w, h, scale, bounce){
+    const y = railY - h - 10 * scale + bounce;
+    ctx.save();
+    const wr = 8.2 * scale;
+    [x + 20 * scale, x + w - 20 * scale].forEach(wx => drawSpokedWheel(wx, railY - wr, wr, wheelA, false));
+    ctx.fillStyle = '#18242e';
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, [3 * scale, 6 * scale, 3 * scale, 3 * scale]);
+    ctx.fill();
+    // Coal mound
+    ctx.fillStyle = '#0c1318';
+    ctx.beginPath();
+    ctx.moveTo(x + 8 * scale, y);
+    ctx.quadraticCurveTo(x + w * 0.5, y - 16 * scale, x + w - 6 * scale, y);
+    ctx.closePath();
+    ctx.fill();
+    // Brass stripe
+    ctx.fillStyle = '#d9ad52';
+    ctx.fillRect(x + 3 * scale, y + h - 10 * scale, w - 6 * scale, 2 * scale);
+    ctx.fillStyle = 'rgba(255,209,102,0.85)';
+    ctx.font = `700 ${Math.max(8, Math.round(9 * scale))}px Lora, Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('C&S', x + w / 2, y + h * 0.48);
+    ctx.restore();
+  }
+
+  function drawLocomotive(x, railY, scale, bounce){
+    const y = railY - 12 * scale + bounce;
+    ctx.save();
+
+    // Volumetric Golden Headlight Beam cutting through night mist
+    const lampX = x + 152 * scale, lampY = y - 42 * scale;
+    const beamLen = Math.max(240, cw * 0.42);
+    const bg = ctx.createLinearGradient(lampX, lampY, lampX + beamLen, lampY);
+    bg.addColorStop(0, 'rgba(255,232,150,0.48)');
+    bg.addColorStop(0.28, 'rgba(255,212,110,0.2)');
+    bg.addColorStop(1, 'rgba(255,212,110,0)');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.moveTo(lampX, lampY - 5 * scale);
+    ctx.lineTo(lampX + beamLen, lampY - 68 * scale);
+    ctx.lineTo(lampX + beamLen, lampY + 56 * scale);
+    ctx.lineTo(lampX, lampY + 7 * scale);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cab
+    ctx.fillStyle = '#1b2c38';
+    ctx.beginPath();
+    ctx.roundRect(x + 6 * scale, y - 72 * scale, 50 * scale, 64 * scale, [5 * scale, 5 * scale, 2 * scale, 2 * scale]);
+    ctx.fill();
+    // Cab roof
+    ctx.fillStyle = '#5c1f24';
+    ctx.beginPath();
+    ctx.roundRect(x + 1 * scale, y - 79 * scale, 60 * scale, 9 * scale, [8 * scale, 8 * scale, 2 * scale, 2 * scale]);
+    ctx.fill();
+    // Glowing cab window
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.roundRect(x + 17 * scale, y - 62 * scale, 28 * scale, 24 * scale, 4 * scale);
+    ctx.fill();
+    ctx.strokeStyle = '#1b2c38'; ctx.lineWidth = 2 * scale; ctx.stroke();
+
+    // Boiler
+    const bGrad = ctx.createLinearGradient(0, y - 58 * scale, 0, y - 14 * scale);
+    bGrad.addColorStop(0, '#324a59');
+    bGrad.addColorStop(0.42, '#1d2d37');
+    bGrad.addColorStop(1, '#0d171f');
+    ctx.fillStyle = bGrad;
+    ctx.beginPath();
+    ctx.roundRect(x + 52 * scale, y - 58 * scale, 94 * scale, 46 * scale, [0, 14 * scale, 4 * scale, 0]);
+    ctx.fill();
+
+    // Brass boiler bands
+    ctx.fillStyle = '#e0b865';
+    [76, 102, 128].forEach(bx => ctx.fillRect(x + bx * scale, y - 58 * scale, 2.5 * scale, 46 * scale));
+
+    // Steam dome
+    ctx.fillStyle = '#263a47';
+    ctx.beginPath();
+    ctx.arc(x + 92 * scale, y - 58 * scale, 10 * scale, Math.PI, 0);
+    ctx.fill();
+
+    // Smokestack
+    const stackX = x + 128 * scale;
+    const stackTopY = y - 82 * scale;
+    ctx.fillStyle = '#14222b';
+    ctx.beginPath();
+    ctx.moveTo(stackX - 7 * scale, y - 56 * scale);
+    ctx.lineTo(stackX - 10 * scale, stackTopY);
+    ctx.lineTo(stackX + 10 * scale, stackTopY);
+    ctx.lineTo(stackX + 7 * scale, y - 56 * scale);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#e0b865';
+    ctx.fillRect(stackX - 11.5 * scale, stackTopY - 3 * scale, 23 * scale, 4 * scale);
+    lastStack = { x: stackX, y: stackTopY };
+
+    // Front smokebox plate & golden headlamp
+    ctx.fillStyle = '#121f28';
+    ctx.fillRect(x + 144 * scale, y - 52 * scale, 8 * scale, 36 * scale);
+    ctx.beginPath(); ctx.arc(lampX, lampY, 6.5 * scale, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff8d6'; ctx.fill();
+
+    // Cowcatcher
+    ctx.fillStyle = '#243540';
+    ctx.beginPath();
+    ctx.moveTo(x + 144 * scale, y - 10 * scale);
+    ctx.lineTo(x + 170 * scale, railY - 4 * scale);
+    ctx.lineTo(x + 144 * scale, railY - 4 * scale);
+    ctx.closePath();
+    ctx.fill();
+
+    // Running board
+    ctx.fillStyle = '#5c1f24';
+    ctx.fillRect(x + 5 * scale, y - 14 * scale, 146 * scale, 5 * scale);
+
+    // Big Drive Wheels + Front Pilot Wheels
+    const d1x = x + 36 * scale, d2x = x + 76 * scale, d3x = x + 114 * scale;
+    const dr = 15 * scale, pr = 8 * scale;
+    drawSpokedWheel(d1x, railY - dr, dr, wheelA, true);
+    drawSpokedWheel(d2x, railY - dr, dr, wheelA, true);
+    drawSpokedWheel(d3x, railY - dr, dr, wheelA, true);
+    drawSpokedWheel(x + 146 * scale, railY - pr, pr, wheelA * 1.8, false);
+
+    // Animated Coupling / Connecting Piston Rod
+    const crankR = dr * 0.56;
+    const ox = Math.cos(wheelA) * crankR;
+    const oy = Math.sin(wheelA) * crankR;
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = Math.max(2, 3.2 * scale);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(d1x + ox, railY - dr + oy);
+    ctx.lineTo(d2x + ox, railY - dr + oy);
+    ctx.lineTo(d3x + ox, railY - dr + oy);
+    ctx.stroke();
+    // Main cylinder box
+    ctx.fillStyle = '#1b2c38';
+    ctx.fillRect(x + 122 * scale, railY - 22 * scale, 18 * scale, 14 * scale);
+    ctx.beginPath();
+    ctx.moveTo(x + 130 * scale, railY - 15 * scale);
+    ctx.lineTo(d2x + ox, railY - dr + oy);
+    ctx.strokeStyle = '#d9e3e8';
+    ctx.lineWidth = Math.max(1.5, 2.2 * scale);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  let smokeTimer = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!visible) { lastT = now; return; }
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    const calmNow = calm.matches;
+    const baseSpeed = calmNow ? 20 : 125;
+    const speed = baseSpeed + scrollBoost + whistleBoost;
+    scrollBoost *= Math.pow(0.22, dt);
+    whistleBoost *= Math.pow(0.18, dt);
+
+    trackX += speed * dt;
+    wheelA += (speed * dt) / 17;
+
+    const railY = Math.round(ch * 0.78);
+    const scale = Math.max(0.54, Math.min(1.06, cw / 960));
+
+    // Sky gradient
+    const skyG = ctx.createLinearGradient(0, 0, 0, railY);
+    skyG.addColorStop(0, '#040b12');
+    skyG.addColorStop(0.55, '#0b1e2e');
+    skyG.addColorStop(1, '#123142');
+    ctx.fillStyle = skyG;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Twinkling stars
+    bgStars.forEach(s => {
+      const a = 0.35 + 0.65 * Math.abs(Math.sin(now * 0.0012 * s.sp + s.ph));
+      ctx.fillStyle = `rgba(255,248,225,${a.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(s.x * cw, s.y * ch, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Crescent Moon with soft atmospheric halo
+    const mx = cw * 0.14, my = ch * 0.2;
+    const halo = ctx.createRadialGradient(mx, my, 12, mx, my, 105);
+    halo.addColorStop(0, 'rgba(255,226,150,0.35)');
+    halo.addColorStop(1, 'rgba(255,226,150,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(mx, my, 105, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff3c9'; ctx.beginPath(); ctx.arc(mx, my, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#071420'; ctx.beginPath(); ctx.arc(mx + 9, my - 5, 21, 0, Math.PI * 2); ctx.fill();
+
+    // Far Mountain Ridge (slow parallax)
+    const mOff = (trackX * 0.08) % 260;
+    ctx.fillStyle = '#081722';
+    ctx.beginPath(); ctx.moveTo(-260, railY);
+    for (let x = -260 - mOff; x < cw + 260; x += 130) {
+      ctx.lineTo(x + 65, railY - ch * 0.26);
+      ctx.lineTo(x + 130, railY - ch * 0.1);
+    }
+    ctx.lineTo(cw + 260, railY); ctx.closePath(); ctx.fill();
+
+    // Mid City / Trees Silhouette (medium parallax)
+    const cOff = (trackX * 0.24) % 220;
+    ctx.fillStyle = '#0a1d2a';
+    for (let x = -220 - cOff; x < cw + 220; x += 44) {
+      const h = 28 + ((Math.abs(Math.sin(x * 0.1)) * 52) | 0);
+      ctx.fillRect(x, railY - h, 36, h);
+    }
+
+    // Passing Glowing Station Lamps
+    const lampGap = 240;
+    const lOff = (trackX * 0.85) % lampGap;
+    for (let x = -lOff; x < cw + lampGap; x += lampGap) {
+      const lx = x;
+      ctx.fillStyle = '#1b2c38';
+      ctx.fillRect(lx - 2, railY - 68 * scale, 4, 68 * scale);
+      ctx.beginPath(); ctx.arc(lx, railY - 70 * scale, 4.5 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffe599'; ctx.fill();
+      const lg = ctx.createRadialGradient(lx, railY - 68 * scale, 2, lx, railY - 40 * scale, 64 * scale);
+      lg.addColorStop(0, 'rgba(255,216,120,0.34)');
+      lg.addColorStop(1, 'rgba(255,216,120,0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.arc(lx, railY - 62 * scale, 64 * scale, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Stone Viaduct Arches beneath rail
+    ctx.fillStyle = '#050d14';
+    ctx.fillRect(0, railY, cw, ch - railY);
+    const archW = 92;
+    const aOff = (trackX * 1.0) % archW;
+    ctx.fillStyle = '#102432';
+    ctx.fillRect(0, railY + 4, cw, 10);
+    ctx.fillStyle = '#03080d';
+    for (let x = -archW - aOff; x < cw + archW; x += archW) {
+      ctx.beginPath();
+      ctx.arc(x + archW / 2, railY + 34, 30, Math.PI, 0);
+      ctx.lineTo(x + archW / 2 + 30, ch);
+      ctx.lineTo(x + archW / 2 - 30, ch);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Steel Rail & Rushing Wooden Sleepers
+    const tieGap = 24;
+    const tOff = trackX % tieGap;
+    ctx.fillStyle = '#334b59';
+    for (let x = -tieGap - tOff; x < cw + tieGap; x += tieGap) {
+      ctx.fillRect(x, railY + 1, 10, 4);
+    }
+    ctx.fillStyle = '#a6bac4';
+    ctx.fillRect(0, railY - 1, cw, 2.5);
+
+    // Train Layout (3 Passenger Cars + Tender + Locomotive)
+    const carW = 166 * scale, carH = 66 * scale, tenderW = 84 * scale, gap = 10 * scale;
+    const locoW = 166 * scale;
+    const totalW = carW * 3 + tenderW + locoW + gap * 4;
+    // Gently shift focus when clicking a station card
+    const carOffsets = [0, 1, 2].map(i => i * (carW + gap) + carW / 2);
+    const desiredCenterShift = (activeCar === 0 ? 40 : activeCar === 1 ? 0 : -45) * scale;
+    targetFocusX = desiredCenterShift;
+    focusX += (targetFocusX - focusX) * Math.min(1, dt * 4);
+
+    let startX = (cw - totalW) * 0.48 + focusX;
+    if (totalW > cw - 20) startX = cw - totalW + (2 - activeCar) * (carW * 0.25) - 10;
+
+    // Gentle rhythmic suspension bounce
+    const bounce = calmNow ? 0 : Math.sin(now * 0.016 * (speed / 125)) * 1.4;
+
+    // Draw Connectors (Bellows/Couplers)
+    ctx.fillStyle = '#091117';
+    for (let i = 0; i < 4; i++) {
+      const cx = i < 3 ? startX + (i + 1) * carW + i * gap : startX + 3 * carW + 3 * gap + tenderW;
+      ctx.fillRect(cx - 2, railY - 38 * scale + bounce, gap + 4, 24 * scale);
+    }
+
+    // Draw 3 Station Cars (Car 03 at back, Car 02 middle, Car 01 right behind tender)
+    for (let i = 0; i < 3; i++) {
+      const carIndex = 2 - i; // 2, 1, 0 so Car 1 leads closest to locomotive
+      const cx = startX + i * (carW + gap);
+      drawPassengerCar(cx, railY, carW, carH, carMeta[carIndex], scale, activeCar === carIndex, bounce * (i % 2 === 0 ? 1 : 0.7));
+    }
+    const tenderX = startX + 3 * (carW + gap);
+    drawTender(tenderX, railY, tenderW, 44 * scale, scale, bounce * 0.85);
+    const locoX = tenderX + tenderW + gap;
+    drawLocomotive(locoX, railY, scale, bounce);
+
+    // Emit continuous steam smoke & occasional embers
+    smokeTimer += dt * (speed / 125);
+    if (smokeTimer > 0.085) {
+      smokeTimer = 0;
+      spawnSmoke(lastStack.x, lastStack.y, false);
+      if (Math.random() < 0.35 + scrollBoost * 0.002) spawnSparks(lastStack.x, lastStack.y, 1);
+    }
+
+    // Render Smoke Plume
+    for (let i = smoke.length - 1; i >= 0; i--) {
+      const p = smoke[i];
+      p.life += dt;
+      if (p.life >= p.max) { smoke.splice(i, 1); continue; }
+      const k = p.life / p.max;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt * (1 - k * 0.5);
+      p.r += 26 * dt;
+      const a = p.a * (1 - k);
+      const sg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      sg.addColorStop(0, `rgba(225,235,242,${a.toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(180,200,215,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Render Sparks / Embers
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.life += dt;
+      if (s.life >= s.max) { sparks.splice(i, 1); continue; }
+      const k = s.life / s.max;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.vy += 90 * dt;
+      ctx.fillStyle = `rgba(255,${Math.round(180 + (1 - k) * 65)},80,${(1 - k).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (1 - k * 0.4), 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Render Whistle Soundwave Rings
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const rg = rings[i];
+      rg.r += 140 * dt;
+      rg.a -= 1.2 * dt;
+      if (rg.a <= 0) { rings.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(255,209,102,${rg.a.toFixed(2)})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Speed-reactive Wind Streaks when scrolling fast or whistling
+    if (speed > 175 && Math.random() < 0.55) {
+      streaks.push({ x: cw + 20, y: 20 + Math.random() * (railY - 30), len: 30 + Math.random() * 60, a: 0.25 });
+    }
+    for (let i = streaks.length - 1; i >= 0; i--) {
+      const st = streaks[i];
+      st.x -= (speed * 2.2) * dt;
+      st.a -= 0.45 * dt;
+      if (st.a <= 0 || st.x + st.len < 0) { streaks.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(255,232,175,${st.a.toFixed(2)})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x + st.len, st.y); ctx.stroke();
+    }
+
+    // Subtle Fireflies / Dust Motes
+    if (motes.length < 18) {
+      motes.push({ x: Math.random() * cw, y: Math.random() * railY, vx: -18 - Math.random() * 20, vy: (Math.random() - 0.5) * 14, ph: Math.random() * 6.28 });
+    }
+    motes.forEach(m => {
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if (m.x < -10) { m.x = cw + 10; m.y = Math.random() * railY; }
+      const a = 0.2 + 0.45 * Math.abs(Math.sin(now * 0.002 + m.ph));
+      ctx.fillStyle = `rgba(255,220,120,${a.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(m.x, m.y, 1.5, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  requestAnimationFrame(frame);
+})();
 film.addEventListener('scroll', () => {
   const end = film.scrollLeft + film.clientWidth >= film.scrollWidth - 40;
   $('#last').classList.toggle('zoom', end);
