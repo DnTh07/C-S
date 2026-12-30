@@ -145,7 +145,7 @@ header{position:sticky;top:0;z-index:20;background:transparent;border:0;padding:
 .brand img.brand-logo{width:36px;height:36px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:10px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .brand span{letter-spacing:.01em}
 nav{display:flex;align-items:center;justify-content:flex-end;margin:0;gap:2px;flex-wrap:wrap}
-nav button{background:transparent;color:rgba(247,242,231,.86);border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;text-transform:none;box-shadow:none}
+nav button{background:transparent;color:rgba(247,242,231,.86);border:0;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;box-shadow:none}
 nav button:hover{color:#ffc247;background:rgba(255,255,255,.07);transform:none;box-shadow:none}
 nav button.on{color:#ffc247;background:rgba(255,194,71,.12);box-shadow:none}
 nav button[data-tab="buy"]{position:relative;overflow:hidden;margin-left:6px;background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;font-weight:700;font-size:14px;padding:10px 20px;box-shadow:0 4px 16px rgba(255,194,71,.35)}
@@ -235,8 +235,68 @@ p,details,summary{font-size:16px;line-height:1.68}
 #form input:not([type=checkbox]):focus{outline:none;border-color:#14463b;box-shadow:0 0 0 3px rgba(20,70,59,.14)}
 .qty{gap:8px}.qty button{padding:8px 16px;border-radius:999px;border:1px solid rgba(20,35,31,.22)}
 .qty button.on{background:#14463b;color:#fffdf8;border-color:#14463b}
-#bar{background:rgba(9,23,34,.9);backdrop-filter:blur(12px);border-top:1px solid rgba(255,194,71,.3)}
-#bar button{background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;padding:12px 26px}
+/* Images inside slots & frames (use <img> so GSAP never wipes background) */
+.photos .slot,.frame>div{position:relative;overflow:hidden}
+.photos .slot img,.frame>div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* Inline pay notice & submit inside form */
+.pay-note{background:rgba(20,70,59,.08);border:1px solid rgba(20,70,59,.2);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#14231f;margin:14px 0}
+.form-pay{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;margin-top:8px;border-top:1.5px dashed rgba(20,35,31,.2)}
+.form-pay .fp-total{font-size:22px;font-weight:800;color:#8c2328}
+.form-pay button{background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;padding:12px 22px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(244,162,54,.32)}
+/* Sticky buy bar: always shows total + button when inside #buy & on #shop */
+#bar{background:rgba(9,23,34,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(255,194,71,.35);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:25}
+#bar .row{flex-wrap:nowrap;gap:12px}
+#bar #total{font-size:22px!important;white-space:nowrap;color:#ffc247}
+#bar button{background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;padding:11px 20px;font-size:14.5px;white-space:nowrap}
+body.in-receipt #bar,body.in-mine #bar{display:none!important}
+/* SVG arrow icons (avoid blue emoji on mobile) */
+.ico-arrow{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:-3px}
+/* Photobooth Ticket Printer */
+.booth-wrap{max-width:440px;margin:28px auto;text-align:center}
+.booth-slot{position:relative;height:20px;background:#0f1d28;border-radius:10px;border:2px solid #2b4456;box-shadow:inset 0 6px 10px rgba(0,0,0,.7),0 4px 12px rgba(0,0,0,.35);z-index:3}
+.booth-slot::after{content:'';position:absolute;left:18px;right:18px;top:7px;height:5px;border-radius:999px;background:#020608}
+.booth-chute{overflow:hidden;padding:0 12px 24px;margin-top:-6px;position:relative;z-index:1}
+.booth-ticket{transform:translateY(-86%);transition:transform 1.15s cubic-bezier(.19,1,.22,1);will-change:transform}
+.booth-wrap.printed .booth-ticket{transform:translateY(0)}
+.booth-trigger{margin-top:14px;background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;padding:13px 28px;font-size:16px;font-weight:700;box-shadow:0 8px 22px rgba(244,162,54,.35)}
+.booth-wrap.printed .booth-trigger{display:none}
+.booth-actions{display:none;margin-top:16px;flex-direction:column;gap:10px;align-items:center}
+.booth-wrap.printed .booth-actions{display:flex;animation:fadeUp .5s ease .8s both}
+.booth-dl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.booth-dl button{background:#14463b;color:#fffdf8;border:0;padding:11px 22px;font-size:14.5px;border-radius:999px}
+.booth-dl button:hover{background:#8c2328}
+.booth-tip{font-size:13px;font-style:italic;color:#5c6a63;max-width:34ch;margin:4px auto 0;line-height:1.5}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* Admin Mode Tabs & Dashboard */
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.admin-tabs button{background:rgba(255,255,255,.07);color:#f7f2e7;border:1px solid rgba(255,255,255,.2);padding:10px 18px;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.admin-tabs button.on{background:#f7f2e7;color:#14231f;border-color:#f7f2e7}
+.admin-tabs button.scan-tab{border-color:#ffc247;color:#ffc247;background:rgba(255,194,71,.12)}
+.admin-tabs button.scan-tab.on{background:#ffc247;color:#14231f}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
+.kpi small{display:block;font-size:12.5px;color:#a8bab4;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.kpi b{display:block;font-size:24px;color:#ffc247}
+.kpi span{display:block;font-size:13px;color:rgba(247,242,231,.75);margin-top:4px}
+.admin-card-light{background:#fffdf8;color:#14231f;border-radius:18px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.28);--line:rgba(20,35,31,.2);--text:#14231f;--bg:#fffdf8;--amber:#8c2328}
+.admin-card-light h3{color:#14463b;margin:18px 0 10px}
+.admin-card-light h3:first-child{margin-top:0}
+.admin-card-light label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:#14231f}
+.admin-card-light input:not([type=file]),.admin-card-light textarea{background:#f7f2e7;color:#14231f;border:1px solid rgba(20,35,31,.18);padding:10px 12px;margin:4px 0 14px;width:100%;font-size:15px}
+.admin-card-light input[type=file]{background:#f7f2e7;color:#14231f;border:1px dashed rgba(20,35,31,.3);padding:10px;border-radius:12px;margin:4px 0 14px}
+.admin-card-light button{background:#14463b;color:#fffdf8;border:0;padding:12px 24px}
+.admin-card-light button:hover{background:#8c2328}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);margin-top:16px}
+.admin-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.admin-tbl th,.admin-tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+.admin-tbl th{background:rgba(255,194,71,.12);color:#ffc247;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.admin-tbl tr:last-child td{border-bottom:0}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.admin-toolbar button{font-size:13.5px;padding:9px 16px}
+#big{background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;border-radius:18px;font-size:24px;padding:20px;box-shadow:0 10px 26px rgba(244,162,54,.35)}
+#find input{background:rgba(255,255,255,.08);color:#f7f2e7;border:1px solid rgba(247,242,231,.25);padding:13px 16px;margin:0 0 14px;border-radius:12px}
+#find input::placeholder{color:rgba(247,242,231,.55)}
+#find .wide{background:linear-gradient(135deg,#ffd166,#f4a236);color:#14231f;border:0;padding:13px;font-size:16px;font-weight:700}
 .ticket{border-radius:20px;border:1px solid rgba(20,35,31,.14);border-top:14px solid #14463b;box-shadow:0 20px 44px rgba(0,0,0,.28);color:#14231f;background:#fffdf8}
 .ticket .qr{border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .cta{margin-top:44px}
@@ -325,7 +385,7 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
         <p class="hero-sub">Đêm nhạc gây quỹ từ thiện</p>
         <p class="hero-desc">Nơi âm nhạc kết nối những tâm hồn, lưu giữ ký ức thanh xuân và sẻ chia yêu thương đến cộng đồng.</p>
       </div>
-      <div class="stub"><div class="stub-label">Vé đêm nhạc · Concert Ticket</div><p><b>Ca nhạc gây quỹ từ thiện</b><br>[Ngày diễn]<br>[Địa điểm]</p><div id="status"></div><button data-go="buy">Lên tàu · Mua vé →</button></div>
+      <div class="stub"><div class="stub-label">Vé đêm nhạc · Concert Ticket</div><p id="hero-meta"><b>Ca nhạc gây quỹ từ thiện</b><br><span id="hero-time">[Ngày diễn]</span><br><span id="hero-place">[Địa điểm]</span></p><div id="status"></div><button data-go="buy">Lên tàu · Mua vé →</button></div>
     </div>
     <div class="band"><p class="hint">Kéo hoặc vuốt ngang (hoặc bấm ← →) để tàu qua 3 trạm, sau đó cuộn xuống để khám phá tiếp.</p>
       <div id="rail" tabindex="0" role="region" aria-label="Ba trạm của đoàn tàu"><div class="station"><div class="car loco" aria-hidden="true"><i></i></div><h3>Trạm 1 · Âm nhạc</h3><p>Những giai điệu đưa bạn lên chuyến tàu thanh xuân.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 2 · Ký ức</h3><p>Cùng nhau sống lại những khoảnh khắc đáng nhớ.</p></div><div class="station"><div class="car" aria-hidden="true"><i></i></div><h3>Trạm 3 · Sẻ chia</h3><p>Mỗi tấm vé là một phần đóng góp gửi đến người cần.</p></div></div>
@@ -369,29 +429,36 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
     <div id="summary"></div>
     </div><div>
     <form id="form" class="card">
-<h2>Thông tin người mua vé</h2>
+      <h2>Thông tin đặt hàng</h2>
       <label>Họ và tên người đặt<input name="name" required minlength="2" maxlength="100"></label>
-      
       <label>Số điện thoại<input name="phone" required pattern="0[0-9]{9}" title="10 số, bắt đầu bằng 0" inputmode="tel"></label>
       <label>Link Facebook cá nhân<input name="facebook" required placeholder="facebook.com/ten-cua-ban"></label>
       <label>Địa chỉ email<input name="email" type="email" required></label>
       <div id="qtybox"></div>
       <label class="agree"><input type="checkbox" required> Tôi xác nhận thông tin đã nhập là chính xác và đồng ý với quy định tham gia.</label>
+      <div class="pay-note">Lưu ý: Vui lòng chuẩn bị kết nối mạng (Wifi/4G) ổn định và <b>không thoát trang</b> trong khi đang chuyển hướng thanh toán. Hệ thống có thể mất vài giây để tạo mã QR &amp; xác nhận giao dịch, mong bạn chờ một chút nhé.</div>
+      <div class="form-pay">
+        <div><small style="display:block;color:#5c6a63">Tổng thanh toán</small><span class="fp-total" id="totalInline">0 ₫</span></div>
+        <button type="submit" id="buyBtnInline">Quét mã thanh toán</button>
+      </div>
     </form>
     <div id="pay" class="card" hidden></div>
     </div></div>
     <div id="bar"><div class="row">
-      <span class="pixel" id="total" style="font-size:28px">0 ₫</span>
-      <button form="form" id="buyBtn">Quét mã thanh toán →</button>
+      <span class="pixel" id="total" style="font-size:22px">0 ₫</span>
+      <button form="form" id="buyBtn">Quét mã thanh toán</button>
     </div></div>
     </div>
     <div id="receipt" hidden></div>
     <div id="mine" hidden><div class="lookup">
       <h1>Tra cứu đơn &amp;<br>mã vé điện tử</h1>
-      
-      <p>Nhập <b>mã vé</b> hoặc <b>mã đơn</b> để xem vé và mã QR. Nhập <b>số điện thoại đặt vé</b> để xem đã thanh toán, đã check-in hay chưa.</p>
-<form id="find"><input name="q" required aria-label="Mã đơn hoặc mã vé" placeholder="Mã vé, mã đơn hoặc số điện thoại" autocomplete="off"><button class="wide">Kiểm tra ngay</button></form>
-            <div id="found" aria-live="polite"></div>
+      <p>Để bảo mật vé của bạn, vui lòng nhập <b>mã vé hoặc mã đơn</b> kèm <b>số điện thoại hoặc email đã đặt vé</b>.</p>
+      <form id="find">
+        <input name="q" required aria-label="Mã đơn hoặc mã vé" placeholder="Mã đơn (VD: DT-...) hoặc mã vé (VD: VE-...)" autocomplete="off">
+        <input name="verify" required aria-label="Số điện thoại hoặc email đặt vé" placeholder="SĐT hoặc email đã dùng khi đặt vé" autocomplete="off">
+        <button class="wide">Xác thực &amp; xem vé</button>
+      </form>
+      <div id="found" aria-live="polite"></div>
       <hr style="border:0;border-top:1px dashed #b9aa98;margin:24px 0 0">
       <button type="button" class="back" id="back">← Quay lại trang đặt vé</button>
     </div></div>
@@ -404,30 +471,30 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
       <div class="info-card rv">
         <h2>Thời gian &amp; Địa điểm</h2>
         <div class="info-meta">
-          <div><b>Thời gian</b><p>[Thời gian diễn ra chương trình]</p></div>
-          <div><b>Địa điểm</b><p>Nhà văn hoá quận Sơn trà, 02 An Trung 2, An Hải, Đà Nẵng ,Việt Nam</p></div>
+          <div><b>Thời gian</b><p id="info-time">[Thời gian diễn ra chương trình]</p></div>
+          <div><b>Địa điểm</b><p id="info-place">Nhà văn hoá quận Sơn trà, 02 An Trung 2, An Hải, Đà Nẵng, Việt Nam</p></div>
         </div>
         <div class="btn-row">
-          <a class="btn-link" href="https://www.google.com/maps/place/Nh%C3%A0+v%C4%83n+h%C3%B3a+qu%E1%BA%ADn+S%C6%A1n+Tr%C3%A0/@16.0561121,108.2309647,17z/data=!3m1!4b1!4m6!3m5!1s0x3142193ae3683fab:0xe8011f52e8b60ee7!8m2!3d16.056107!4d108.2335396!16s%2Fg%2F11h6s28hn6?hl=vi&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Mở bản đồ chỉ đường ↗</a>
-          <a class="btn-link outline" href="https://web.facebook.com/cs.wecareweshare" target="_blank" rel="noopener">Nhắn tin cho BTC ↗</a>
+          <a class="btn-link" id="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0+v%C4%83n+ho%C3%A1+qu%E1%BA%ADn+S%C6%A1n+Tr%C3%A0+02+An+Trung+2+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">Mở bản đồ chỉ đường <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="btn-link outline" href="https://web.facebook.com/cs.wecareweshare" target="_blank" rel="noopener">Nhắn tin cho BTC <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         </div>
       </div>
       <div class="info-card rv">
         <h2>Bản đồ</h2>
         <div class="map-wrap">
-          <iframe title="Bản đồ địa điểm tổ chức" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.app.goo.gl/RfwcS5YkMaeKdeG57"></iframe>
+          <iframe id="map-frame" title="Bản đồ địa điểm tổ chức" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Nh%C3%A0%20v%C4%83n%20ho%C3%A1%20qu%E1%BA%ADn%20S%C6%A1n%20Tr%C3%A0%2C%2002%20An%20Trung%202%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
         </div>
-        <p class="hint left" style="margin:0">Cập nhật link và bản đồ chính xác của địa điểm tổ chức tại thẻ &lt;iframe&gt; và nút Mở bản đồ.</p>
+        <p class="hint left" style="margin:0">Bản đồ tự động đồng bộ theo địa điểm cập nhật trong trang quản trị.</p>
       </div>
     </div>
     <div class="faqs-block rv">
       <h2>FAQs</h2>
       <p class="hint left">Bấm vào từng câu hỏi để mở xem câu trả lời.</p>
       <details><summary>Nhận vé ở đâu?</summary>Sau khi thanh toán, web hiện vé kèm mã QR. Hãy bấm Lưu PNG/PDF để giữ vé; muốn xem lại, vào Mua vé → chọn Tra cứu vé.</details>
-      <details><summary>Một mã vé vào được mấy lần?</summary>Một lần duy nhất, không chia sẻ mã cho người khác.</details>
+      <details><summary>Một mã vé vào được mấy lần?</summary>Mỗi đơn hàng được gộp chung vào 1 mã QR. BTC sẽ tích trừ đúng số người vào từng lượt cho đến khi đủ số lượng vé của đơn.</details>
       <details><summary>Có được hoàn vé không?</summary>[Chính sách hoàn vé]</details>
       <div class="msg-btc">
-        <a class="btn-link" href="https://www.facebook.com/" target="_blank" rel="noopener">Nhắn tin cho BTC (Fanpage CLB) ↗</a>
+        <a class="btn-link" href="https://web.facebook.com/cs.wecareweshare" target="_blank" rel="noopener">Nhắn tin cho BTC (Fanpage CLB) <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
     </div>
     <div class="contact-box rv">
@@ -438,21 +505,21 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>0869100210 (Bảo Hân - Trưởng Ban tổ chức)</span>
           </span>
-          <span class="ci-arrow" aria-hidden="true">↗</span>
+          <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
         <a class="contact-item" href="mailto:cs.wecareweshare@gmail.com">
           <span class="ci-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             <span>cs.wecareweshare@gmail.com</span>
           </span>
-          <span class="ci-arrow" aria-hidden="true">↗</span>
+          <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
-        <a class="contact-item" href="https://www.facebook.com/" target="_blank" rel="noopener">
+        <a class="contact-item" href="https://web.facebook.com/cs.wecareweshare" target="_blank" rel="noopener">
           <span class="ci-left">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
             <span>Fanpage CLB C&amp;S - We Care We Share</span>
           </span>
-          <span class="ci-arrow" aria-hidden="true">↗</span>
+          <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
       </div>
     </div>
@@ -460,20 +527,12 @@ section.light .cta button{background:linear-gradient(135deg,#9f272d,#7a1d22);col
   </section>
 <footer><button type="button" class="back" id="openadmin">Quản trị</button>
 <div id="admin" hidden>
-    <form id="login" class="card">
-      <label>Mật khẩu quản trị<input type="password" name="pass" required></label>
-      <button>Vào chế độ admin</button>
-    </form>
-    <div id="panel" hidden>
-<h2>Bán hàng</h2><div id="stats"></div><button type="button" id="reload">Cập nhật số liệu</button><form id="settings" class="card"></form>
-<h2>Soát vé</h2>
-      <button id="big">Quét QR</button>
-      <div id="reader"></div>
-      <form id="manual" class="card"><label>Hoặc nhập mã vé<input name="code" required></label><button>Kiểm tra</button></form>
-      <div id="result"></div>
-    <details><summary>Nội dung, hình ảnh, khách mời</summary><form id="editor"></form></details>
-</div>
-    </div></footer>
+  <form id="login" class="card">
+    <label>Mật khẩu quản trị<input type="password" name="pass" required autocomplete="current-password"></label>
+    <button>Vào chế độ admin</button>
+  </form>
+  <div id="admin-mount"></div>
+</div></footer>
 </main>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -525,8 +584,11 @@ function renderBuy(){
   $('#qtybox').innerHTML = '<p>Số lượng vé</p><div class="qty">' + [1,2,3,4,5].map(n => `<button type="button" data-q="${n}" class="${n === qty ? 'on' : ''}">${n} vé</button>`).join('') + '</div><br>';
   $('#form').hidden = !open; $('#bar').hidden = !open;
   $('#total').textContent = vnd(total);
+  if ($('#totalInline')) $('#totalInline').textContent = vnd(total);
+  const btnText = sending ? 'Đang tạo mã QR…' : 'Quét mã thanh toán';
   $('#buyBtn').disabled = !open || sending;
-  $('#buyBtn').textContent = sending ? 'Đang tạo mã QR…' : 'Quét mã thanh toán →';
+  $('#buyBtn').textContent = btnText;
+  if ($('#buyBtnInline')) { $('#buyBtnInline').disabled = !open || sending; $('#buyBtnInline').textContent = btnText; }
 }
 async function refresh(){
   try { stock = await api('/api/stock'); renderBuy(); }
@@ -544,7 +606,10 @@ $('#form').onsubmit = async e => {
   sending = true; renderBuy();
   try {
     const order = await api('/api/create-order', body);
-    try { localStorage.setItem('lastOrder', order.id); } catch {}
+    try {
+      localStorage.setItem('lastOrder', order.id);
+      localStorage.setItem('orderVerify_' + order.id, f.phone);
+    } catch {}
     location.href = order.checkoutUrl;
   } catch (err) {
     requestId = null;
@@ -559,53 +624,92 @@ function copyBtn(code){ return `<button type="button" data-copy="${code}">Sao ch
 function bill(o){
   o.tickets.forEach(t => seen.set(t.code, t));
   const guide = o.status === 'paid' ? `<div class="guide-box"><h3>Hướng dẫn sử dụng vé</h3><ol>
-    <li><b>Lưu vé về máy:</b> Bấm nút <i>Lưu PNG</i> hoặc <i>Lưu PDF</i> (hoặc chụp màn hình mã QR) ngay bên dưới.</li>
-    <li><b>Tra cứu lại vé:</b> Vào mục <i>Mua vé → Tra cứu vé</i>, nhập mã đơn hoặc mã vé để mở lại mã QR (hoặc nhập SĐT để kiểm tra trạng thái).</li>
+    <li><b>In &amp; lưu vé:</b> Bấm nút <i>Nhấn để in vé</i> ở máy in ảnh bên dưới, sau đó bấm <i>Lưu PNG</i> / <i>Lưu PDF</i>. <b>Khuyến khích chụp màn hình</b> vì trên điện thoại lưu PNG sẽ vào thư mục Tệp (Files).</li>
+    <li><b>Tra cứu lại vé:</b> Vào mục <i>Mua vé → Tra cứu vé</i>, nhập mã đơn hoặc mã vé <b>kèm SĐT/Email đặt vé</b> để mở lại mã QR.</li>
     <li><b>Cách soát vé (gộp 1 QR):</b> Toàn bộ số vé trong đơn được gộp chung vào 1 mã QR. Khi đến cổng check-in, xuất trình mã QR cho BTC tích trừ đúng số người vào từng lượt (đi lệch giờ vẫn vào bình thường).</li>
   </ol></div>` : '';
+  const ticketsHtml = o.tickets.map(t => {
+    const q = t.qty || 1, u = t.usedCount ?? (t.used ? q : 0);
+    const st = u >= q ? `Đã soát hết (${u}/${q})` : (u > 0 ? `Đã vào ${u}/${q} vé (còn ${q - u})` : `Chưa sử dụng (0/${q} vé)`);
+    return `<div class="booth-wrap" data-booth="${t.code}">
+      <div class="booth-slot" aria-hidden="true"></div>
+      <div class="booth-chute">
+        <div class="booth-ticket">
+          <div class="card ticket center" style="margin:0 auto">
+            <h2>${esc(t.type)}</h2>
+            <b>${esc(t.name)}</b>
+            <div>Số lượng: <b>${q} vé</b></div>
+            <div>${esc(INFO.time)}<br>${esc(INFO.place)}</div>
+            <div class="qr" data-code="${t.code}"></div>
+            <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div>
+            <small>${st}</small>
+          </div>
+          <div class="booth-actions">
+            <div class="booth-dl">
+              <button type="button" data-png="${t.code}">Lưu PNG</button>
+              <button type="button" data-pdf="${t.code}">Lưu PDF</button>
+            </div>
+            <p class="booth-tip">Mẹo: Nên chụp màn hình (screenshot) mã QR để lưu thẳng vào thư viện Ảnh trên điện thoại nhanh hơn.</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="booth-trigger" data-print="${t.code}">Nhấn để in vé (Tap to print)</button>
+    </div>`;
+  }).join('');
   return `<div class="card"><h2>${STATUS[o.status]}</h2>Mã đơn: <b>${o.id}</b> ${copyBtn(o.id)}<br>${esc(o.name)}<br>Số giao dịch: DT${o.orderCode}
     <div class="row"><span>${esc(o.type)} × ${o.qty}</span><b>${vnd(o.amount)}</b></div>${o.paidAt ? 'Thanh toán lúc ' + new Date(o.paidAt).toLocaleString('vi-VN') : ''}
     ${o.status === 'pending' && o.checkoutUrl?.startsWith('https://') ? `<p><a href="${esc(o.checkoutUrl)}">Tiếp tục thanh toán</a></p>` : ''}</div>` +
-    guide +
-    o.tickets.map(t => {
-      const q = t.qty || 1, u = t.usedCount ?? (t.used ? q : 0);
-      const st = u >= q ? `Đã soát hết (${u}/${q})` : (u > 0 ? `Đã vào ${u}/${q} vé (còn ${q - u})` : `Chưa sử dụng (0/${q} vé)`);
-      return `<div class="card ticket center"><h2>${esc(t.type)}</h2><b>${esc(t.name)}</b><div>Số lượng: <b>${q} vé</b></div><div>${esc(INFO.time)}<br>${esc(INFO.place)}</div><div class="qr" data-code="${t.code}"></div>
-      <div>Mã vé: <b>${t.code}</b> ${copyBtn(t.code)}</div><small>${st}</small><br><button type="button" data-png="${t.code}">Lưu PNG</button> <button type="button" data-pdf="${t.code}">Lưu PDF</button></div>`;
-    }).join('');
+    guide + ticketsHtml;
 }
-async function display(box, code){
-  const o = await api('/api/order?code=' + encodeURIComponent(code));
-  if (o.summary) {
-    $(box).innerHTML = o.summary.length ? o.summary.map(x => `<div class="card"><b>Đã thanh toán</b><br>${esc(x.type)} × ${x.qty}<br>Đã check-in: ${x.checked}/${x.qty} vé</div>`).join('') : '<div class="card">Chưa có đơn đã thanh toán với số này.</div>';
-    return o;
-  }
+async function display(box, code, verify){
+  const o = await api('/api/order', {code, verify});
   $(box).innerHTML = bill(o);
   document.querySelectorAll(box + ' .qr').forEach(el => window.QRCode ? new QRCode(el, {text:el.dataset.code, width:180, height:180}) : el.textContent = 'Không tải được QR');
   return o;
 }
 $('#find').onsubmit = async e => {
-  e.preventDefault(); $('#found').textContent = 'Đang tìm…';
-  try { await display('#found', e.target.q.value.trim()); }
-  catch (err) { $('#found').textContent = err.message === 'NOT_FOUND' ? 'Không tìm thấy mã này.' : 'Lỗi kết nối, thử lại.'; }
+  e.preventDefault(); $('#found').textContent = 'Đang xác thực…';
+  try {
+    await display('#found', e.target.q.value.trim(), e.target.verify.value.trim());
+  } catch (err) {
+    $('#found').textContent = {
+      NOT_FOUND:'Không tìm thấy mã đơn hoặc mã vé này.',
+      VERIFY_REQUIRED:'SĐT hoặc Email không khớp với đơn hàng. Vui lòng kiểm tra lại.',
+      USE_CODE:'Để bảo mật, vui lòng nhập mã đơn hoặc mã vé kèm SĐT/Email đặt vé.'
+    }[err.message] || 'Lỗi kết nối, thử lại.';
+  }
 };
 $('#found').onclick = $('#receipt').onclick = async e => {
   const d = e.target.dataset;
+  if (d.print) {
+    const wrap = e.target.closest('.booth-wrap');
+    if (wrap) wrap.classList.add('printed');
+    return;
+  }
   if (d.copy) return navigator.clipboard.writeText(d.copy).then(() => toast('Đã sao chép'), () => toast('Hãy chép tay mã này'));
   const code = d.png || d.pdf;
   if (code) saveTicket(code, !!d.pdf, e.currentTarget.querySelector(`.qr[data-code="${code}"] canvas`));
 };
 $('#back').onclick = () => sub('shop');
 
-// Quay về từ payOS: chờ webhook xác nhận (không tin tham số trên địa chỉ)
+// Quay về từ payOS: chờ webhook xác nhận (chỉ tự hiện nếu đúng thiết bị đặt vé)
 async function backFromPayos(id, cancelled = false){
-  show('buy'); sub('receipt'); $('#receipt').textContent = 'Đang xác nhận thanh toán…';
+  show('buy'); sub('receipt');
+  let savedVerify = '';
+  try { savedVerify = localStorage.getItem('orderVerify_' + id) || ''; } catch {}
+  if (!savedVerify) {
+    sub('mine');
+    $('#find').q.value = id;
+    $('#found').innerHTML = '<div class="card">Để bảo mật vé của bạn, vui lòng nhập <b>SĐT hoặc Email đã đặt vé</b> ở ô phía trên rồi bấm <b>Xác thực &amp; xem vé</b>.</div>';
+    return;
+  }
+  $('#receipt').textContent = 'Đang xác nhận thanh toán…';
   for (let i = 0; i < 30; i++) {
     try {
-      const o = await display('#receipt', id);
+      const o = await display('#receipt', id, savedVerify);
       if (o.status !== 'pending' || cancelled) return;
     } catch {}
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise(r => setTimeout(r, i === 0 ? 1200 : 2000));
   }
   toast('Chưa nhận được xác nhận. Lưu mã đơn và tra cứu lại sau.');
 }
@@ -642,23 +746,10 @@ function saveTicket(code, isPdf, qrCanvas){
 }
 function stopScan(){
   if (!scanner) return;
-  const s = scanner; scanner = null; $('#big').textContent = 'Quét QR';
+  const s = scanner; scanner = null;
+  if ($('#big')) $('#big').textContent = 'Quét QR';
   s.stop().then(() => s.clear()).catch(() => {});
 }
-$('#big').onclick = async () => {
-  if (scanner) return stopScan();
-  if (!window.Html5Qrcode) return toast('Chưa tải được thư viện quét QR');
-  try {
-    scanner = new Html5Qrcode('reader');
-    $('#big').textContent = 'Dừng quét';
-    await scanner.start({facingMode:'environment'}, {fps:10, qrbox:220}, text => {
-      stopScan(); check(text);
-    }, () => {});
-  } catch {
-    scanner = null; $('#big').textContent = 'Quét QR';
-    toast('Không mở được camera, hãy nhập mã tay');
-  }
-};
 let scanCount = 1;
 function result(r){
   if (r.result === 'invalid') return $('#result').innerHTML = '<div class="card"><h2>Vé không hợp lệ</h2></div>';
@@ -680,21 +771,41 @@ async function check(code, confirm = false, count = 1){
   try { result(await api('/api/check-in', {password, code, confirm, count})); }
   catch { $('#result').textContent = 'Không kiểm tra được, hãy quét lại.'; }
 }
-$('#result').onclick = e => {
-  const p = e.target.dataset.pick;
-  if (p) {
-    scanCount = +p;
-    $('#result').querySelectorAll('[data-pick]').forEach(b => b.classList.toggle('on', +b.dataset.pick === scanCount));
-    const btn = $('#result').querySelector('[data-confirm]');
-    if (btn) btn.textContent = `Xác nhận cho ${scanCount} người vào`;
-    return;
-  }
-  if (e.target.dataset.confirm) { e.target.disabled = true; check(e.target.dataset.confirm, true, scanCount); }
-};
-$('#manual').onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
+function bindScanHandlers(){
+  const resEl = $('#result'), bigEl = $('#big'), manEl = $('#manual');
+  if (!resEl || !bigEl || !manEl) return;
+  bigEl.onclick = async () => {
+    if (scanner) return stopScan();
+    if (!window.Html5Qrcode) return toast('Chưa tải được thư viện quét QR');
+    try {
+      scanner = new Html5Qrcode('reader');
+      bigEl.textContent = 'Dừng quét';
+      await scanner.start({facingMode:'environment'}, {fps:10, qrbox:220}, text => {
+        stopScan(); check(text);
+      }, () => {});
+    } catch {
+      scanner = null; bigEl.textContent = 'Quét QR';
+      toast('Không mở được camera, hãy nhập mã tay');
+    }
+  };
+  resEl.onclick = e => {
+    const p = e.target.dataset.pick;
+    if (p) {
+      scanCount = +p;
+      resEl.querySelectorAll('[data-pick]').forEach(b => b.classList.toggle('on', +b.dataset.pick === scanCount));
+      const btn = resEl.querySelector('[data-confirm]');
+      if (btn) btn.textContent = `Xác nhận cho ${scanCount} người vào`;
+      return;
+    }
+    if (e.target.dataset.confirm) { e.target.disabled = true; check(e.target.dataset.confirm, true, scanCount); }
+  };
+  manEl.onsubmit = e => { e.preventDefault(); check(e.target.code.value); e.target.reset(); };
+}
 function sub(name){
   if (name !== 'admin') stopScan();
   for (const id of ['shop','receipt','mine']) $('#' + id).hidden = id !== name;
+  document.body.classList.toggle('in-receipt', name === 'receipt');
+  document.body.classList.toggle('in-mine', name === 'mine');
   document.querySelectorAll('[data-sub]').forEach(x => x.classList.toggle('on', x.dataset.sub === name));
   if (name === 'shop') renderBuy();
   if (name === 'mine') { $('#find').reset(); $('#found').innerHTML = ''; }
@@ -798,10 +909,10 @@ const spy = new IntersectionObserver(list => list.forEach(x => {
 }), {rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main > section').forEach(x => spy.observe(x));
 // Thanh tổng tiền chỉ hiện khi đang ở mục Mua vé
-new IntersectionObserver(([x]) => { document.body.classList.toggle('in-buy', x.isIntersecting); }, {rootMargin:'-20% 0px -20% 0px'}).observe($('#buy'));
+new IntersectionObserver(([x]) => { document.body.classList.toggle('in-buy', x.isIntersecting); }, {rootMargin:'0px'}).observe($('#buy'));
 
-// ===== Nội dung do admin chỉnh =====
-const texts = [...document.querySelectorAll('#home .stub>p, #about .club p, #journey>p:not(.hint):not(.arrows):not(.cta), #finale p, #info .info-meta p, #info summary, .frame figcaption')];
+// ===== Nội dung do admin chỉnh (đồng bộ tất cả mục + dùng <img> chống mất ảnh trên mobile) =====
+const texts = [...document.querySelectorAll('#hero-copy .hero-sub, #hero-copy .hero-desc, #about .club p, #journey>p:not(.hint):not(.arrows):not(.cta), #finale p, #info summary, .frame figcaption, main section .hint')];
 const slots = [...document.querySelectorAll('.photos .slot, .frame>div')];
 const plain = el => { const d = document.createElement('div'); d.innerHTML = el.innerHTML.replace(/<br\s*\/?>/g, '\n'); return d.textContent.trim(); };
 const defaults = texts.map(plain);
@@ -810,46 +921,194 @@ function drawGuests(list = []){
   const key = JSON.stringify(list); if (key === guestKey) return; guestKey = key;
   $('#guestnote').textContent = list.length ? 'Đã công bố.' : 'Những vị khách vẫn còn là bí mật.';
   $('#guests').innerHTML = list.length
-    ? list.map(g => `<figure class="mystery">${g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}">` : '<div></div>'}<figcaption>${esc(g.name)}</figcaption></figure>`).join('')
+    ? list.map(g => `<figure class="mystery">${g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}" loading="lazy">` : '<div></div>'}<figcaption>${esc(g.name)}</figcaption></figure>`).join('')
     : '<figure class="mystery"><div>?</div><figcaption>Sắp công bố</figcaption></figure>'.repeat(4);
 }
 function applyContent(){
   texts.forEach((el, i) => { const v = content.texts?.[i]; if (v) { el.textContent = v; el.style.whiteSpace = 'pre-line'; } });
-  slots.forEach((el, i) => { const url = content.images?.[i]; if (url) { el.style.background = `url(${JSON.stringify(url)}) center/cover`; el.textContent = ''; } });
-  if (content.time) INFO.time = content.time;
-  if (content.place) INFO.place = content.place;
+  // Dùng thẻ <img> thật thay vì CSS background để không bao giờ bị GSAP xóa mất trên điện thoại
+  slots.forEach((el, i) => {
+    const url = content.images?.[i];
+    if (url) {
+      let img = el.querySelector('img');
+      if (!img) { img = document.createElement('img'); img.loading = 'lazy'; img.alt = 'Ảnh chương trình'; el.textContent = ''; el.appendChild(img); }
+      if (img.src !== url) img.src = url;
+    }
+  });
+  // Đồng bộ Thời gian & Địa điểm ở Hero, Mua vé, Vé QR, Thông tin & Bản đồ Google Maps
+  if (content.time) {
+    INFO.time = content.time;
+    if ($('#hero-time')) $('#hero-time').textContent = content.time;
+    if ($('#info-time')) $('#info-time').textContent = content.time;
+  }
+  if (content.place) {
+    INFO.place = content.place;
+    if ($('#hero-place')) $('#hero-place').textContent = content.place;
+    if ($('#info-place')) $('#info-place').textContent = content.place;
+    const q = encodeURIComponent(content.place);
+    if ($('#map-frame')) $('#map-frame').src = `https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+    if ($('#map-btn')) $('#map-btn').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  }
   drawGuests(content.guests);
 }
 async function loadContent(){ try { content = await api('/api/content'); applyContent(); renderBuy(); } catch {} }
 drawGuests(); loadContent(); setInterval(() => { if (!password) loadContent(); }, 60000);
 
-// ===== Quản trị =====
+// ===== Quản trị (render hoàn toàn sau khi đăng nhập để bảo mật) =====
 const admin = (action, extra) => api('/api/admin', {password, action, ...extra});
-const vnTime = iso => iso ? new Date(Date.parse(iso) + 7*3600e3).toISOString().slice(0,16) : ''; // giờ Việt Nam
+const vnTime = iso => iso ? new Date(Date.parse(iso) + 7*3600e3).toISOString().slice(0,16) : '';
 const fromVn = v => v ? v + ':00+07:00' : '';
 const field = (label, name, value, type = 'text') => `<label>${label}<input name="${name}" type="${type}" value="${esc(value ?? '')}"></label>`;
-function drawStats(s){
-  $('#stats').innerHTML = `<p>Doanh thu: <b>${vnd(s.revenue)}</b>. Đã soát: <b>${s.checked}</b> vé.</p>` +
-    s.types.map(t => `<p>${esc(t.name)}: đã bán <b>${t.sold}/${t.quota}</b>, đang giữ ${t.taken - t.sold}</p>`).join('') +
-    s.review.map(o => `<p><b>Cần kiểm tra:</b> ${o.id}, ${esc(o.name)}, ${o.phone}, ${vnd(o.amount)}</p>`).join('');
-  $('#settings').innerHTML = field('Giờ mở bán chính thức (giờ Việt Nam)', 'opensAt', vnTime(s.opensAt), 'datetime-local') +
-    s.types.map(t => field('Giá ' + t.name, t.code + '_price', t.price, 'number') + field('Số lượng ' + t.name, t.code + '_quota', t.quota, 'number')).join('') + '<button>Lưu giá và số lượng</button>';
-}
 const picker = (label, key, url) => `<label>${label}${url ? ' (đã có ảnh)' : ''}<input type="file" accept="image/*" data-up="${key}"></label>`;
+let adminStats = null, adminOrders = [], adminTab = 'revenue';
+
+function mountAdmin(){
+  const root = $('#admin-mount');
+  root.innerHTML = `<div class="admin-tabs">
+    <button type="button" data-atab="revenue" class="on">Doanh thu</button>
+    <button type="button" data-atab="tickets">Số liệu vé</button>
+    <button type="button" data-atab="content">Nội dung</button>
+    <button type="button" data-atab="checkin" class="scan-tab">Soát vé</button>
+    <button type="button" id="logoutAdmin" style="margin-left:auto">Đăng xuất</button>
+  </div>
+  <div id="atab-revenue">
+    <div class="kpi-grid" id="stats"></div>
+    <div class="admin-toolbar">
+      <button type="button" id="reload">Cập nhật số liệu</button>
+      <button type="button" id="expCsv">Tải CSV danh sách</button>
+      <button type="button" id="expPdf">Tải PDF danh sách (in giấy)</button>
+    </div>
+    <div class="tbl-wrap"><table class="admin-tbl"><thead><tr>
+      <th>Mã đơn</th><th>Họ tên</th><th>SĐT</th><th>Email</th><th>Loại vé</th><th>SL</th><th>Đã vào</th><th>Trạng thái</th>
+    </tr></thead><tbody id="order-rows"></tbody></table></div>
+  </div>
+  <div id="atab-tickets" hidden><form id="settings" class="admin-card-light"></form></div>
+  <div id="atab-content" hidden><form id="editor" class="admin-card-light"></form></div>
+  <div id="atab-checkin" hidden>
+    <button type="button" id="big">Quét QR</button>
+    <div id="reader"></div>
+    <form id="manual" class="card"><label>Hoặc nhập mã vé<input name="code" required placeholder="VD: VE-XXXXXXXX"></label><button>Kiểm tra</button></form>
+    <div id="result"></div>
+  </div>`;
+  root.querySelector('.admin-tabs').onclick = e => {
+    const t = e.target.dataset.atab;
+    if (!t) return;
+    if (t !== 'checkin') stopScan();
+    adminTab = t;
+    root.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('on', b.dataset.atab === t));
+    ['revenue','tickets','content','checkin'].forEach(id => $('#atab-' + id).hidden = id !== t);
+    lenis?.resize();
+  };
+  $('#logoutAdmin').onclick = () => {
+    stopScan(); password = ''; adminStats = null; adminOrders = [];
+    root.innerHTML = ''; $('#login').hidden = false; toast('Đã đăng xuất quản trị');
+  };
+  $('#reload').onclick = async () => {
+    try { const d = await admin('load'); drawStats(d.stats, d.orders); toast('Đã cập nhật'); }
+    catch { toast('Lỗi kết nối'); }
+  };
+  $('#expCsv').onclick = exportCsv;
+  $('#expPdf').onclick = exportPdf;
+  $('#settings').onsubmit = async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const settings = {opensAt:fromVn(f.opensAt), pre:{price:+f.pre_price, quota:+f.pre_quota}, official:{price:+f.official_price, quota:+f.official_quota}};
+    try { const d = await admin('settings', {settings}); drawStats(d.stats, d.orders); await refresh(); toast('Đã lưu số liệu vé'); }
+    catch { toast('Chưa lưu được, kiểm tra lại số liệu'); }
+  };
+  $('#editor').onsubmit = async e => {
+    e.preventDefault();
+    const button = e.submitter; button.disabled = true; button.textContent = 'Đang lưu & nén ảnh…';
+    try {
+      const f = new FormData(e.target);
+      const next = {texts:{}, images:{...content.images}, time:f.get('time').trim(), place:f.get('place').trim(), revealAt:fromVn(f.get('revealAt'))};
+      texts.forEach((el, i) => { const v = (f.get('t' + i) || '').trim(); if (v && v !== defaults[i]) next.texts[i] = v; });
+      const guests = [0,1,2,3].map(n => ({name:(f.get('g' + n) || '').trim(), photo:content.guests?.[n]?.photo || ''}));
+      for (const input of e.target.querySelectorAll('[data-up]')) {
+        if (!input.files[0]) continue;
+        const {url} = await admin('upload', {image:await shrink(input.files[0])});
+        const key = input.dataset.up, n = +key.slice(1);
+        if (key[0] === 'i') next.images[n] = url; else guests[n].photo = url;
+      }
+      if (guests.some(g => g.name)) next.guests = guests.filter(g => g.name);
+      await admin('save', {content:next});
+      content = next; applyContent(); drawEditor(); toast('Đã lưu & cập nhật đồng bộ');
+    } catch (err) {
+      toast(err.message === 'TOO_LARGE' ? 'Ảnh quá nặng (>1MB sau khi nén), chọn ảnh nhỏ hơn' : 'Chưa lưu được, thử ảnh khác hoặc thử lại');
+      button.disabled = false; button.textContent = 'Lưu nội dung';
+    }
+  };
+  bindScanHandlers();
+}
+
+function drawStats(s, orders = adminOrders){
+  adminStats = s; adminOrders = orders || [];
+  $('#stats').innerHTML = `<div class="kpi"><small>Doanh thu</small><b>${vnd(s.revenue)}</b><span>Đã soát: ${s.checked} vé</span></div>` +
+    s.types.map(t => `<div class="kpi"><small>${esc(t.name)}</small><b>${t.sold}/${t.quota}</b><span>Đang giữ chỗ: ${t.taken - t.sold}</span></div>`).join('') +
+    `<div class="kpi"><small>Cần kiểm tra</small><b>${s.review.length}</b><span>${s.review.length ? 'Xem ở bảng bên dưới' : 'Không có đơn lỗi'}</span></div>`;
+  const rows = $('#order-rows');
+  if (rows) {
+    rows.innerHTML = adminOrders.length ? adminOrders.map(o => `<tr>
+      <td><b>${esc(o.id)}</b></td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.email)}</td>
+      <td>${esc(o.type)}</td><td>${o.qty}</td><td>${o.checked}/${o.qty}</td>
+      <td>${o.status === 'paid' ? 'Đã thanh toán' : 'Cần kiểm tra'}</td>
+    </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:#a8bab4">Chưa có đơn hàng nào</td></tr>';
+  }
+  if ($('#settings')) {
+    $('#settings').innerHTML = '<h3>Cài đặt giá, số lượng &amp; giờ mở bán</h3>' +
+      field('Giờ mở bán chính thức (giờ Việt Nam)', 'opensAt', vnTime(s.opensAt), 'datetime-local') +
+      s.types.map(t => field('Giá ' + t.name, t.code + '_price', t.price, 'number') + field('Số lượng ' + t.name, t.code + '_quota', t.quota, 'number')).join('') +
+      '<button>Lưu giá và số lượng</button>';
+  }
+}
+function exportCsv(){
+  if (!adminOrders.length) return toast('Chưa có đơn hàng để xuất');
+  const head = ['Ma don','Ho ten','SDT','Email','Loai ve','So luong','Da vao','Trang thai'];
+  const lines = [head, ...adminOrders.map(o => [o.id, o.name, o.phone, o.email, o.type, o.qty, `${o.checked}/${o.qty}`, o.status])];
+  const csv = '\uFEFF' + lines.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'danh-sach-ve.csv'; a.click();
+}
+function exportPdf(){
+  if (!adminOrders.length) return toast('Chưa có đơn hàng để xuất');
+  if (!window.jspdf?.jsPDF) return toast('Chưa tải được thư viện PDF');
+  const pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'pt', format:'a4'});
+  pdf.setFontSize(14); pdf.text('DANH SACH VE DA BAN - TRAM DUNG THANH XUAN', 32, 36);
+  pdf.setFontSize(9);
+  let y = 62;
+  const cols = [32, 110, 260, 345, 515, 620, 665, 725];
+  ['Ma don','Ho ten','SDT','Email','Loai ve','SL','Check-in','[ ]'].forEach((h, i) => pdf.text(h, cols[i], y));
+  y += 14; pdf.line(32, y - 6, 810, y - 6);
+  for (const o of adminOrders) {
+    if (y > 555) { pdf.addPage(); y = 40; }
+    const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    [o.id, norm(o.name).slice(0,26), o.phone, String(o.email||'').slice(0,30), norm(o.type), String(o.qty), `${o.checked}/${o.qty}`, '[ ]'].forEach((v, i) => pdf.text(v, cols[i], y));
+    y += 16;
+  }
+  pdf.save('danh-sach-ve.pdf');
+}
 function drawEditor(){
   const g = content.guests || [];
-  $('#editor').innerHTML = field('Thời gian diễn', 'time', content.time) + field('Địa điểm', 'place', content.place) +
-    texts.map((el, i) => `<label>Đoạn ${i+1} (${el.closest('section').querySelector('h1')?.textContent || 'Trang chủ'})<textarea name="t${i}" rows="2">${esc(content.texts?.[i] || defaults[i])}</textarea></label>`).join('') +
-    slots.map((el, i) => picker(`Ảnh ${i+1} (${el.closest('section').id === 'about' ? 'Giới thiệu' : 'Cuộn phim'})`, 'i' + i, content.images?.[i])).join('') +
+  $('#editor').innerHTML = '<h3>Thông tin chung (tự đồng bộ toàn web &amp; bản đồ)</h3>' +
+    field('Thời gian diễn', 'time', content.time) + field('Địa điểm (dùng để tạo bản đồ Google Maps)', 'place', content.place) +
+    '<h3>Nội dung &amp; Hướng dẫn trên web</h3>' +
+    texts.map((el, i) => `<label>Đoạn ${i+1} (${esc(el.closest('section')?.querySelector('h1')?.textContent || 'Trang chủ')})<textarea name="t${i}" rows="2">${esc(content.texts?.[i] || defaults[i])}</textarea></label>`).join('') +
+    '<h3>Hình ảnh (tự nén tối đa 1MB)</h3>' +
+    slots.map((el, i) => picker(`Ảnh ${i+1} (${el.closest('section')?.id === 'about' ? 'Giới thiệu' : 'Cuộn phim'})`, 'i' + i, content.images?.[i])).join('') +
+    '<h3>Khách mời</h3>' +
     field('Giờ công bố khách mời (giờ Việt Nam)', 'revealAt', vnTime(content.revealAt || '2027-01-05T20:00:00+07:00'), 'datetime-local') +
     [0,1,2,3].map(n => field('Tên khách mời ' + (n+1), 'g' + n, g[n]?.name) + picker('Ảnh khách mời ' + (n+1), 'g' + n, g[n]?.photo)).join('') +
     '<button>Lưu nội dung</button>';
 }
+// Nén ảnh mạnh hơn ở client (max 1200px, giảm chất lượng nếu > 600KB)
 async function shrink(file){
-  const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .85);
+  let out = c.toDataURL('image/jpeg', .78);
+  if (out.length > 800000) out = c.toDataURL('image/jpeg', .62);
+  if (out.length > 1100000) out = c.toDataURL('image/jpeg', .48);
+  return out;
 }
 $('#openadmin').onclick = () => { $('#admin').hidden = !$('#admin').hidden; lenis?.resize(); };
 $('#login').onsubmit = async e => {
@@ -857,36 +1116,9 @@ $('#login').onsubmit = async e => {
   const form = e.target; password = form.pass.value;
   try {
     const data = await admin('load');
-    content = data.content; drawStats(data.stats); drawEditor();
-    form.hidden = true; form.reset(); $('#panel').hidden = false; lenis?.resize();
+    content = data.content; mountAdmin(); drawStats(data.stats, data.orders); drawEditor();
+    form.hidden = true; form.reset(); lenis?.resize();
   } catch (err) { password = ''; toast(err.message === 'PASSWORD' ? 'Sai mật khẩu' : 'Lỗi kết nối'); }
-};
-$('#reload').onclick = async () => { try { drawStats((await admin('load')).stats); } catch { toast('Lỗi kết nối'); } };
-$('#settings').onsubmit = async e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  const settings = {opensAt:fromVn(f.opensAt), pre:{price:+f.pre_price, quota:+f.pre_quota}, official:{price:+f.official_price, quota:+f.official_quota}};
-  try { drawStats((await admin('settings', {settings})).stats); await refresh(); toast('Đã lưu'); }
-  catch { toast('Chưa lưu được, kiểm tra lại số liệu'); }
-};
-$('#editor').onsubmit = async e => {
-  e.preventDefault();
-  const button = e.submitter; button.disabled = true;
-  try {
-    const f = new FormData(e.target);
-    const next = {texts:{}, images:{...content.images}, time:f.get('time').trim(), place:f.get('place').trim(), revealAt:fromVn(f.get('revealAt'))};
-    texts.forEach((el, i) => { const v = f.get('t' + i).trim(); if (v && v !== defaults[i]) next.texts[i] = v; });
-    const guests = [0,1,2,3].map(n => ({name:f.get('g' + n).trim(), photo:content.guests?.[n]?.photo || ''}));
-    for (const input of e.target.querySelectorAll('[data-up]')) {
-      if (!input.files[0]) continue;
-      const {url} = await admin('upload', {image:await shrink(input.files[0])});
-      const key = input.dataset.up, n = +key.slice(1);
-      if (key[0] === 'i') next.images[n] = url; else guests[n].photo = url;
-    }
-    if (guests.some(g => g.name)) next.guests = guests.filter(g => g.name);
-    await admin('save', {content:next});
-    toast('Đã lưu, tải lại trang để xem'); content = next; drawEditor();
-  } catch { toast('Chưa lưu được, thử ảnh khác hoặc thử lại'); button.disabled = false; }
 };
 
 // ===== Hiệu ứng GSAP. Không tải được thư viện thì web vẫn hiển thị bình thường =====
@@ -917,15 +1149,15 @@ function animate(){
     // Tiêu đề các mục
     document.querySelectorAll('main section:not(#home) h1, .title').forEach(title => {
       splitWords(title);
-      gsap.from(title.querySelectorAll('.w'), {autoAlpha:0, y:26, duration:.6, stagger:.06, ease:'power3.out', clearProps:'all',
+      gsap.from(title.querySelectorAll('.w'), {autoAlpha:0, y:26, duration:.6, stagger:.06, ease:'power3.out', clearProps:'transform,opacity,visibility',
         scrollTrigger:{trigger:title, start:'top 88%', once:true}});
     });
     // Soft stagger reveal cho ảnh, thẻ thông tin, FAQ, contact, card
     gsap.set('.card, .rv, .info-card, .faqs-block, .contact-box', {autoAlpha:0, y:34});
     ScrollTrigger.batch('.card, .rv, .info-card, .faqs-block, .contact-box', {start:'top 92%', once:true,
-      onEnter: items => gsap.to(items, {autoAlpha:1, y:0, duration:.62, stagger:.08, ease:'power3.out', overwrite:true, clearProps:'all'})});
-    // Mask reveal cho khung ảnh CLB
-    gsap.from('.photos .slot', {scale:.93, autoAlpha:0, duration:.7, stagger:.12, ease:'power2.out', clearProps:'all',
+      onEnter: items => gsap.to(items, {autoAlpha:1, y:0, duration:.62, stagger:.08, ease:'power3.out', overwrite:true, clearProps:'transform,opacity,visibility'})});
+    // Mask reveal cho khung ảnh CLB (KHÔNG dùng clearProps:'all' để không bao giờ mất ảnh)
+    gsap.from('.photos .slot', {scale:.93, autoAlpha:0, duration:.7, stagger:.12, ease:'power2.out', clearProps:'transform,opacity,visibility',
       scrollTrigger:{trigger:'.photos', start:'top 85%', once:true}});
   });
 }
