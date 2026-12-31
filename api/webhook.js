@@ -1,4 +1,5 @@
 import { db, payos } from './_lib.js';
+import { syncGoogleSheet } from './_sheet.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
@@ -27,6 +28,7 @@ export default async function handler(req, res) {
     if (Number(data.amount) !== Number(order.amount)) {
       if (order.status !== 'paid') {
         await db.from('orders').update({ status: 'needs_review' }).eq('id', order.id);
+        await syncGoogleSheet();
       }
       return res.json({ ok: true });
     }
@@ -56,6 +58,9 @@ export default async function handler(req, res) {
       });
       if (insErr) throw insErr;
     }
+
+    // Tự động đồng bộ thống kê & sao kê đơn hàng sang Google Sheet
+    await syncGoogleSheet();
 
     return res.json({ ok: true });
   } catch (e) {
