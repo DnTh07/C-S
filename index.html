@@ -1940,6 +1940,7 @@ function mountAdmin(){
     <div class="kpi-grid" id="stats"></div>
     <div class="admin-toolbar">
       <button type="button" id="reload">Cập nhật số liệu</button>
+      <button type="button" id="syncSheet">Đồng bộ Google Sheet</button>
       <button type="button" id="expCsv">Tải CSV danh sách</button>
       <button type="button" id="expPdf">Tải PDF danh sách (in giấy)</button>
     </div>
@@ -1971,6 +1972,19 @@ function mountAdmin(){
   $('#reload').onclick = async () => {
     try { const d = await admin('load'); drawStats(d.stats, d.orders); toast('Đã cập nhật'); }
     catch { toast('Lỗi kết nối'); }
+  };
+  $('#syncSheet').onclick = async () => {
+    const b = $('#syncSheet'); b.disabled = true; b.textContent = 'Đang đồng bộ…';
+    try {
+      const d = await admin('sync_sheet');
+      drawStats(d.stats, d.orders);
+      toast('Đã đồng bộ lên Google Sheet');
+    } catch (err) {
+      toast(err.message === 'SHEET_NOT_CONFIGURED'
+        ? 'Chưa cài GOOGLE_SHEET_WEBHOOK_URL trên Vercel'
+        : 'Đồng bộ Sheet lỗi, kiểm tra lại URL Apps Script');
+    }
+    b.disabled = false; b.textContent = 'Đồng bộ Google Sheet';
   };
   $('#expCsv').onclick = exportCsv;
   $('#expPdf').onclick = exportPdf;
